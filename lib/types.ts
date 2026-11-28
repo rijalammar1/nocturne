@@ -1,0 +1,61 @@
+export type Zone = 'VIP' | 'Stage' | 'Floor' | 'Bar';
+export type TableStatus = 'available' | 'reserved' | 'selected' | 'small';
+export type MenuCategory = 'Food' | 'Cocktails' | 'Bottles' | 'Dessert';
+
+export interface Table {
+  id: string;
+  name: string;
+  zone: Zone;
+  x: number;
+  z: number;
+  capacity: number;
+  minSpend: number;
+}
+
+export interface Act {
+  dj: string;
+  start: string;
+  end: string;
+  headliner?: boolean;
+}
+
+export interface NightEvent {
+  id: string;
+  date: string; // ISO yyyy-mm-dd
+  title: string;
+  theme: string;
+  ticket: string;
+  lineup: Act[];
+  reserved: string[]; // table ids already taken
+}
+
+export interface MenuItem {
+  id: string;
+  name: string;
+  desc: string;
+  price: number;
+  cat: MenuCategory;
+}
+
+export interface CartEntry {
+  qty: number;
+  time: string;
+}
+export type Cart = Record<string, CartEntry>;
+export type TimelineLine = MenuItem & CartEntry;
+
+export interface Totals {
+  minSpend: number;
+  orders: number;
+  remaining: number;
+  estimate: number;
+}
+
+export interface BookingSummary {
+  event: NightEvent;
+  table: Table;
+  guests: number;
+  arrival: string;
+  lines: TimelineLine[];
+  totals: Totals;
+}
