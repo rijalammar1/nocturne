@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { MENU_CATEGORIES } from '@/lib/constants';
-import { MENU } from '@/lib/data';
-import { formatCurrency } from '@/lib/format';
-import type { Cart, MenuCategory, TimelineLine, Totals } from '@/lib/types';
-import Timeline from '../ui/Timeline';
-import MenuItemRow from './MenuItemRow';
+import { useState } from "react";
+import { MENU_CATEGORIES } from "@/lib/constants";
+import { MENU } from "@/lib/data";
+import { formatCurrency } from "@/lib/format";
+import type { Cart, MenuCategory, TimelineLine, Totals } from "@/lib/types";
+import Timeline from "../ui/Timeline";
+import MenuItemRow from "./MenuItemRow";
 
 interface MenuStepProps {
   cart: Cart;
@@ -14,8 +14,14 @@ interface MenuStepProps {
   onTimeChange: (itemId: string, time: string) => void;
 }
 
-export default function MenuStep({ cart, lines, totals, onQuantityChange, onTimeChange }: MenuStepProps) {
-  const [category, setCategory] = useState<MenuCategory>('Food');
+export default function MenuStep({
+  cart,
+  lines,
+  totals,
+  onQuantityChange,
+  onTimeChange,
+}: MenuStepProps) {
+  const [category, setCategory] = useState<MenuCategory>("Food");
 
   return (
     <section className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
@@ -23,12 +29,24 @@ export default function MenuStep({ cart, lines, totals, onQuantityChange, onTime
         <h2 className="font-display text-4xl">PRE-ORDER</h2>
         <div className="mt-4 flex gap-5 border-b border-white/10">
           {MENU_CATEGORIES.map((c) => (
-            <button key={c} onClick={() => setCategory(c)} className={`label pb-3 ${c === category ? '!text-acid border-b border-acid' : ''}`}>{c}</button>
+            <button
+              key={c}
+              onClick={() => setCategory(c)}
+              className={`label pb-3 ${c === category ? "!text-acid border-b border-acid" : ""}`}
+            >
+              {c}
+            </button>
           ))}
         </div>
         <ul className="divide-y divide-white/10">
           {MENU.filter((item) => item.cat === category).map((item) => (
-            <MenuItemRow key={item.id} item={item} entry={cart[item.id]} onQuantityChange={onQuantityChange} onTimeChange={onTimeChange} />
+            <MenuItemRow
+              key={item.id}
+              item={item}
+              entry={cart[item.id]}
+              onQuantityChange={onQuantityChange}
+              onTimeChange={onTimeChange}
+            />
           ))}
         </ul>
       </div>
@@ -37,8 +55,14 @@ export default function MenuStep({ cart, lines, totals, onQuantityChange, onTime
         <p className="label mb-4">Serving timeline</p>
         <Timeline lines={lines} />
         <div className="mt-5 border-t border-white/10 pt-4 text-sm">
-          <div className="flex justify-between"><span className="text-white/50">Orders</span><span>{formatCurrency(totals.orders)}</span></div>
-          <div className="flex justify-between"><span className="text-white/50">Min. spend left</span><span>{formatCurrency(totals.remaining)}</span></div>
+          <div className="flex justify-between">
+            <span className="text-white/50">Orders</span>
+            <span>{formatCurrency(totals.orders)}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-white/50">Min. spend left</span>
+            <span>{formatCurrency(totals.remaining)}</span>
+          </div>
         </div>
       </aside>
     </section>

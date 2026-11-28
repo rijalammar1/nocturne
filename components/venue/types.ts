@@ -1,4 +1,4 @@
-import type { Table, TableStatus } from '@/lib/types';
+import type { Table, TableStatus } from "@/lib/types";
 
 export interface VenueViewProps {
   tables: Table[];

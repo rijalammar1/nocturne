@@ -1,4 +1,8 @@
-export default function DetailList({ rows }: { rows: [label: string, value: string][] }) {
+export default function DetailList({
+  rows,
+}: {
+  rows: [label: string, value: string][];
+}) {
   return (
     <dl className="divide-y divide-white/10 border-y border-white/10 text-sm">
       {rows.map(([label, value]) => (

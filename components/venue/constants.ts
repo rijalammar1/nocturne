@@ -1,19 +1,19 @@
-import { Vector3 } from 'three';
-import type { TableStatus } from '@/lib/types';
+import { Vector3 } from "three";
+import type { TableStatus } from "@/lib/types";
 
-export const ACCENT = '#c6ff00';
+export const ACCENT = "#c6ff00";
 
 export const STATUS_COLORS: Record<TableStatus, string> = {
-  available: '#e6e6e6',
-  reserved: '#2b2b2b',
-  small: '#4a4a4a',
+  available: "#e6e6e6",
+  reserved: "#2b2b2b",
+  small: "#4a4a4a",
   selected: ACCENT,
 };
 
 export const STATUS_LABEL_COLORS: Record<TableStatus, string> = {
-  available: '#ffffff',
-  reserved: '#666666',
-  small: '#666666',
+  available: "#ffffff",
+  reserved: "#666666",
+  small: "#666666",
   selected: ACCENT,
 };
 
@@ -25,21 +25,34 @@ export const FLY_SPEED = 0.08;
 export const ARRIVE_DISTANCE = 0.03;
 
 export const FLIGHT_LIMITS = {
-  minDistance: 0.001, maxDistance: 200, minPolarAngle: 0, maxPolarAngle: Math.PI,
+  minDistance: 0.001,
+  maxDistance: 200,
+  minPolarAngle: 0,
+  maxPolarAngle: Math.PI,
 } as const;
 
 export const OVERVIEW_LIMITS = {
-  minDistance: 8, maxDistance: 40, minPolarAngle: 0, maxPolarAngle: Math.PI / 2.1,
-  enableZoom: true, enablePan: true, rotateSpeed: 1,
+  minDistance: 8,
+  maxDistance: 40,
+  minPolarAngle: 0,
+  maxPolarAngle: Math.PI / 2.1,
+  enableZoom: true,
+  enablePan: true,
+  rotateSpeed: 1,
 } as const;
 
 export const SEAT_LIMITS = {
-  minDistance: 0.01, maxDistance: 0.01, minPolarAngle: Math.PI * 0.3, maxPolarAngle: Math.PI * 0.72,
-  enableZoom: false, enablePan: false, rotateSpeed: -0.35,
+  minDistance: 0.01,
+  maxDistance: 0.01,
+  minPolarAngle: Math.PI * 0.3,
+  maxPolarAngle: Math.PI * 0.72,
+  enableZoom: false,
+  enablePan: false,
+  rotateSpeed: -0.35,
 } as const;
 
 export const LEGEND: { status: TableStatus; label: string }[] = [
-  { status: 'available', label: 'Available' },
-  { status: 'selected', label: 'Selected' },
-  { status: 'reserved', label: 'Reserved' },
+  { status: "available", label: "Available" },
+  { status: "selected", label: "Selected" },
+  { status: "reserved", label: "Reserved" },
 ];

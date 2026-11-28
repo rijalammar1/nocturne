@@ -1,17 +1,27 @@
-import { useEffect, useMemo, useRef } from 'react';
-import type { ComponentRef, RefObject } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import type { OrbitControls } from '@react-three/drei';
-import { Vector3 } from 'three';
-import type { Table } from '@/lib/types';
+import { useEffect, useMemo, useRef } from "react";
+import type { ComponentRef, RefObject } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
+import type { OrbitControls } from "@react-three/drei";
+import { Vector3 } from "three";
+import type { Table } from "@/lib/types";
 import {
-  ARRIVE_DISTANCE, EYE_HEIGHT, FLIGHT_LIMITS, FLY_SPEED, OVERVIEW_LIMITS, OVERVIEW_POSITION,
-  OVERVIEW_TARGET, SEAT_LIMITS, STAGE_FOCUS,
-} from './constants';
+  ARRIVE_DISTANCE,
+  EYE_HEIGHT,
+  FLIGHT_LIMITS,
+  FLY_SPEED,
+  OVERVIEW_LIMITS,
+  OVERVIEW_POSITION,
+  OVERVIEW_TARGET,
+  SEAT_LIMITS,
+  STAGE_FOCUS,
+} from "./constants";
 
 export type ControlsRef = RefObject<ComponentRef<typeof OrbitControls> | null>;
 
-interface CameraView { position: Vector3; target: Vector3 }
+interface CameraView {
+  position: Vector3;
+  target: Vector3;
+}
 
 function seatView(seat: Table): CameraView {
   const position = new Vector3(seat.x, EYE_HEIGHT, seat.z);
@@ -19,15 +29,26 @@ function seatView(seat: Table): CameraView {
   return { position, target: position.clone().add(lookDirection) };
 }
 
-const OVERVIEW_VIEW: CameraView = { position: OVERVIEW_POSITION, target: OVERVIEW_TARGET };
+const OVERVIEW_VIEW: CameraView = {
+  position: OVERVIEW_POSITION,
+  target: OVERVIEW_TARGET,
+};
 
 /** Flies the camera to a seat (or back to the overview) and swaps the control limits on arrival. */
-export default function CameraRig({ seat, controls }: { seat: Table | null; controls: ControlsRef }) {
+export default function CameraRig({
+  seat,
+  controls,
+}: {
+  seat: Table | null;
+  controls: ControlsRef;
+}) {
   const { camera } = useThree();
   const settled = useRef(false);
   const view = useMemo(() => (seat ? seatView(seat) : OVERVIEW_VIEW), [seat]);
 
-  useEffect(() => { settled.current = false; }, [view]);
+  useEffect(() => {
+    settled.current = false;
+  }, [view]);
 
   useFrame(() => {
     const ctrl = controls.current;
