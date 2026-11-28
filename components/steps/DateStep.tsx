@@ -29,14 +29,13 @@ export default function DateStep({
   return (
     <section className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <h1 className="font-display text-6xl leading-[.95] md:text-8xl">
-          YOUR TABLE.
-          <br />
-          <span className="text-acid">YOUR NIGHT.</span>
+        <h1 className="font-display text-6xl leading-[.95] md:text-7xl">
+          PICK A<br />
+          <span className="text-acid">NIGHT.</span>
         </h1>
         <p className="mt-6 max-w-md text-white/55">
-          Pick a night, walk the room in 3D, choose where you stand when the
-          drop hits — and schedule every order before you arrive.
+          Choose a highlighted date to see who is playing and which tables are
+          still open.
         </p>
         <div className="mt-10">
           <Calendar

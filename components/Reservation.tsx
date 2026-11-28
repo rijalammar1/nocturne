@@ -18,7 +18,6 @@ export default function Reservation() {
         step={step}
         stepIndex={booking.stepIndex}
         onNavigate={booking.goTo}
-        onHome={booking.reset}
       />
 
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-10">

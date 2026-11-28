@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WIZARD_STEPS } from "@/lib/constants";
 import type { StepId } from "@/lib/constants";
 
@@ -5,20 +6,14 @@ interface HeaderProps {
   step: StepId;
   stepIndex: number;
   onNavigate: (id: StepId) => void;
-  onHome: () => void;
 }
 
-export default function Header({
-  step,
-  stepIndex,
-  onNavigate,
-  onHome,
-}: HeaderProps) {
+export default function Header({ step, stepIndex, onNavigate }: HeaderProps) {
   return (
     <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-ink/90 px-5 py-4 backdrop-blur md:px-10">
-      <button onClick={onHome} className="font-display text-2xl tracking-wider">
+      <Link href="/" className="font-display text-2xl tracking-wider">
         NOCTURNE<span className="text-acid">.</span>
-      </button>
+      </Link>
       {step !== "confirmed" && (
         <nav className="flex gap-5">
           {WIZARD_STEPS.map((s, i) => (
