@@ -1,5 +1,7 @@
 import { Check } from "lucide-react";
 import { formatCurrency, formatLongDate } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
+import { localizeEvent } from "@/lib/i18n/localize";
 import type { BookingSummary } from "@/lib/types";
 import DetailList from "../ui/DetailList";
 import Timeline from "../ui/Timeline";
@@ -15,58 +17,57 @@ export default function ReviewStep({
   onEditOrders,
   onConfirm,
 }: ReviewStepProps) {
-  const { event, table, guests, arrival, lines, totals } = summary;
+  const { t, locale } = useI18n();
+  const { table, guests, arrival, lines, totals } = summary;
+  const event = localizeEvent(summary.event, t);
   const headliner = event.lineup.find((a) => a.headliner)?.dj ?? "—";
 
   return (
     <section className="grid gap-8 lg:grid-cols-2">
       <div className="border border-white/10 p-6">
-        <p className="label">{formatLongDate(event.date)}</p>
+        <p className="label">{formatLongDate(event.date, locale)}</p>
         <h2 className="font-display text-5xl">{event.title.toUpperCase()}</h2>
         <div className="mt-6">
           <DetailList
             rows={[
-              ["Table", `${table.name} · ${table.zone}`],
-              ["Guests", String(guests)],
-              ["Arrival", arrival],
-              ["Headliner", headliner],
+              [t.review.table, `${table.name} · ${t.zoneShort[table.zone]}`],
+              [t.common.guests, String(guests)],
+              [t.common.arrival, arrival],
+              [t.common.headliner, headliner],
             ]}
           />
         </div>
-        <p className="label mb-3 mt-6">Serving timeline</p>
+        <p className="label mb-3 mt-6">{t.common.servingTimeline}</p>
         <Timeline lines={lines} />
         <button onClick={onEditOrders} className="btn btn-ghost mt-4">
-          Edit orders
+          {t.review.editOrders}
         </button>
       </div>
 
       <div className="h-fit border border-white/10 p-6">
-        <p className="label mb-4">Cost</p>
+        <p className="label mb-4">{t.review.cost}</p>
         <div className="space-y-3 text-sm">
           <div className="flex justify-between">
-            <span className="text-white/50">Minimum spend</span>
+            <span className="text-white/50">{t.common.minimumSpend}</span>
             <span>{formatCurrency(totals.minSpend)}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-white/50">Pre-ordered</span>
+            <span className="text-white/50">{t.review.preOrdered}</span>
             <span>{formatCurrency(totals.orders)}</span>
           </div>
           <div className="flex justify-between border-t border-white/10 pt-4">
-            <span>Estimated total</span>
+            <span>{t.common.estimatedTotal}</span>
             <span className="font-display text-3xl text-acid">
               {formatCurrency(totals.estimate)}
             </span>
           </div>
         </div>
-        <p className="mt-4 text-xs text-white/45">
-          Prototype checkout — no payment is taken. The final bill is settled at
-          the venue.
-        </p>
+        <p className="mt-4 text-xs text-white/45">{t.review.note}</p>
         <button
           onClick={onConfirm}
           className="btn btn-acid mt-6 w-full justify-center"
         >
-          <Check size={14} /> Confirm reservation
+          <Check size={14} /> {t.review.confirm}
         </button>
       </div>
     </section>

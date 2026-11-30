@@ -1,3 +1,4 @@
+import { useI18n } from "@/lib/i18n";
 import { LEGEND, STATUS_COLORS } from "./constants";
 
 export default function Legend({
@@ -7,15 +8,20 @@ export default function Legend({
   guests: number;
   hint: string;
 }) {
+  const { t } = useI18n();
   return (
     <div className="mt-3 flex flex-wrap gap-5 label">
-      {LEGEND.map(({ status, label }) => (
+      {LEGEND.map(({ status }) => (
         <span key={status}>
           <i
             className="mr-2 inline-block h-2 w-2"
             style={{ background: STATUS_COLORS[status] }}
           />
-          {label}
+          {status === "available"
+            ? t.legend.available
+            : status === "selected"
+              ? t.legend.selected
+              : t.legend.reserved}
         </span>
       ))}
       <span>
@@ -23,7 +29,7 @@ export default function Legend({
           className="mr-2 inline-block h-2 w-2"
           style={{ background: STATUS_COLORS.small }}
         />
-        Too small for {guests}
+        {t.legend.tooSmall(guests)}
       </span>
       <span className="ml-auto hidden md:block">{hint}</span>
     </div>

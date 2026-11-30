@@ -5,3 +5,5 @@ export interface VenueViewProps {
   statusOf: (table: Table) => TableStatus;
   onPick: (tableId: string) => void;
 }
+
+export type LightMode = "house" | "peak";

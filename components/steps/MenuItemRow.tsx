@@ -1,6 +1,7 @@
 import { Clock, Minus, Plus } from "lucide-react";
 import { SERVING_SLOTS } from "@/lib/constants";
 import { formatCurrency } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
 import type { CartEntry, MenuItem } from "@/lib/types";
 
 interface MenuItemRowProps {
@@ -16,11 +17,14 @@ export default function MenuItemRow({
   onQuantityChange,
   onTimeChange,
 }: MenuItemRowProps) {
+  const { t } = useI18n();
+  const text = t.menu[item.id] ?? { name: item.name, desc: item.desc };
+
   return (
     <li className="flex flex-wrap items-center gap-4 py-4">
       <div className="min-w-0 flex-1">
-        <p className="text-lg">{item.name}</p>
-        <p className="text-sm text-white/45">{item.desc}</p>
+        <p className="text-lg">{text.name}</p>
+        <p className="text-sm text-white/45">{text.desc}</p>
         <p className="mt-1 text-sm text-acid">{formatCurrency(item.price)}</p>
       </div>
       {entry && (
@@ -40,7 +44,7 @@ export default function MenuItemRow({
         {entry && (
           <>
             <button
-              aria-label="Remove one"
+              aria-label={t.menuStep.removeOne}
               className="btn btn-ghost !p-2"
               onClick={() => onQuantityChange(item.id, -1)}
             >
@@ -50,7 +54,7 @@ export default function MenuItemRow({
           </>
         )}
         <button
-          aria-label="Add one"
+          aria-label={t.menuStep.addOne}
           className="btn btn-acid !p-2"
           onClick={() => onQuantityChange(item.id, 1)}
         >

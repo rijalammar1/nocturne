@@ -1,0 +1,15 @@
+/* Easter egg: smooth hue cycle (deliberately not a strobe) */
+html[data-disco="on"] body {
+  animation: disco 3s linear infinite;
+}
+@keyframes disco {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-disco="on"] body {
+    animation: none;
+  }
+}

@@ -56,3 +56,48 @@ export const LEGEND: { status: TableStatus; label: string }[] = [
   { status: "selected", label: "Selected" },
   { status: "reserved", label: "Reserved" },
 ];
+
+/* ---------- Guided tour ---------- */
+export interface TourStop {
+  title: string;
+  text: string;
+  position: Vector3;
+  target: Vector3;
+}
+
+export const TOUR_STOPS: TourStop[] = [
+  {
+    title: "Entrance",
+    text: "Step in from the street. The whole room opens up in front of you.",
+    position: new Vector3(0, 2.2, 15),
+    target: new Vector3(0, 1.5, -4),
+  },
+  {
+    title: "The bar",
+    text: "Fourteen metres of bar on the right: quick top-ups, no queue back to your table.",
+    position: new Vector3(5, 2.4, 7),
+    target: new Vector3(12.3, 1, 0),
+  },
+  {
+    title: "Dance floor",
+    text: "The grid lights up with the crowd. Tables sit around it, not on it.",
+    position: new Vector3(0, 6, 8),
+    target: new Vector3(0, 0, -2),
+  },
+  {
+    title: "VIP deck",
+    text: "Raised on the left: the best sightline across the whole room.",
+    position: new Vector3(-5, 3.2, 6),
+    target: new Vector3(-11.3, 0.8, -1),
+  },
+  {
+    title: "Stage",
+    text: "Front row to the booth. This is where the headliner lives.",
+    position: new Vector3(0, 3, -3),
+    target: new Vector3(0, 2, -10.5),
+  },
+];
+
+export const TOUR_RATE = 2.5; // higher = snappier camera
+export const TOUR_ARRIVE = 0.5;
+export const TOUR_DWELL_SECONDS = 2.4;

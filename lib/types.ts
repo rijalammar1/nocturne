@@ -1,6 +1,11 @@
-export type Zone = 'VIP' | 'Stage' | 'Floor' | 'Bar';
-export type TableStatus = 'available' | 'reserved' | 'selected' | 'small';
-export type MenuCategory = 'Food' | 'Cocktails' | 'Bottles' | 'Dessert';
+export type Zone = "VIP" | "Stage" | "Floor" | "Bar";
+export type TableStatus = "available" | "reserved" | "selected" | "small";
+export type MenuCategory =
+  | "Food"
+  | "Cocktails"
+  | "Bottles"
+  | "Dessert"
+  | "Celebration";
 
 export interface Table {
   id: string;

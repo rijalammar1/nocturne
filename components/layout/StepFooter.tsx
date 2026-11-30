@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 interface StepFooterProps {
   canGoBack: boolean;
@@ -15,10 +16,11 @@ export default function StepFooter({
   onBack,
   onNext,
 }: StepFooterProps) {
+  const { t } = useI18n();
   return (
     <div className="mt-10 flex justify-between border-t border-white/10 pt-6">
       <button disabled={!canGoBack} onClick={onBack} className="btn btn-ghost">
-        <ArrowLeft size={14} /> Back
+        <ArrowLeft size={14} /> {t.common.back}
       </button>
       {showContinue && (
         <button
@@ -26,7 +28,7 @@ export default function StepFooter({
           onClick={onNext}
           className="btn btn-acid"
         >
-          Continue <ArrowRight size={14} />
+          {t.common.continue} <ArrowRight size={14} />
         </button>
       )}
     </div>

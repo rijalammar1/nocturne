@@ -1,6 +1,8 @@
 "use client";
 import { useBooking } from "@/hooks/useBooking";
+import { useI18n } from "@/lib/i18n";
 import Header from "./layout/Header";
+import HoldTimer from "./layout/HoldTimer";
 import StepFooter from "./layout/StepFooter";
 import ConfirmationStep from "./steps/ConfirmationStep";
 import DateStep from "./steps/DateStep";
@@ -10,7 +12,10 @@ import TableStep from "./steps/TableStep";
 
 export default function Reservation() {
   const booking = useBooking();
+  const { t } = useI18n();
   const { step, summary } = booking;
+  const showHold =
+    booking.holdUntil !== null && step !== "night" && step !== "confirmed";
 
   return (
     <div className="min-h-screen">
@@ -21,6 +26,21 @@ export default function Reservation() {
       />
 
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-10">
+        {showHold && (
+          <HoldTimer
+            expiresAt={booking.holdUntil!}
+            onExpire={booking.expireHold}
+          />
+        )}
+        {booking.holdExpired && step === "table" && (
+          <p
+            role="status"
+            className="mb-6 border border-red-400/60 px-4 py-2 text-sm text-red-300"
+          >
+            {t.hold.expired}
+          </p>
+        )}
+
         {step === "night" && (
           <DateStep
             event={booking.event}
@@ -35,6 +55,7 @@ export default function Reservation() {
           <TableStep
             table={booking.table}
             guests={booking.guests}
+            demand={booking.demand}
             statusOf={booking.statusOf}
             onPick={booking.selectTable}
           />

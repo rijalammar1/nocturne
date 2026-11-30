@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FIRST_EVENT_MONTH } from "@/lib/constants";
 import { EVENTS, TABLES } from "@/lib/data";
 import { countAvailableTables } from "@/lib/booking";
+import { useI18n } from "@/lib/i18n";
 import type { NightEvent } from "@/lib/types";
 import Calendar from "./Calendar";
 import EventDetails from "./EventDetails";
@@ -24,19 +25,18 @@ export default function DateStep({
   onGuestsChange,
   onArrivalChange,
 }: DateStepProps) {
+  const { t } = useI18n();
   const [month, setMonth] = useState(FIRST_EVENT_MONTH);
 
   return (
     <section className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <h1 className="font-display text-6xl leading-[.95] md:text-7xl">
-          PICK A<br />
-          <span className="text-acid">NIGHT.</span>
+          {t.date.pickA}
+          <br />
+          <span className="text-acid">{t.date.night}</span>
         </h1>
-        <p className="mt-6 max-w-md text-white/55">
-          Choose a highlighted date to see who is playing and which tables are
-          still open.
-        </p>
+        <p className="mt-6 max-w-md text-white/55">{t.date.intro}</p>
         <div className="mt-10">
           <Calendar
             month={month}
@@ -64,7 +64,7 @@ export default function DateStep({
         </div>
       ) : (
         <div className="grid min-h-72 place-items-center border border-dashed border-white/15 p-10 text-center">
-          <p className="label">Select a highlighted date to see the lineup</p>
+          <p className="label">{t.date.empty}</p>
         </div>
       )}
     </section>

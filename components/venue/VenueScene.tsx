@@ -8,12 +8,17 @@ import type { ControlsRef } from "./CameraRig";
 import { OVERVIEW_POSITION } from "./constants";
 import LightSweep from "./LightSweep";
 import TableMesh from "./TableMesh";
-import type { VenueViewProps } from "./types";
+import TourRig from "./TourRig";
+import type { LightMode, VenueViewProps } from "./types";
 import VenueShell from "./VenueShell";
 
 interface VenueSceneProps extends VenueViewProps {
   /** When set, the camera sits at this table and looks at the stage. */
   seat?: Table | null;
+  lights?: LightMode;
+  tour?: boolean;
+  onTourStep?: (index: number) => void;
+  onTourEnd?: () => void;
 }
 
 export default function VenueScene({
@@ -21,6 +26,10 @@ export default function VenueScene({
   statusOf,
   onPick,
   seat = null,
+  lights = "peak",
+  tour = false,
+  onTourStep,
+  onTourEnd,
 }: VenueSceneProps) {
   const controls: ControlsRef = useRef(null);
 
@@ -32,8 +41,8 @@ export default function VenueScene({
     >
       <color attach="background" args={["#050505"]} />
       <fog attach="fog" args={["#050505", 28, 60]} />
-      <ambientLight intensity={0.35} />
-      <LightSweep />
+      <ambientLight intensity={lights === "house" ? 0.75 : 0.3} />
+      <LightSweep mode={lights} />
       <VenueShell />
       {tables.map((table) => (
         <TableMesh
@@ -45,7 +54,15 @@ export default function VenueScene({
         />
       ))}
       <OrbitControls ref={controls} />
-      <CameraRig seat={seat} controls={controls} />
+      {tour ? (
+        <TourRig
+          controls={controls}
+          onStep={(i) => onTourStep?.(i)}
+          onEnd={() => onTourEnd?.()}
+        />
+      ) : (
+        <CameraRig seat={seat} controls={controls} />
+      )}
     </Canvas>
   );
 }

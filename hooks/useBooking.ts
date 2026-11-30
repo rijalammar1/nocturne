@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useState } from "react";
-import { WIZARD_STEPS, DEFAULT_ARRIVAL, DEFAULT_GUESTS } from "@/lib/constants";
+import {
+  DEFAULT_ARRIVAL,
+  DEFAULT_GUESTS,
+  HOLD_SECONDS,
+  WIZARD_STEPS,
+} from "@/lib/constants";
 import type { StepId } from "@/lib/constants";
 import { EVENTS, TABLES } from "@/lib/data";
 import {
@@ -10,6 +15,7 @@ import {
   getTableStatus,
   setServingTime,
 } from "@/lib/booking";
+import { demandFor, priceFor } from "@/lib/pricing";
 import type { BookingSummary, Cart, Table } from "@/lib/types";
 
 const STEP_ORDER = WIZARD_STEPS.map((s) => s.id);
@@ -23,15 +29,21 @@ export function useBooking() {
   const [arrival, setArrival] = useState(DEFAULT_ARRIVAL);
   const [cart, setCart] = useState<Cart>({});
   const [code, setCode] = useState<string | null>(null);
+  const [holdUntil, setHoldUntil] = useState<number | null>(null);
+  const [holdExpired, setHoldExpired] = useState(false);
 
   const event = useMemo(
     () => EVENTS.find((e) => e.id === eventId) ?? null,
     [eventId],
   );
-  const table = useMemo(
-    () => TABLES.find((t) => t.id === tableId) ?? null,
-    [tableId],
-  );
+  const demand = useMemo(() => (event ? demandFor(event) : null), [event]);
+
+  /** The selected table with demand pricing applied to its minimum spend. */
+  const table = useMemo(() => {
+    const base = TABLES.find((t) => t.id === tableId);
+    return base ? { ...base, minSpend: priceFor(base, demand) } : null;
+  }, [tableId, demand]);
+
   const lines = useMemo(() => buildTimeline(cart), [cart]);
   const totals = useMemo(() => calculateTotals(table, lines), [table, lines]);
 
@@ -46,7 +58,22 @@ export function useBooking() {
   const selectEvent = (id: string) => {
     setEventId(id);
     setTableId(null);
+    setHoldUntil(null);
   };
+
+  /** The hold starts with the first table pick and keeps running while the user switches tables. */
+  const selectTable = (id: string) => {
+    if (!tableId) setHoldUntil(Date.now() + HOLD_SECONDS * 1000);
+    setHoldExpired(false);
+    setTableId(id);
+  };
+
+  const expireHold = useCallback(() => {
+    setTableId(null);
+    setHoldUntil(null);
+    setHoldExpired(true);
+    setStep("table");
+  }, []);
 
   const setGuests = (count: number) => {
     setGuestsState(count);
@@ -67,6 +94,7 @@ export function useBooking() {
 
   const confirm = () => {
     setCode(createBookingCode());
+    setHoldUntil(null);
     setStep("confirmed");
   };
   const reset = () => {
@@ -75,6 +103,8 @@ export function useBooking() {
     setTableId(null);
     setCart({});
     setCode(null);
+    setHoldUntil(null);
+    setHoldExpired(false);
   };
 
   return {
@@ -82,6 +112,7 @@ export function useBooking() {
     stepIndex,
     event,
     table,
+    demand,
     guests,
     arrival,
     lines,
@@ -90,9 +121,11 @@ export function useBooking() {
     code,
     cart,
     canContinue,
+    holdUntil: table ? holdUntil : null,
+    holdExpired,
     statusOf,
     selectEvent,
-    selectTable: setTableId,
+    selectTable,
     setGuests,
     setArrival,
     changeQuantity: (itemId: string, delta: number) =>
@@ -104,5 +137,6 @@ export function useBooking() {
     back,
     confirm,
     reset,
+    expireHold,
   };
 }

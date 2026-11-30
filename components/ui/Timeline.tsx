@@ -1,12 +1,11 @@
+import { useI18n } from "@/lib/i18n";
 import type { TimelineLine } from "@/lib/types";
 
 export default function Timeline({ lines }: { lines: TimelineLine[] }) {
+  const { t } = useI18n();
+
   if (!lines.length) {
-    return (
-      <p className="text-sm text-white/40">
-        Nothing scheduled yet. Add items and pick a serving time.
-      </p>
-    );
+    return <p className="text-sm text-white/40">{t.menuStep.emptyTimeline}</p>;
   }
   return (
     <ol className="border-l border-white/15">
@@ -17,7 +16,7 @@ export default function Timeline({ lines }: { lines: TimelineLine[] }) {
             {line.time}
           </span>
           <span className="text-sm">
-            {line.qty}× {line.name}
+            {line.qty}× {t.menu[line.id]?.name ?? line.name}
           </span>
         </li>
       ))}

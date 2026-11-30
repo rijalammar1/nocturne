@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { WEEKDAYS, monthLayout, shiftMonth, toDateKey } from "@/lib/calendar";
+import { monthLayout, shiftMonth, toDateKey } from "@/lib/calendar";
 import { formatMonthTitle } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
 import type { NightEvent } from "@/lib/types";
 
 interface CalendarProps {
@@ -25,22 +26,25 @@ export default function Calendar({
   onMonthChange,
   onSelect,
 }: CalendarProps) {
+  const { t, locale } = useI18n();
   const { leadingBlanks, daysInMonth } = monthLayout(month);
 
   return (
     <div className="border border-white/10 p-5">
       <div className="mb-4 flex items-center justify-between">
-        <span className="font-display text-2xl">{formatMonthTitle(month)}</span>
+        <span className="font-display text-2xl">
+          {formatMonthTitle(month, locale)}
+        </span>
         <div className="flex gap-1">
           <button
-            aria-label="Previous month"
+            aria-label={t.date.prevMonth}
             className="btn btn-ghost !p-2"
             onClick={() => onMonthChange(shiftMonth(month, -1))}
           >
             <ChevronLeft size={16} />
           </button>
           <button
-            aria-label="Next month"
+            aria-label={t.date.nextMonth}
             className="btn btn-ghost !p-2"
             onClick={() => onMonthChange(shiftMonth(month, 1))}
           >
@@ -49,7 +53,7 @@ export default function Calendar({
         </div>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center">
-        {WEEKDAYS.map((d, i) => (
+        {t.date.weekdays.map((d, i) => (
           <span key={i} className="label py-1">
             {d}
           </span>
