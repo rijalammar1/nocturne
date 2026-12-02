@@ -10,8 +10,15 @@ import MenuStep from "./steps/MenuStep";
 import ReviewStep from "./steps/ReviewStep";
 import TableStep from "./steps/TableStep";
 
-export default function Reservation() {
-  const booking = useBooking();
+interface ReservationProps {
+  /** Event to have selected when the wizard opens (e.g. from the home page). */
+  initialEventId?: string | null;
+}
+
+export default function Reservation({
+  initialEventId = null,
+}: ReservationProps) {
+  const booking = useBooking(initialEventId);
   const { t } = useI18n();
   const { step, summary } = booking;
   const showHold =

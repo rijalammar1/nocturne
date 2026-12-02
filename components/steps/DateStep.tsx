@@ -17,6 +17,12 @@ interface DateStepProps {
   onArrivalChange: (arrival: string) => void;
 }
 
+/** First day of the month the event falls in. */
+const monthOf = (event: NightEvent) => {
+  const date = new Date(`${event.date}T12:00:00`);
+  return new Date(date.getFullYear(), date.getMonth(), 1);
+};
+
 export default function DateStep({
   event,
   guests,
@@ -26,7 +32,10 @@ export default function DateStep({
   onArrivalChange,
 }: DateStepProps) {
   const { t } = useI18n();
-  const [month, setMonth] = useState(FIRST_EVENT_MONTH);
+  // Open on the month of a preselected event so its date is visible right away.
+  const [month, setMonth] = useState(() =>
+    event ? monthOf(event) : FIRST_EVENT_MONTH,
+  );
 
   return (
     <section className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">

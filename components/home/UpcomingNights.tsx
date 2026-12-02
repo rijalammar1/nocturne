@@ -35,7 +35,7 @@ export default function UpcomingNights() {
             <li key={event.id}>
               <Reveal delay={i * 80}>
                 <Link
-                  href="/book"
+                  href={`/book?event=${event.id}`}
                   className="group grid items-center gap-4 py-6 md:grid-cols-[110px_1.4fr_1fr_auto]"
                 >
                   <span className="flex items-baseline gap-2">

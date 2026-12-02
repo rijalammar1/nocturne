@@ -21,9 +21,9 @@ import type { BookingSummary, Cart, Table } from "@/lib/types";
 const STEP_ORDER = WIZARD_STEPS.map((s) => s.id);
 
 /** All reservation state and actions. Components stay presentational. */
-export function useBooking() {
+export function useBooking(initialEventId: string | null = null) {
   const [step, setStep] = useState<StepId>("night");
-  const [eventId, setEventId] = useState<string | null>(null);
+  const [eventId, setEventId] = useState<string | null>(initialEventId);
   const [tableId, setTableId] = useState<string | null>(null);
   const [guests, setGuestsState] = useState(DEFAULT_GUESTS);
   const [arrival, setArrival] = useState(DEFAULT_ARRIVAL);
