@@ -1,8 +1,11 @@
 "use client";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { JOIN } from "@/lib/i18n/join";
+import { buildInviteUrl } from "@/lib/invite";
+import type { BookingSummary } from "@/lib/types";
 
 interface Member {
   name: string;
@@ -10,18 +13,17 @@ interface Member {
 }
 
 interface SplitBillProps {
-  total: number;
-  guests: number;
+  summary: BookingSummary;
   code: string;
 }
 
-export default function SplitBill({ total, guests, code }: SplitBillProps) {
-  const { t } = useI18n();
+export default function SplitBill({ summary, code }: SplitBillProps) {
+  const { t, locale } = useI18n();
+  const { guests, totals } = summary;
+  const total = totals.estimate;
+
   const [members, setMembers] = useState<Member[]>(() =>
-    Array.from({ length: guests }, (_, i) => ({
-      name: i === 0 ? "" : "",
-      paid: i === 0,
-    })),
+    Array.from({ length: guests }, (_, i) => ({ name: "", paid: i === 0 })),
   );
   const [copied, setCopied] = useState(false);
 
@@ -38,11 +40,18 @@ export default function SplitBill({ total, guests, code }: SplitBillProps) {
       all.map((m, i) => (i === index ? { ...m, ...patch } : m)),
     );
 
+  const inviteUrl = () =>
+    buildInviteUrl(window.location.origin, code, {
+      eventId: summary.event.id,
+      tableId: summary.table.id,
+      guests,
+      arrival: summary.arrival,
+      total,
+    });
+
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(
-        `${window.location.origin}/join/${code}`,
-      );
+      await navigator.clipboard.writeText(inviteUrl());
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -59,10 +68,18 @@ export default function SplitBill({ total, guests, code }: SplitBillProps) {
             {t.split.each(formatCurrency(share), guests)}
           </p>
         </div>
-        <button onClick={copyLink} className="btn btn-ghost !py-2.5">
-          {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
-          {copied ? t.split.copied : t.split.copyLink}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={copyLink} className="btn btn-ghost !py-2.5">
+            {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
+            {copied ? t.split.copied : t.split.copyLink}
+          </button>
+          <button
+            onClick={() => window.open(inviteUrl(), "_blank", "noopener")}
+            className="btn btn-ghost !py-2.5"
+          >
+            <ExternalLink size={14} /> {JOIN[locale].previewInvite}
+          </button>
+        </div>
       </div>
 
       <div className="mt-5">

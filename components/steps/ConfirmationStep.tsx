@@ -91,7 +91,7 @@ export default function ConfirmationStep({
         </button>
       </div>
 
-      <SplitBill total={totals.estimate} guests={guests} code={code} />
+      <SplitBill summary={summary} code={code} />
     </section>
   );
 }
