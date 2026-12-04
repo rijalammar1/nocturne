@@ -4,7 +4,7 @@ export const id: Dict = {
   language: "Bahasa",
   nav: {
     venue: "Venue",
-    nights: "Malam",
+    nights: "Event",
     how: "Cara kerja",
     book: "Pesan meja",
   },

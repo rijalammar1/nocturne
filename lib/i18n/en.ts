@@ -22,7 +22,7 @@ export const en = {
   language: "Language",
   nav: {
     venue: "Venue",
-    nights: "Nights",
+    nights: "Events",
     how: "How it works",
     book: "Book a table",
   },
