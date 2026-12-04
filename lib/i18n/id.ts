@@ -77,13 +77,7 @@ export const id: Dict = {
     reserved: "Terpesan",
     tooSmall: (n) => `Terlalu kecil untuk ${n}`,
   },
-  waiting: {
-    title: "DAFTAR TUNGGU",
-    text: "Meja-meja ini sudah terisi. Dapat kabar kalau ada yang kosong.",
-    notify: "Kabari aku",
-    notifying: "Akan dikabari",
-    note: "Prototype: tidak ada notifikasi yang benar-benar dikirim.",
-  },
+
   menuStep: {
     title: "PESAN DI MUKA",
     orders: "Pesanan",

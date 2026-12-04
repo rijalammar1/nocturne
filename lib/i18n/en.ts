@@ -95,13 +95,7 @@ export const en = {
     reserved: "Reserved",
     tooSmall: (n: number) => `Too small for ${n}`,
   },
-  waiting: {
-    title: "WAITING LIST",
-    text: "These tables are taken. Get pinged if one frees up.",
-    notify: "Notify me",
-    notifying: "Notifying",
-    note: "Prototype: no notifications are actually sent.",
-  },
+
   menuStep: {
     title: "PRE-ORDER",
     orders: "Orders",

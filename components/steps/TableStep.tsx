@@ -12,7 +12,6 @@ import DetailList from "../ui/DetailList";
 import FloorPlan from "../venue/FloorPlan";
 import Legend from "../venue/Legend";
 import type { LightMode } from "../venue/types";
-import WaitingList from "./WaitingList";
 
 const VenueScene = dynamic(() => import("../venue/VenueScene"), {
   ssr: false,
@@ -42,7 +41,6 @@ export default function TableStep({
   const [lights, setLights] = useState<LightMode>("peak");
   const [touring, setTouring] = useState(false);
   const [tourStep, setTourStep] = useState(0);
-  const [notified, setNotified] = useState<string[]>([]);
 
   const startTour = () => {
     setSeatView(false);
@@ -53,12 +51,7 @@ export default function TableStep({
     setTouring(false);
     setSeatView((on) => !on);
   };
-  const toggleNotify = (id: string) =>
-    setNotified((list) =>
-      list.includes(id) ? list.filter((x) => x !== id) : [...list, id],
-    );
 
-  const reservedTables = TABLES.filter((tbl) => statusOf(tbl) === "reserved");
   const stop = t.tour[tourStep] ?? t.tour[0];
   const hint = touring
     ? t.table.hintTour
@@ -132,68 +125,60 @@ export default function TableStep({
         <Legend guests={guests} hint={hint} />
       </div>
 
-      <div className="grid h-fit gap-6">
-        <aside className="border border-white/10 p-6">
-          {demand && (
-            <p className="label mb-4 !text-acid">
-              {t.demand[demand.level]} ·{" "}
-              {t.table.surcharge(surchargePercent(demand))}
-            </p>
-          )}
-          {table ? (
-            <>
-              <p className="label">{t.table.area(t.zoneShort[table.zone])}</p>
-              <h3 className="font-display text-7xl text-acid">{table.name}</h3>
+      <aside className="h-fit border border-white/10 p-6">
+        {demand && (
+          <p className="label mb-4 !text-acid">
+            {t.demand[demand.level]} ·{" "}
+            {t.table.surcharge(surchargePercent(demand))}
+          </p>
+        )}
+        {table ? (
+          <>
+            <p className="label">{t.table.area(t.zoneShort[table.zone])}</p>
+            <h3 className="font-display text-7xl text-acid">{table.name}</h3>
 
-              {note && (
-                <>
-                  <p className="mt-3 text-white/60">{note.summary}</p>
-                  <p className="label mt-5">
-                    {TABLE_INFO[locale].labels.highlights}
-                  </p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {note.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="label border border-white/15 px-2.5 py-1"
-                      >
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
+            {note && (
+              <>
+                <p className="mt-3 text-white/60">{note.summary}</p>
+                <p className="label mt-5">
+                  {TABLE_INFO[locale].labels.highlights}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {note.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="label border border-white/15 px-2.5 py-1"
+                    >
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
 
-              <div className="mt-6">
-                <DetailList
-                  rows={[
-                    [t.table.capacity, t.table.guestsCount(table.capacity)],
-                    [t.common.minimumSpend, formatCurrency(table.minSpend)],
-                    [t.table.yourParty, t.table.guestsCount(guests)],
-                    [t.table.status, t.table.available],
-                  ]}
-                />
-              </div>
-              <button
-                onClick={toggleSeatView}
-                className={`btn btn-ghost mt-5 w-full justify-center ${seatView ? "!border-acid !text-acid" : ""}`}
-              >
-                <Eye size={14} />{" "}
-                {seatView ? t.table.backToVenue : t.table.viewFrom}
-              </button>
-              <p className="mt-4 text-xs text-white/45">{t.table.note}</p>
-            </>
-          ) : (
-            <p className="label">{t.table.prompt}</p>
-          )}
-        </aside>
-
-        <WaitingList
-          tables={reservedTables}
-          notified={notified}
-          onToggle={toggleNotify}
-        />
-      </div>
+            <div className="mt-6">
+              <DetailList
+                rows={[
+                  [t.table.capacity, t.table.guestsCount(table.capacity)],
+                  [t.common.minimumSpend, formatCurrency(table.minSpend)],
+                  [t.table.yourParty, t.table.guestsCount(guests)],
+                  [t.table.status, t.table.available],
+                ]}
+              />
+            </div>
+            <button
+              onClick={toggleSeatView}
+              className={`btn btn-ghost mt-5 w-full justify-center ${seatView ? "!border-acid !text-acid" : ""}`}
+            >
+              <Eye size={14} />{" "}
+              {seatView ? t.table.backToVenue : t.table.viewFrom}
+            </button>
+            <p className="mt-4 text-xs text-white/45">{t.table.note}</p>
+          </>
+        ) : (
+          <p className="label">{t.table.prompt}</p>
+        )}
+      </aside>
     </section>
   );
 }
