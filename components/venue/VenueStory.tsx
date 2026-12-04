@@ -12,6 +12,7 @@ import DetailList from "../ui/DetailList";
 import RatingBar from "../ui/RatingBar";
 import NightSlider from "./NightSlider";
 import ZonePlan from "./ZonePlan";
+import ZoneTables from "./ZoneTables";
 
 const SAMPLE_NIGHT = EVENTS[1];
 const PEAK_MINUTE = 4 * 60; // 01:00
@@ -137,6 +138,8 @@ export default function VenueStory() {
               ]}
             />
           </div>
+
+          <ZoneTables zone={zone.id} />
 
           <Link href="/book" className="btn btn-acid mt-6 w-fit">
             {t.common.bookZone}

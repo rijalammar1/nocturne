@@ -4,6 +4,7 @@ import { Eye, Lightbulb, Play, Square, Zap } from "lucide-react";
 import { TABLES } from "@/lib/data";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { TABLE_INFO } from "@/lib/i18n/tables";
 import { surchargePercent } from "@/lib/pricing";
 import type { Demand } from "@/lib/pricing";
 import type { Table, TableStatus } from "@/lib/types";
@@ -36,7 +37,7 @@ export default function TableStep({
   statusOf,
   onPick,
 }: TableStepProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [seatView, setSeatView] = useState(false);
   const [lights, setLights] = useState<LightMode>("peak");
   const [touring, setTouring] = useState(false);
@@ -64,6 +65,7 @@ export default function TableStep({
     : seatView
       ? t.table.hintSeat
       : t.table.hintDefault;
+  const note = table ? TABLE_INFO[locale].tables[table.id] : null;
 
   return (
     <section className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
@@ -142,6 +144,26 @@ export default function TableStep({
             <>
               <p className="label">{t.table.area(t.zoneShort[table.zone])}</p>
               <h3 className="font-display text-7xl text-acid">{table.name}</h3>
+
+              {note && (
+                <>
+                  <p className="mt-3 text-white/60">{note.summary}</p>
+                  <p className="label mt-5">
+                    {TABLE_INFO[locale].labels.highlights}
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {note.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="label border border-white/15 px-2.5 py-1"
+                      >
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
               <div className="mt-6">
                 <DetailList
                   rows={[
