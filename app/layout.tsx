@@ -3,6 +3,8 @@ import { Anton, Inter } from "next/font/google";
 import AgeGate from "@/components/layout/AgeGate";
 import Intro from "@/components/layout/Intro";
 import Konami from "@/components/layout/Konami";
+import MiniPlayer from "@/components/sound/MiniPlayer";
+import { SoundProvider } from "@/components/sound/SoundProvider";
 import { AGE_FLAG_SCRIPT } from "@/lib/age";
 import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -40,11 +42,14 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         <LocaleProvider>
-          <AgeGate />
-          <Intro />
-          <Konami />
-          <div aria-hidden className="grain" />
-          {children}
+          <SoundProvider>
+            <AgeGate />
+            <Intro />
+            <Konami />
+            <div aria-hidden className="grain" />
+            {children}
+            <MiniPlayer />
+          </SoundProvider>
         </LocaleProvider>
       </body>
     </html>

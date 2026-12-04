@@ -1,8 +1,7 @@
 "use client";
 import { Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { startAmbient } from "@/lib/ambient";
-import type { Ambient } from "@/lib/ambient";
+import { useEffect, useRef } from "react";
+import { useSound } from "@/components/sound/SoundProvider";
 import { useI18n } from "@/lib/i18n";
 
 const BARS = 32;
@@ -11,9 +10,13 @@ const HEIGHT = 40;
 
 export default function SoundVisualizer() {
   const { t } = useI18n();
-  const [on, setOn] = useState(false);
+  const sound = useSound();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const ambient = useRef<Ambient | null>(null);
+
+  // The draw loop reads the latest playback state without being restarted.
+  const playing = useRef(false);
+  playing.current = sound.on && !sound.paused;
+  const { analyser } = sound;
 
   useEffect(() => {
     const el = canvas.current;
@@ -28,8 +31,8 @@ export default function SoundVisualizer() {
     const draw = (time: number) => {
       g.clearRect(0, 0, WIDTH, HEIGHT);
       g.fillStyle = "#c6ff00";
-      const live = ambient.current;
-      if (live) live.analyser.getByteFrequencyData(data);
+      const live = playing.current ? analyser.current : null;
+      if (live) live.getByteFrequencyData(data);
 
       for (let i = 0; i < BARS; i++) {
         const level = live
@@ -43,37 +46,18 @@ export default function SoundVisualizer() {
     };
     frame = requestAnimationFrame(draw);
 
-    return () => {
-      cancelAnimationFrame(frame);
-      ambient.current?.stop();
-      ambient.current = null;
-    };
-  }, []);
-
-  const toggle = () => {
-    if (ambient.current) {
-      ambient.current.stop();
-      ambient.current = null;
-      setOn(false);
-      return;
-    }
-    try {
-      ambient.current = startAmbient();
-      setOn(true);
-    } catch {
-      /* audio unsupported or blocked */
-    }
-  };
+    return () => cancelAnimationFrame(frame);
+  }, [analyser]);
 
   return (
     <div className="flex items-center gap-4">
       <button
-        onClick={toggle}
-        aria-pressed={on}
-        className={`btn btn-ghost !py-2.5 ${on ? "!border-acid !text-acid" : ""}`}
+        onClick={sound.toggle}
+        aria-pressed={sound.on}
+        className={`btn btn-ghost !py-2.5 ${sound.on ? "!border-acid !text-acid" : ""}`}
       >
-        {on ? <Volume2 size={14} /> : <VolumeX size={14} />}{" "}
-        {on ? t.hero.soundOn : t.hero.soundOff}
+        {sound.on ? <Volume2 size={14} /> : <VolumeX size={14} />}{" "}
+        {sound.on ? t.hero.soundOn : t.hero.soundOff}
       </button>
       <canvas
         ref={canvas}
