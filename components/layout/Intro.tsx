@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
+import { AGE_EVENT } from "@/lib/age";
 import { useI18n } from "@/lib/i18n";
 
 const WORD = "NOCTURNE".split("");
@@ -10,12 +11,13 @@ const STORAGE_KEY = "nocturne-intro-seen";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
-/** First-visit intro: wordmark reveal + counter, then the curtain lifts. Plays once per session. */
+/** First-visit intro: wordmark reveal + counter, then the curtain lifts. Plays once per session, after the age check. */
 export default function Intro() {
   const { t } = useI18n();
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [gone, setGone] = useState(false);
+  const [run, setRun] = useState(0); // changing this key restarts the letter animation
 
   useEffect(() => {
     const root = document.documentElement;
@@ -24,34 +26,45 @@ export default function Intro() {
       return;
     }
 
-    document.body.style.overflow = "hidden";
-    const start = performance.now();
     let frame = 0;
     let timer = 0;
 
-    const tick = (now: number) => {
-      const elapsed = Math.min(1, (now - start) / DURATION_MS);
-      setProgress(Math.round((1 - Math.pow(1 - elapsed, 3)) * 100));
-      if (elapsed < 1) {
-        frame = requestAnimationFrame(tick);
-        return;
-      }
+    const play = () => {
+      setRun((n) => n + 1);
+      document.body.style.overflow = "hidden";
+      const start = performance.now();
 
-      setExiting(true);
-      timer = window.setTimeout(() => {
-        try {
-          sessionStorage.setItem(STORAGE_KEY, "1");
-        } catch {
-          /* storage unavailable */
+      const tick = (now: number) => {
+        const elapsed = Math.min(1, (now - start) / DURATION_MS);
+        setProgress(Math.round((1 - Math.pow(1 - elapsed, 3)) * 100));
+        if (elapsed < 1) {
+          frame = requestAnimationFrame(tick);
+          return;
         }
-        root.dataset.intro = "seen";
-        document.body.style.overflow = "";
-        setGone(true);
-      }, EXIT_MS);
+
+        setExiting(true);
+        timer = window.setTimeout(() => {
+          try {
+            sessionStorage.setItem(STORAGE_KEY, "1");
+          } catch {
+            /* storage unavailable */
+          }
+          root.dataset.intro = "seen";
+          document.body.style.overflow = "";
+          setGone(true);
+        }, EXIT_MS);
+      };
+      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+
+    // While the age gate is open the intro waits behind it.
+    const waitingForAge =
+      root.dataset.age === "ask" || root.dataset.age === "denied";
+    if (waitingForAge) window.addEventListener(AGE_EVENT, play, { once: true });
+    else play();
 
     return () => {
+      window.removeEventListener(AGE_EVENT, play);
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       document.body.style.overflow = "";
@@ -62,7 +75,10 @@ export default function Intro() {
 
   return (
     <div className="intro" data-exiting={exiting} aria-hidden>
-      <div className="font-display text-6xl tracking-wider sm:text-8xl md:text-9xl">
+      <div
+        key={run}
+        className="font-display text-6xl tracking-wider sm:text-8xl md:text-9xl"
+      >
         {WORD.map((char, i) => (
           <span key={i} className="intro-letter">
             <span style={stagger(i)}>{char}</span>

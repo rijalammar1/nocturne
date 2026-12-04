@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
+import AgeGate from "@/components/layout/AgeGate";
 import Intro from "@/components/layout/Intro";
 import Konami from "@/components/layout/Konami";
+import { AGE_FLAG_SCRIPT } from "@/lib/age";
 import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
 import "./effects.css";
@@ -33,10 +35,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: AGE_FLAG_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_FLAG }} />
       </head>
       <body suppressHydrationWarning>
         <LocaleProvider>
+          <AgeGate />
           <Intro />
           <Konami />
           <div aria-hidden className="grain" />
