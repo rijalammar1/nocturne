@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { useHeaderHidden } from "@/hooks/useHeaderHidden";
 import { useI18n } from "@/lib/i18n";
+import { HOME } from "@/lib/i18n/home";
 import LanguageToggle from "./LanguageToggle";
 
 export default function SiteHeader() {
   const hidden = useHeaderHidden();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <header
@@ -16,6 +17,12 @@ export default function SiteHeader() {
         NOCTURNE<span className="text-acid">.</span>
       </Link>
       <nav className="flex items-center gap-4 sm:gap-6">
+        <Link
+          href="/#about"
+          className="label hidden hover:!text-white sm:block"
+        >
+          {HOME[locale].navAbout}
+        </Link>
         <Link href="/venue" className="label hidden hover:!text-white sm:block">
           {t.nav.venue}
         </Link>
