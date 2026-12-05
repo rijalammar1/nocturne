@@ -1,5 +1,9 @@
 import { formatLongDate } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
+import { localizeEvent } from "@/lib/i18n/localize";
 import type { NightEvent } from "@/lib/types";
+import PhotoAccess from "../ui/PhotoAccess";
+import PhotoCredit from "../ui/PhotoCredit";
 
 interface EventDetailsProps {
   event: NightEvent;
@@ -12,15 +16,18 @@ export default function EventDetails({
   availableTables,
   totalTables,
 }: EventDetailsProps) {
+  const { t, locale } = useI18n();
+  const shown = localizeEvent(event, t);
+
   return (
     <>
-      <p className="label">{formatLongDate(event.date)}</p>
+      <p className="label">{formatLongDate(event.date, locale)}</p>
       <h2 className="mt-2 font-display text-5xl">
-        {event.title.toUpperCase()}
+        {shown.title.toUpperCase()}
       </h2>
-      <p className="mt-1 text-white/55">{event.theme}</p>
+      <p className="mt-1 text-white/55">{shown.theme}</p>
       <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
-        {event.lineup.map((act) => (
+        {shown.lineup.map((act) => (
           <li key={act.dj} className="flex items-center justify-between py-3">
             <span
               className={
@@ -28,7 +35,9 @@ export default function EventDetails({
               }
             >
               {act.dj}
-              {act.headliner && <span className="label ml-3">Headliner</span>}
+              {act.headliner && (
+                <span className="label ml-3">{t.common.headliner}</span>
+              )}
             </span>
             <span className="text-sm tabular-nums text-white/55">
               {act.start} – {act.end}
@@ -36,10 +45,17 @@ export default function EventDetails({
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-white/55">Ticket · {event.ticket}</p>
-      <p className="mt-1 text-sm text-white/55">
-        {availableTables} of {totalTables} tables available
+      <p className="mt-4 text-sm text-white/55">
+        {t.date.ticket} · {shown.ticket}
       </p>
+      <p className="mt-1 text-sm text-white/55">
+        {t.date.tablesAvailable(availableTables, totalTables)}
+      </p>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+        <PhotoCredit event={shown} />
+        <PhotoAccess event={shown} />
+      </div>
     </>
   );
 }

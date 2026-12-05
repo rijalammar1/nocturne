@@ -1,4 +1,5 @@
 import About from "@/components/home/About";
+import EventPhotos from "@/components/home/EventPhotos";
 import Hero from "@/components/home/Hero";
 import HomeCta from "@/components/home/HomeCta";
 import HowItWorks from "@/components/home/HowItWorks";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Spaces />
         <WhyUs />
         <UpcomingNights />
+        <EventPhotos />
         <HowItWorks />
         <PosterStudio />
         <Visit />

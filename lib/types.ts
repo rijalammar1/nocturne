@@ -24,6 +24,12 @@ export interface Act {
   headliner?: boolean;
 }
 
+export interface Photographer {
+  name: string;
+  /** Instagram handle without the @, optional. */
+  instagram?: string;
+}
+
 export interface NightEvent {
   id: string;
   date: string; // ISO yyyy-mm-dd
@@ -32,6 +38,9 @@ export interface NightEvent {
   ticket: string;
   lineup: Act[];
   reserved: string[]; // table ids already taken
+  photographer: Photographer;
+  /** Google Drive folder with the event documentation. */
+  photosUrl: string;
 }
 
 export interface MenuItem {
