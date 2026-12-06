@@ -26,11 +26,10 @@ export default function MenuItemRow({
       className={`flex flex-col bg-ink ${entry ? "shadow-[inset_0_0_0_1px_var(--color-acid)]" : ""}`}
     >
       <MenuImage
-        src={item.image}
+        src={item.image ?? "/images/placeholder.jpg"}
         label={text.name}
         className="aspect-[4/3] w-full"
       />
-
       <div className="flex flex-1 flex-col gap-4 p-4">
         <div>
           <p className="font-display text-2xl leading-tight">
