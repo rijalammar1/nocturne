@@ -1,5 +1,9 @@
 import type { MenuItem } from "../types";
 
+/** Placeholder photos by keyword; `lock` keeps the same photo for an item. Replace with real photos later. */
+const photo = (keyword: string, lock: number) =>
+  `https://loremflickr.com/640/480/${keyword}?lock=${lock}`;
+
 export const MENU: MenuItem[] = [
   {
     id: "m1",
@@ -7,6 +11,7 @@ export const MENU: MenuItem[] = [
     name: "Wagyu Smash Burger",
     desc: "Double patty, pickles, burnt onion",
     price: 145_000,
+    image: photo("burger", 1),
   },
   {
     id: "m2",
@@ -14,6 +19,7 @@ export const MENU: MenuItem[] = [
     name: "Truffle Fries",
     desc: "Parmesan, garlic aioli",
     price: 85_000,
+    image: photo("fries", 2),
   },
   {
     id: "m3",
@@ -21,6 +27,7 @@ export const MENU: MenuItem[] = [
     name: "Sharing Platter",
     desc: "Wings, nuggets, dips — serves 4",
     price: 320_000,
+    image: photo("chickenwings", 3),
   },
   {
     id: "m4",
@@ -28,6 +35,7 @@ export const MENU: MenuItem[] = [
     name: "Acid Negroni",
     desc: "Gin, bitter, lime cordial",
     price: 130_000,
+    image: photo("negroni", 4),
   },
   {
     id: "m5",
@@ -35,6 +43,7 @@ export const MENU: MenuItem[] = [
     name: "Lychee Martini",
     desc: "Vodka, lychee, yuzu",
     price: 125_000,
+    image: photo("martini", 5),
   },
   {
     id: "m6",
@@ -42,6 +51,7 @@ export const MENU: MenuItem[] = [
     name: "Smoked Old Fashioned",
     desc: "Bourbon, demerara, cedar smoke",
     price: 140_000,
+    image: photo("whiskey", 6),
   },
   {
     id: "m7",
@@ -49,6 +59,7 @@ export const MENU: MenuItem[] = [
     name: "Vodka Bottle",
     desc: "Premium, with mixers",
     price: 2_400_000,
+    image: photo("vodka", 7),
   },
   {
     id: "m8",
@@ -56,6 +67,7 @@ export const MENU: MenuItem[] = [
     name: "Champagne Bottle",
     desc: "Brut NV",
     price: 3_800_000,
+    image: photo("champagne", 8),
   },
   {
     id: "m9",
@@ -63,6 +75,7 @@ export const MENU: MenuItem[] = [
     name: "Molten Chocolate",
     desc: "Salted caramel core",
     price: 95_000,
+    image: photo("chocolatecake", 9),
   },
   {
     id: "m10",
@@ -70,6 +83,7 @@ export const MENU: MenuItem[] = [
     name: "Matcha Basque Cheesecake",
     desc: "Served cold",
     price: 90_000,
+    image: photo("cheesecake", 10),
   },
   {
     id: "m11",
@@ -77,6 +91,7 @@ export const MENU: MenuItem[] = [
     name: "Sparkler Parade",
     desc: "Bottle delivered to the table with sparklers",
     price: 350_000,
+    image: photo("sparklers", 11),
   },
   {
     id: "m12",
@@ -84,6 +99,7 @@ export const MENU: MenuItem[] = [
     name: "Birthday Cake",
     desc: "Mini cake with candles, brought out on cue",
     price: 250_000,
+    image: photo("birthdaycake", 12),
   },
   {
     id: "m13",
@@ -91,6 +107,7 @@ export const MENU: MenuItem[] = [
     name: "DJ Shoutout",
     desc: "Your name called out on the mic",
     price: 500_000,
+    image: photo("dj", 13),
   },
   {
     id: "m14",
@@ -98,5 +115,6 @@ export const MENU: MenuItem[] = [
     name: "Confetti Cannon",
     desc: "One blast at the moment you choose",
     price: 300_000,
+    image: photo("confetti", 14),
   },
 ];

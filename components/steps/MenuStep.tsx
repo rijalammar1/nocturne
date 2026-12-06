@@ -40,7 +40,7 @@ export default function MenuStep({
             </button>
           ))}
         </div>
-        <ul className="divide-y divide-white/10">
+        <ul className="mt-6 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
           {MENU.filter((item) => item.cat === category).map((item) => (
             <MenuItemRow
               key={item.id}
