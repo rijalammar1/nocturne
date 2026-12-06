@@ -22,6 +22,9 @@ export default function Konami() {
     let timer = 0;
 
     const onKey = (e: KeyboardEvent) => {
+      // Browser autofill dispatches keydown events with no `key`.
+      if (typeof e.key !== "string") return;
+
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       progress =
         key === CODE[progress] ? progress + 1 : key === CODE[0] ? 1 : 0;
