@@ -1,8 +1,7 @@
 import type { MenuItem } from "../types";
 
-/** Placeholder photos by keyword; `lock` keeps the same photo for an item. Replace with real photos later. */
-const photo = (keyword: string, lock: number) =>
-  `https://loremflickr.com/640/480/${keyword}?lock=${lock}`;
+/** Files live in public/menu/ and are served from /menu/... (do not include "public"). */
+const local = (file: string) => `/menu/${file}`;
 
 export const MENU: MenuItem[] = [
   {
@@ -11,7 +10,8 @@ export const MENU: MenuItem[] = [
     name: "Wagyu Smash Burger",
     desc: "Double patty, pickles, burnt onion",
     price: 145_000,
-    image: photo("burger", 1),
+    emoji: "🍔",
+    image: local("burger.jpg"),
   },
   {
     id: "m2",
@@ -19,7 +19,8 @@ export const MENU: MenuItem[] = [
     name: "Truffle Fries",
     desc: "Parmesan, garlic aioli",
     price: 85_000,
-    image: photo("fries", 2),
+    emoji: "🍟",
+    image: local("fries.jpg"),
   },
   {
     id: "m3",
@@ -27,7 +28,8 @@ export const MENU: MenuItem[] = [
     name: "Sharing Platter",
     desc: "Wings, nuggets, dips — serves 4",
     price: 320_000,
-    image: photo("chickenwings", 3),
+    emoji: "🍗",
+    image: local("platter.jpg"),
   },
   {
     id: "m4",
@@ -35,7 +37,8 @@ export const MENU: MenuItem[] = [
     name: "Acid Negroni",
     desc: "Gin, bitter, lime cordial",
     price: 130_000,
-    image: photo("negroni", 4),
+    emoji: "🍹",
+    image: local("negroni.jpg"),
   },
   {
     id: "m5",
@@ -43,7 +46,8 @@ export const MENU: MenuItem[] = [
     name: "Lychee Martini",
     desc: "Vodka, lychee, yuzu",
     price: 125_000,
-    image: photo("martini", 5),
+    emoji: "🍸",
+    image: local("lychee-martini.jpg"),
   },
   {
     id: "m6",
@@ -51,7 +55,8 @@ export const MENU: MenuItem[] = [
     name: "Smoked Old Fashioned",
     desc: "Bourbon, demerara, cedar smoke",
     price: 140_000,
-    image: photo("whiskey", 6),
+    emoji: "🥃",
+    image: local("old-fashioned.jpg"),
   },
   {
     id: "m7",
@@ -59,7 +64,8 @@ export const MENU: MenuItem[] = [
     name: "Vodka Bottle",
     desc: "Premium, with mixers",
     price: 2_400_000,
-    image: photo("vodka", 7),
+    emoji: "🍾",
+    image: local("vodka.jpg"),
   },
   {
     id: "m8",
@@ -67,7 +73,8 @@ export const MENU: MenuItem[] = [
     name: "Champagne Bottle",
     desc: "Brut NV",
     price: 3_800_000,
-    image: photo("champagne", 8),
+    emoji: "🥂",
+    image: local("champagne.jpg"),
   },
   {
     id: "m9",
@@ -75,7 +82,8 @@ export const MENU: MenuItem[] = [
     name: "Molten Chocolate",
     desc: "Salted caramel core",
     price: 95_000,
-    image: photo("chocolatecake", 9),
+    emoji: "🍫",
+    image: local("molten-chocolate.jpg"),
   },
   {
     id: "m10",
@@ -83,7 +91,8 @@ export const MENU: MenuItem[] = [
     name: "Matcha Basque Cheesecake",
     desc: "Served cold",
     price: 90_000,
-    image: photo("cheesecake", 10),
+    emoji: "🍰",
+    image: local("cheesecake.jpg"),
   },
   {
     id: "m11",
@@ -91,7 +100,8 @@ export const MENU: MenuItem[] = [
     name: "Sparkler Parade",
     desc: "Bottle delivered to the table with sparklers",
     price: 350_000,
-    image: photo("sparklers", 11),
+    emoji: "🎇",
+    image: local("sparkler.jpg"),
   },
   {
     id: "m12",
@@ -99,7 +109,8 @@ export const MENU: MenuItem[] = [
     name: "Birthday Cake",
     desc: "Mini cake with candles, brought out on cue",
     price: 250_000,
-    image: photo("birthdaycake", 12),
+    emoji: "🎂",
+    image: local("birthday-cake.jpg"),
   },
   {
     id: "m13",
@@ -107,7 +118,8 @@ export const MENU: MenuItem[] = [
     name: "DJ Shoutout",
     desc: "Your name called out on the mic",
     price: 500_000,
-    image: photo("dj", 13),
+    emoji: "🎤",
+    image: local("dj-shoutout.jpg"),
   },
   {
     id: "m14",
@@ -115,6 +127,7 @@ export const MENU: MenuItem[] = [
     name: "Confetti Cannon",
     desc: "One blast at the moment you choose",
     price: 300_000,
-    image: photo("confetti", 14),
+    emoji: "🎉",
+    image: local("confetti.jpg"),
   },
 ];
