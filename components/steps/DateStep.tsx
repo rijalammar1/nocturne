@@ -38,7 +38,7 @@ export default function DateStep({
   );
 
   return (
-    <section className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+    <section className="grid gap-12 lg:grid-cols-[1fr_1.25fr]">
       <div>
         <h1 className="font-display text-6xl leading-[.95] md:text-7xl">
           {t.date.pickA}
@@ -55,6 +55,16 @@ export default function DateStep({
             onSelect={onSelectEvent}
           />
         </div>
+        {event && (
+          <div className="mt-6 border border-white/10 px-5 pb-5">
+            <PartyControls
+              guests={guests}
+              arrival={arrival}
+              onGuestsChange={onGuestsChange}
+              onArrivalChange={onArrivalChange}
+            />
+          </div>
+        )}
       </div>
 
       {event ? (
@@ -63,12 +73,6 @@ export default function DateStep({
             event={event}
             availableTables={countAvailableTables(event, TABLES)}
             totalTables={TABLES.length}
-          />
-          <PartyControls
-            guests={guests}
-            arrival={arrival}
-            onGuestsChange={onGuestsChange}
-            onArrivalChange={onArrivalChange}
           />
         </div>
       ) : (

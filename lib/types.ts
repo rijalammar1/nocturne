@@ -52,6 +52,8 @@ export interface MenuItem {
   desc: string;
   price: number;
   cat: MenuCategory;
+  /** Photo URL: an online link for now, or a local path like /menu/burger.jpg. */
+  image: string;
 }
 
 export interface CartEntry {
