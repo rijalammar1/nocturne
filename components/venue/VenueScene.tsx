@@ -6,6 +6,7 @@ import type { Table } from "@/lib/types";
 import CameraRig from "./CameraRig";
 import type { ControlsRef } from "./CameraRig";
 import { OVERVIEW_POSITION } from "./constants";
+import Crowd from "./Crowd";
 import LightSweep from "./LightSweep";
 import TableMesh from "./TableMesh";
 import TourRig from "./TourRig";
@@ -17,6 +18,8 @@ interface VenueSceneProps extends VenueViewProps {
   seat?: Table | null;
   lights?: LightMode;
   tour?: boolean;
+  /** Show the animated crowd. */
+  crowd?: boolean;
   onTourStep?: (index: number) => void;
   onTourEnd?: () => void;
 }
@@ -28,6 +31,7 @@ export default function VenueScene({
   seat = null,
   lights = "peak",
   tour = false,
+  crowd = false,
   onTourStep,
   onTourEnd,
 }: VenueSceneProps) {
@@ -53,6 +57,7 @@ export default function VenueScene({
           onPick={onPick}
         />
       ))}
+      {crowd && <Crowd tables={tables} statusOf={statusOf} />}
       <OrbitControls ref={controls} />
       {tour ? (
         <TourRig

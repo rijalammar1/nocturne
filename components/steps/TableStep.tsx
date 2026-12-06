@@ -98,6 +98,7 @@ export default function TableStep({
             seat={seatView ? table : null}
             lights={lights}
             tour={touring}
+            crowd={seatView || touring}
             onTourStep={setTourStep}
             onTourEnd={() => setTouring(false)}
           />

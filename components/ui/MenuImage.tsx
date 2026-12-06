@@ -2,27 +2,30 @@
 import { useState } from "react";
 
 interface MenuImageProps {
-  src: string;
-  /** Used for the fallback tile only; the photo itself is decorative. */
-  label: string;
+  src?: string;
+  emoji: string;
   className?: string;
 }
 
-/** Menu photo that degrades to a lettered tile if the image fails to load. */
+/** Menu photo that falls back to a big emoji tile when there is no photo or it fails to load. */
 export default function MenuImage({
   src,
-  label,
+  emoji,
   className = "",
 }: MenuImageProps) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (!src || failed) {
     return (
       <div
         aria-hidden
-        className={`grid place-items-center bg-steel font-display text-5xl text-white/20 ${className}`}
+        className={`grid place-items-center bg-steel text-6xl ${className}`}
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 50% 40%, rgb(198 255 0 / .12), transparent 65%)",
+        }}
       >
-        {label.charAt(0).toUpperCase()}
+        {emoji}
       </div>
     );
   }
@@ -33,6 +36,7 @@ export default function MenuImage({
       src={src}
       alt=""
       loading="lazy"
+      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`bg-steel object-cover ${className}`}
     />
