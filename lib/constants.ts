@@ -14,9 +14,11 @@ export const SERVING_SLOTS: string[] = Array.from(
 );
 export const ARRIVAL_SLOTS = SERVING_SLOTS.slice(0, 8);
 
+/** Fallbacks used downstream while the details form is still empty. */
 export const DEFAULT_GUESTS = 4;
-export const MAX_GUESTS = 10;
 export const DEFAULT_ARRIVAL = "21:00";
+export const MAX_GUESTS = 10;
+export const MIN_NAME_LENGTH = 2;
 export const FIRST_EVENT_MONTH = new Date(2026, 11, 1);
 export const HOLD_SECONDS = 10 * 60;
 
@@ -30,6 +32,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 
 export const WIZARD_STEPS = [
   { id: "night", label: "Night" },
+  { id: "details", label: "Details" },
   { id: "table", label: "Table" },
   { id: "menu", label: "Menu" },
   { id: "review", label: "Review" },

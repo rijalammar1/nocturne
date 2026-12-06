@@ -6,6 +6,7 @@ import HoldTimer from "./layout/HoldTimer";
 import StepFooter from "./layout/StepFooter";
 import ConfirmationStep from "./steps/ConfirmationStep";
 import DateStep from "./steps/DateStep";
+import DetailsStep from "./steps/DetailsStep";
 import MenuStep from "./steps/MenuStep";
 import ReviewStep from "./steps/ReviewStep";
 import TableStep from "./steps/TableStep";
@@ -22,7 +23,10 @@ export default function Reservation({
   const { t } = useI18n();
   const { step, summary } = booking;
   const showHold =
-    booking.holdUntil !== null && step !== "night" && step !== "confirmed";
+    booking.holdUntil !== null &&
+    step !== "night" &&
+    step !== "details" &&
+    step !== "confirmed";
 
   return (
     <div className="min-h-screen">
@@ -49,13 +53,20 @@ export default function Reservation({
         )}
 
         {step === "night" && (
-          <DateStep
+          <DateStep event={booking.event} onSelectEvent={booking.selectEvent} />
+        )}
+        {step === "details" && booking.event && (
+          <DetailsStep
             event={booking.event}
-            guests={booking.guests}
-            arrival={booking.arrival}
-            onSelectEvent={booking.selectEvent}
-            onGuestsChange={booking.setGuests}
-            onArrivalChange={booking.setArrival}
+            guests={booking.guestsInput}
+            name={booking.name}
+            arrival={booking.arrivalInput}
+            splitBill={booking.splitBill}
+            onGuests={booking.setGuests}
+            onName={booking.setName}
+            onArrival={booking.setArrival}
+            onSplitBill={booking.setSplitBill}
+            onChangeDate={() => booking.goTo("night")}
           />
         )}
         {step === "table" && booking.event && (

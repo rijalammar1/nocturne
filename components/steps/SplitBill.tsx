@@ -31,9 +31,10 @@ export default function SplitBill({ summary, code }: SplitBillProps) {
   const paidCount = members.filter((m) => m.paid).length;
   const collected = Math.min(total, paidCount * share);
 
-  // Names stay empty until edited, so the default label follows the current language.
+  // Names stay empty until edited, so defaults follow the language; the first guest is the booker.
   const displayName = (member: Member, index: number) =>
-    member.name || (index === 0 ? t.split.you : t.split.guest(index));
+    member.name ||
+    (index === 0 ? summary.name || t.split.you : t.split.guest(index));
 
   const update = (index: number, patch: Partial<Member>) =>
     setMembers((all) =>

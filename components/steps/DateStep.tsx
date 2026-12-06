@@ -6,15 +6,10 @@ import { useI18n } from "@/lib/i18n";
 import type { NightEvent } from "@/lib/types";
 import Calendar from "./Calendar";
 import EventDetails from "./EventDetails";
-import PartyControls from "./PartyControls";
 
 interface DateStepProps {
   event: NightEvent | null;
-  guests: number;
-  arrival: string;
   onSelectEvent: (eventId: string) => void;
-  onGuestsChange: (guests: number) => void;
-  onArrivalChange: (arrival: string) => void;
 }
 
 /** First day of the month the event falls in. */
@@ -23,14 +18,7 @@ const monthOf = (event: NightEvent) => {
   return new Date(date.getFullYear(), date.getMonth(), 1);
 };
 
-export default function DateStep({
-  event,
-  guests,
-  arrival,
-  onSelectEvent,
-  onGuestsChange,
-  onArrivalChange,
-}: DateStepProps) {
+export default function DateStep({ event, onSelectEvent }: DateStepProps) {
   const { t } = useI18n();
   // Open on the month of a preselected event so its date is visible right away.
   const [month, setMonth] = useState(() =>
@@ -55,16 +43,6 @@ export default function DateStep({
             onSelect={onSelectEvent}
           />
         </div>
-        {event && (
-          <div className="mt-6 border border-white/10 px-5 pb-5">
-            <PartyControls
-              guests={guests}
-              arrival={arrival}
-              onGuestsChange={onGuestsChange}
-              onArrivalChange={onArrivalChange}
-            />
-          </div>
-        )}
       </div>
 
       {event ? (

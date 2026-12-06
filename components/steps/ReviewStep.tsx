@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { formatCurrency, formatLongDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { DETAILS } from "@/lib/i18n/details";
 import { localizeEvent } from "@/lib/i18n/localize";
 import type { BookingSummary } from "@/lib/types";
 import DetailList from "../ui/DetailList";
@@ -18,7 +19,8 @@ export default function ReviewStep({
   onConfirm,
 }: ReviewStepProps) {
   const { t, locale } = useI18n();
-  const { table, guests, arrival, lines, totals } = summary;
+  const d = DETAILS[locale];
+  const { table, guests, arrival, lines, totals, name, splitBill } = summary;
   const event = localizeEvent(summary.event, t);
   const headliner = event.lineup.find((a) => a.headliner)?.dj ?? "—";
 
@@ -31,8 +33,10 @@ export default function ReviewStep({
           <DetailList
             rows={[
               [t.review.table, `${table.name} · ${t.zoneShort[table.zone]}`],
+              [d.bookedUnder, name || "—"],
               [t.common.guests, String(guests)],
               [t.common.arrival, arrival],
+              [d.bill, splitBill ? d.splitYesShort : d.splitNoShort],
               [t.common.headliner, headliner],
             ]}
           />

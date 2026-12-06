@@ -52,8 +52,10 @@ export interface MenuItem {
   desc: string;
   price: number;
   cat: MenuCategory;
-  /** Photo URL: an online link for now, or a local path like /menu/burger.jpg. */
-  image: string;
+  /** Shown big when there is no photo, or when the photo fails to load. */
+  emoji: string;
+  /** Photo URL (online link or a local path like /menu/burger.jpg). Optional. */
+  image?: string;
 }
 
 export interface CartEntry {
@@ -77,4 +79,7 @@ export interface BookingSummary {
   arrival: string;
   lines: TimelineLine[];
   totals: Totals;
+  /** Name the booking is under and whether the bill is split. Not set on invite pages. */
+  name?: string;
+  splitBill?: boolean;
 }

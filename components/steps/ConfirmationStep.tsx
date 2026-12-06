@@ -2,6 +2,7 @@ import { CalendarPlus, Download } from "lucide-react";
 import { downloadIcs } from "@/lib/calendar-export";
 import { formatCurrency, formatLongDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { DETAILS } from "@/lib/i18n/details";
 import { localizeEvent, localizeLine } from "@/lib/i18n/localize";
 import { downloadPoster } from "@/lib/poster";
 import type { BookingSummary } from "@/lib/types";
@@ -22,7 +23,8 @@ export default function ConfirmationStep({
   onReset,
 }: ConfirmationStepProps) {
   const { t, locale } = useI18n();
-  const { table, guests, arrival, lines, totals } = summary;
+  const d = DETAILS[locale];
+  const { table, guests, arrival, lines, totals, name, splitBill } = summary;
 
   // Same booking, with the current language applied to event and menu text.
   const localized: BookingSummary = {
@@ -58,9 +60,11 @@ export default function ConfirmationStep({
           <div className="mt-5">
             <DetailList
               rows={[
+                [d.bookedUnder, name || "—"],
                 [t.review.table, `${table.name} · ${t.zoneShort[table.zone]}`],
                 [t.common.guests, String(guests)],
                 [t.common.arrival, arrival],
+                [d.bill, splitBill ? d.splitYesShort : d.splitNoShort],
                 [t.common.estimatedTotal, formatCurrency(totals.estimate)],
               ]}
             />
@@ -91,7 +95,7 @@ export default function ConfirmationStep({
         </button>
       </div>
 
-      <SplitBill summary={summary} code={code} />
+      {splitBill && <SplitBill summary={summary} code={code} />}
     </section>
   );
 }
