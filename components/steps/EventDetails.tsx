@@ -1,5 +1,6 @@
 import { formatLongDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { CALENDAR } from "@/lib/i18n/calendar";
 import { localizeEvent } from "@/lib/i18n/localize";
 import type { NightEvent } from "@/lib/types";
 import PhotoAccess from "../ui/PhotoAccess";
@@ -18,10 +19,17 @@ export default function EventDetails({
 }: EventDetailsProps) {
   const { t, locale } = useI18n();
   const shown = localizeEvent(event, t);
+  const special = event.kind === "special";
 
   return (
     <>
-      <p className="label">{formatLongDate(event.date, locale)}</p>
+      <p className="label">
+        {formatLongDate(event.date, locale)}
+        <span className={`ml-3 ${special ? "!text-amber-300" : "!text-acid"}`}>
+          {CALENDAR[locale][event.kind]}
+          {special && " ✦"}
+        </span>
+      </p>
       <h2 className="mt-2 font-display text-5xl">
         {shown.title.toUpperCase()}
       </h2>

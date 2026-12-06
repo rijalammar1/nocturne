@@ -6,6 +6,7 @@ export type MenuCategory =
   | "Bottles"
   | "Dessert"
   | "Celebration";
+export type EventKind = "weekly" | "special";
 
 export interface Table {
   id: string;
@@ -33,6 +34,8 @@ export interface Photographer {
 export interface NightEvent {
   id: string;
   date: string; // ISO yyyy-mm-dd
+  /** Regular weekly night or a one-off special event. */
+  kind: EventKind;
   title: string;
   theme: string;
   ticket: string;

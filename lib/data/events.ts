@@ -7,6 +7,7 @@ export const EVENTS: NightEvent[] = [
   {
     id: "e1",
     date: "2026-12-04",
+    kind: "weekly",
     title: "Low Frequency",
     theme: "Dub techno & deep warehouse",
     ticket: "Free entry before 23:00 · Rp 150.000 after",
@@ -22,6 +23,7 @@ export const EVENTS: NightEvent[] = [
   {
     id: "e2",
     date: "2026-12-05",
+    kind: "weekly",
     title: "Acid Saturday",
     theme: "303 squelch, all night",
     ticket: "Rp 250.000 · includes one drink",
@@ -37,6 +39,7 @@ export const EVENTS: NightEvent[] = [
   {
     id: "e3",
     date: "2026-12-11",
+    kind: "weekly",
     title: "Underground Social",
     theme: "House, garage & breaks",
     ticket: "Rp 100.000",
@@ -51,6 +54,7 @@ export const EVENTS: NightEvent[] = [
   {
     id: "e4",
     date: "2026-12-12",
+    kind: "weekly",
     title: "Hardgroove",
     theme: "Peak-time techno",
     ticket: "Rp 300.000",
@@ -66,6 +70,7 @@ export const EVENTS: NightEvent[] = [
   {
     id: "e5",
     date: "2026-12-31",
+    kind: "special",
     title: "Year Zero",
     theme: "New Year's Eve countdown",
     ticket: "Rp 750.000 · tables only",
