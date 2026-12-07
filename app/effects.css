@@ -23,8 +23,42 @@ html[data-age="denied"] .age-gate {
   display: grid;
 }
 
+/* Flip card: both faces share one grid cell, so the card is as tall as its taller face */
+.flip {
+  height: 100%;
+  perspective: 1200px;
+}
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Horizontal sliders without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-disco="on"] body {
     animation: none;
+  }
+  .flip-inner {
+    transition: none;
   }
 }
