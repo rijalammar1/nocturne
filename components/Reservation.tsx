@@ -21,7 +21,7 @@ export default function Reservation({
 }: ReservationProps) {
   const booking = useBooking(initialEventId);
   const { t } = useI18n();
-  const { step, summary } = booking;
+  const { step, summary, bill } = booking;
   const showHold =
     booking.holdUntil !== null &&
     step !== "night" &&
@@ -87,16 +87,21 @@ export default function Reservation({
             onTimeChange={booking.changeServingTime}
           />
         )}
-        {step === "review" && summary && (
+        {step === "review" && summary && bill && (
           <ReviewStep
             summary={summary}
+            bill={bill}
+            onMethod={booking.setPaymentMethod}
+            onApplyCode={booking.applyCode}
+            onRemoveCode={booking.removeCode}
             onEditOrders={() => booking.goTo("menu")}
             onConfirm={booking.confirm}
           />
         )}
-        {step === "confirmed" && summary && booking.code && (
+        {step === "confirmed" && summary && bill && booking.code && (
           <ConfirmationStep
             summary={summary}
+            bill={bill}
             code={booking.code}
             onReset={booking.reset}
           />

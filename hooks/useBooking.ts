@@ -16,6 +16,8 @@ import {
   getTableStatus,
   setServingTime,
 } from "@/lib/booking";
+import { computeBill, evaluateDiscount, findDiscount } from "@/lib/billing";
+import type { ApplyResult, PaymentMethod } from "@/lib/billing";
 import { demandFor, priceFor } from "@/lib/pricing";
 import type { BookingSummary, Cart, Table } from "@/lib/types";
 
@@ -33,6 +35,8 @@ export function useBooking(initialEventId: string | null = null) {
   const [name, setName] = useState("");
   const [splitBill, setSplitBill] = useState<boolean | null>(null);
   const [cart, setCart] = useState<Cart>({});
+  const [codes, setCodes] = useState<string[]>([]);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("qris");
   const [code, setCode] = useState<string | null>(null);
   const [holdUntil, setHoldUntil] = useState<number | null>(null);
   const [holdExpired, setHoldExpired] = useState(false);
@@ -60,6 +64,21 @@ export function useBooking(initialEventId: string | null = null) {
   const lines = useMemo(() => buildTimeline(cart), [cart]);
   const totals = useMemo(() => calculateTotals(table, lines), [table, lines]);
 
+  const bill = useMemo(
+    () =>
+      event && table
+        ? computeBill({
+            table,
+            lines,
+            event,
+            arrival,
+            codes,
+            method: paymentMethod,
+          })
+        : null,
+    [event, table, lines, arrival, codes, paymentMethod],
+  );
+
   const summary: BookingSummary | null =
     event && table
       ? {
@@ -83,6 +102,7 @@ export function useBooking(initialEventId: string | null = null) {
     setEventId(id);
     setTableId(null);
     setHoldUntil(null);
+    setCodes([]);
   };
 
   /** The hold starts with the first table pick and keeps running while the user switches tables. */
@@ -106,6 +126,28 @@ export function useBooking(initialEventId: string | null = null) {
       return selected && selected.capacity >= count ? current : null;
     });
   };
+
+  /** One referral code and one promo code can be active at the same time; a new code replaces the same kind. */
+  const applyCode = (raw: string): ApplyResult => {
+    const value = raw.trim().toUpperCase();
+    if (!event) return { ok: false, reason: "unknown" };
+    if (codes.includes(value)) return { ok: false, reason: "duplicate" };
+    const result = evaluateDiscount(value, {
+      eventId: event.id,
+      arrival,
+      lines,
+      orders: totals.orders,
+    });
+    if (!result.ok)
+      return { ok: false, reason: result.reason, detail: result.detail };
+    setCodes((current) => [
+      ...current.filter((c) => findDiscount(c)?.kind !== result.rule.kind),
+      value,
+    ]);
+    return { ok: true };
+  };
+  const removeCode = (value: string) =>
+    setCodes((current) => current.filter((c) => c !== value));
 
   const stepIndex = STEP_ORDER.indexOf(step as (typeof STEP_ORDER)[number]);
   const canContinue =
@@ -142,6 +184,8 @@ export function useBooking(initialEventId: string | null = null) {
     setArrivalInput(null);
     setName("");
     setSplitBill(null);
+    setCodes([]);
+    setPaymentMethod("qris");
     setHoldUntil(null);
     setHoldExpired(false);
   };
@@ -157,6 +201,7 @@ export function useBooking(initialEventId: string | null = null) {
     lines,
     totals,
     summary,
+    bill,
     code,
     cart,
     canContinue,
@@ -165,6 +210,7 @@ export function useBooking(initialEventId: string | null = null) {
     name,
     splitBill,
     detailsComplete,
+    paymentMethod,
     holdUntil: table ? holdUntil : null,
     holdExpired,
     statusOf,
@@ -173,6 +219,9 @@ export function useBooking(initialEventId: string | null = null) {
     setGuests,
     setName,
     setSplitBill,
+    setPaymentMethod,
+    applyCode,
+    removeCode,
     setArrival: setArrivalInput,
     changeQuantity: (itemId: string, delta: number) =>
       setCart((c) => changeQuantity(c, itemId, delta, arrival)),

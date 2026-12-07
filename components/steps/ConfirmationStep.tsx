@@ -1,7 +1,9 @@
 import { CalendarPlus, Download } from "lucide-react";
+import type { Bill } from "@/lib/billing";
 import { downloadIcs } from "@/lib/calendar-export";
 import { formatCurrency, formatLongDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { BILLING } from "@/lib/i18n/billing";
 import { DETAILS } from "@/lib/i18n/details";
 import { localizeEvent, localizeLine } from "@/lib/i18n/localize";
 import { downloadPoster } from "@/lib/poster";
@@ -13,18 +15,21 @@ import TicketQr from "./TicketQr";
 
 interface ConfirmationStepProps {
   summary: BookingSummary;
+  bill: Bill;
   code: string;
   onReset: () => void;
 }
 
 export default function ConfirmationStep({
   summary,
+  bill,
   code,
   onReset,
 }: ConfirmationStepProps) {
   const { t, locale } = useI18n();
   const d = DETAILS[locale];
-  const { table, guests, arrival, lines, totals, name, splitBill } = summary;
+  const b = BILLING[locale];
+  const { table, guests, arrival, lines, name, splitBill } = summary;
 
   // Same booking, with the current language applied to event and menu text.
   const localized: BookingSummary = {
@@ -65,10 +70,21 @@ export default function ConfirmationStep({
                 [t.common.guests, String(guests)],
                 [t.common.arrival, arrival],
                 [d.bill, splitBill ? d.splitYesShort : d.splitNoShort],
-                [t.common.estimatedTotal, formatCurrency(totals.estimate)],
+                [t.common.estimatedTotal, formatCurrency(bill.total)],
               ]}
             />
           </div>
+
+          <p className="label mb-3 mt-6">{b.receipt.title}</p>
+          <DetailList
+            rows={[
+              [b.receipt.method, b.methods[bill.method].name],
+              [b.receipt.paidNow, formatCurrency(bill.payNow)],
+              [b.receipt.atVenue, formatCurrency(bill.payAtVenue)],
+              [b.receipt.reference, code],
+            ]}
+          />
+
           <p className="label mb-3 mt-6">{t.common.servingTimeline}</p>
           <Timeline lines={lines} />
         </div>
@@ -95,7 +111,9 @@ export default function ConfirmationStep({
         </button>
       </div>
 
-      {splitBill && <SplitBill summary={summary} code={code} />}
+      {splitBill && (
+        <SplitBill summary={summary} code={code} total={bill.total} />
+      )}
     </section>
   );
 }

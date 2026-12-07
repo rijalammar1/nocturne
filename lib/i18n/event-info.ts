@@ -80,7 +80,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
           },
           {
             title: "Early table deal",
-            text: "Book a table and arrive before 22:00 to get a welcome shot for the whole group.",
+            text: "Book a table and arrive before 22:00 to get Rp 100.000 off your pre-orders. Enter the code when you pay.",
             code: "EARLY",
           },
         ],
@@ -96,7 +96,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
           },
           {
             title: "Birthday on the night?",
-            text: "Tell us when you book and we bring a sparkler to your table.",
+            text: "Add the Sparkler Parade to your pre-order and the first one is on us. Enter the code when you pay.",
             code: "BDAY",
           },
         ],
@@ -112,7 +112,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
           },
           {
             title: "Bring a friend",
-            text: "Two Acid Negronis for the price of one at the bar before midnight.",
+            text: "Order Acid Negronis in pairs and every second one is on us. Enter the code when you pay.",
             code: "BUDDY",
           },
         ],
@@ -124,7 +124,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
         promos: [
           {
             title: "Bottle bundle",
-            text: "Pre-order a champagne bottle and we deliver it with sparklers at a special price.",
+            text: "Pre-order a champagne bottle and get 15% off it. Enter the code when you pay.",
             code: "BUBBLES",
           },
         ],
@@ -191,7 +191,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
           },
           {
             title: "Promo meja awal",
-            text: "Pesan meja dan datang sebelum 22:00 untuk mendapat welcome shot untuk seluruh rombongan.",
+            text: "Pesan meja dan datang sebelum 22:00 untuk potongan Rp 100.000 pada pesananmu. Masukkan kode saat membayar.",
             code: "EARLY",
           },
         ],
@@ -207,7 +207,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
           },
           {
             title: "Ulang tahun malam itu?",
-            text: "Kabari kami saat memesan dan kami antar kembang api ke mejamu.",
+            text: "Tambahkan Sparkler Parade ke pesananmu dan yang pertama gratis. Masukkan kode saat membayar.",
             code: "BDAY",
           },
         ],
@@ -223,7 +223,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
           },
           {
             title: "Ajak teman",
-            text: "Dua Acid Negroni dengan harga satu di bar sebelum tengah malam.",
+            text: "Pesan Acid Negroni berpasangan dan setiap yang kedua gratis. Masukkan kode saat membayar.",
             code: "BUDDY",
           },
         ],
@@ -235,7 +235,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
         promos: [
           {
             title: "Paket botol",
-            text: "Pesan botol champagne di muka dan kami antar dengan kembang api dengan harga spesial.",
+            text: "Pesan botol champagne di muka dan dapat diskon 15%. Masukkan kode saat membayar.",
             code: "BUBBLES",
           },
         ],

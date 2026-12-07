@@ -1,32 +1,60 @@
+"use client";
 import { Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { ApplyResult, Bill, PaymentMethod } from "@/lib/billing";
 import { formatCurrency, formatLongDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { BILLING } from "@/lib/i18n/billing";
 import { DETAILS } from "@/lib/i18n/details";
 import { localizeEvent } from "@/lib/i18n/localize";
 import type { BookingSummary } from "@/lib/types";
 import DetailList from "../ui/DetailList";
 import Timeline from "../ui/Timeline";
+import BillBreakdown from "./BillBreakdown";
+import CodeInput from "./CodeInput";
+import PaymentMethods from "./PaymentMethods";
+
+const PROCESSING_MS = 1400;
 
 interface ReviewStepProps {
   summary: BookingSummary;
+  bill: Bill;
+  onMethod: (method: PaymentMethod) => void;
+  onApplyCode: (raw: string) => ApplyResult;
+  onRemoveCode: (code: string) => void;
   onEditOrders: () => void;
   onConfirm: () => void;
 }
 
 export default function ReviewStep({
   summary,
+  bill,
+  onMethod,
+  onApplyCode,
+  onRemoveCode,
   onEditOrders,
   onConfirm,
 }: ReviewStepProps) {
   const { t, locale } = useI18n();
   const d = DETAILS[locale];
-  const { table, guests, arrival, lines, totals, name, splitBill } = summary;
+  const b = BILLING[locale];
+  const { table, guests, arrival, lines, name, splitBill } = summary;
   const event = localizeEvent(summary.event, t);
   const headliner = event.lineup.find((a) => a.headliner)?.dj ?? "—";
 
+  const [paying, setPaying] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Simulated payment: no gateway yet, so wait briefly and confirm.
+  const pay = () => {
+    setPaying(true);
+    timer.current = window.setTimeout(onConfirm, PROCESSING_MS);
+  };
+
   return (
     <section className="grid gap-8 lg:grid-cols-2">
-      <div className="border border-white/10 p-6">
+      <div className="h-fit border border-white/10 p-6">
         <p className="label">{formatLongDate(event.date, locale)}</p>
         <h2 className="font-display text-5xl">{event.title.toUpperCase()}</h2>
         <div className="mt-6">
@@ -43,36 +71,36 @@ export default function ReviewStep({
         </div>
         <p className="label mb-3 mt-6">{t.common.servingTimeline}</p>
         <Timeline lines={lines} />
-        <button onClick={onEditOrders} className="btn btn-ghost mt-4">
+        <button
+          onClick={onEditOrders}
+          disabled={paying}
+          className="btn btn-ghost mt-4"
+        >
           {t.review.editOrders}
         </button>
       </div>
 
-      <div className="h-fit border border-white/10 p-6">
-        <p className="label mb-4">{t.review.cost}</p>
-        <div className="space-y-3 text-sm">
-          <div className="flex justify-between">
-            <span className="text-white/50">{t.common.minimumSpend}</span>
-            <span>{formatCurrency(totals.minSpend)}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-white/50">{t.review.preOrdered}</span>
-            <span>{formatCurrency(totals.orders)}</span>
-          </div>
-          <div className="flex justify-between border-t border-white/10 pt-4">
-            <span>{t.common.estimatedTotal}</span>
-            <span className="font-display text-3xl text-acid">
-              {formatCurrency(totals.estimate)}
-            </span>
-          </div>
+      <div className="grid h-fit gap-6 border border-white/10 p-6">
+        <CodeInput bill={bill} onApply={onApplyCode} onRemove={onRemoveCode} />
+        <BillBreakdown bill={bill} />
+        <PaymentMethods value={bill.method} onChange={onMethod} />
+
+        <div>
+          <button
+            onClick={pay}
+            disabled={paying}
+            className="btn btn-acid w-full justify-center"
+          >
+            {paying ? (
+              b.processing
+            ) : (
+              <>
+                <Check size={14} /> {b.pay(formatCurrency(bill.payNow))}
+              </>
+            )}
+          </button>
+          <p className="mt-3 text-xs text-white/45">{b.note}</p>
         </div>
-        <p className="mt-4 text-xs text-white/45">{t.review.note}</p>
-        <button
-          onClick={onConfirm}
-          className="btn btn-acid mt-6 w-full justify-center"
-        >
-          <Check size={14} /> {t.review.confirm}
-        </button>
       </div>
     </section>
   );

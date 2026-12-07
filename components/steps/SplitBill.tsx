@@ -15,12 +15,13 @@ interface Member {
 interface SplitBillProps {
   summary: BookingSummary;
   code: string;
+  /** Estimated bill including discounts, service charge, tax and fees. */
+  total: number;
 }
 
-export default function SplitBill({ summary, code }: SplitBillProps) {
+export default function SplitBill({ summary, code, total }: SplitBillProps) {
   const { t, locale } = useI18n();
-  const { guests, totals } = summary;
-  const total = totals.estimate;
+  const { guests } = summary;
 
   const [members, setMembers] = useState<Member[]>(() =>
     Array.from({ length: guests }, (_, i) => ({ name: "", paid: i === 0 })),
