@@ -6,6 +6,7 @@ import HowItWorks from "@/components/home/HowItWorks";
 import Marquee from "@/components/home/Marquee";
 import PosterStudio from "@/components/home/PosterStudio";
 import Spaces from "@/components/home/Spaces";
+import Specials from "@/components/home/Specials";
 import Stats from "@/components/home/Stats";
 import UpcomingNights from "@/components/home/UpcomingNights";
 import Visit from "@/components/home/Visit";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Stats />
         <Spaces />
         <WhyUs />
+        <Specials />
         <UpcomingNights />
         <EventPhotos />
         <HowItWorks />
