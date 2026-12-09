@@ -1,14 +1,16 @@
 "use client";
-import { RotateCcw, RotateCw } from "lucide-react";
+import { Download, RotateCcw, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TABLES } from "@/lib/data";
+import { FLYERS } from "@/lib/data/flyers";
 import { formatDayMonth } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { CALENDAR } from "@/lib/i18n/calendar";
 import { CARD } from "@/lib/i18n/event-card";
 import { EVENT_INFO } from "@/lib/i18n/event-info";
 import { localizeEvent } from "@/lib/i18n/localize";
+import { downloadPoster } from "@/lib/poster";
 import type { NightEvent } from "@/lib/types";
 import EventFlyer from "../steps/EventFlyer";
 
@@ -20,6 +22,10 @@ export default function EventCard({ event }: { event: NightEvent }) {
   const [flipped, setFlipped] = useState(false);
 
   const shown = useMemo(() => localizeEvent(event, t), [event, t]);
+  const options = useMemo(
+    () => ({ locale, doors: t.intro.doors, headliner: t.common.headliner }),
+    [locale, t],
+  );
   const extra = info.events[event.id];
   const { day, month } = formatDayMonth(event.date, locale);
   const special = event.kind === "special";
@@ -31,6 +37,19 @@ export default function EventCard({ event }: { event: NightEvent }) {
       : left <= 4
         ? { text: t.nights.onlyLeft(left), urgent: true }
         : { text: t.nights.open(left), urgent: false };
+
+  /** The registered flyer file when there is one, otherwise the poster generated from the lineup. */
+  const download = () => {
+    const flyerUrl = FLYERS[event.id];
+    if (flyerUrl) {
+      const link = document.createElement("a");
+      link.href = flyerUrl;
+      link.download = flyerUrl.split("/").pop() ?? `nocturne-${event.date}.jpg`;
+      link.click();
+    } else {
+      void downloadPoster(shown, options);
+    }
+  };
 
   return (
     <div className="flip" data-flipped={flipped}>
@@ -158,12 +177,22 @@ export default function EventCard({ event }: { event: NightEvent }) {
               >
                 {availability.text}
               </p>
-              <Link
-                href={`/book?event=${event.id}`}
-                className="btn btn-acid w-full justify-center"
-              >
-                {t.nights.book}
-              </Link>
+              <div className="flex gap-2">
+                <Link
+                  href={`/book?event=${event.id}`}
+                  className="btn btn-acid flex-1 justify-center"
+                >
+                  {t.nights.book}
+                </Link>
+                <button
+                  onClick={download}
+                  aria-label={t.posters.download}
+                  title={t.posters.download}
+                  className="btn btn-ghost !px-4"
+                >
+                  <Download size={16} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -4,7 +4,6 @@ import Hero from "@/components/home/Hero";
 import HomeCta from "@/components/home/HomeCta";
 import HowItWorks from "@/components/home/HowItWorks";
 import Marquee from "@/components/home/Marquee";
-import PosterStudio from "@/components/home/PosterStudio";
 import Spaces from "@/components/home/Spaces";
 import Specials from "@/components/home/Specials";
 import Stats from "@/components/home/Stats";
@@ -29,7 +28,6 @@ export default function HomePage() {
         <UpcomingNights />
         <EventPhotos />
         <HowItWorks />
-        <PosterStudio />
         <Visit />
         <HomeCta />
       </main>
