@@ -54,11 +54,56 @@ html[data-age="denied"] .age-gate {
   display: none;
 }
 
+/* Photos: slow zoom, lime duotone (colour returns on hover) and a wipe-in reveal */
+.kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+  transform-origin: 60% 40%;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+.duotone-img {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+  transition: filter 0.6s ease;
+}
+.duotone-tint {
+  background: #c6ff00;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.photo:hover .duotone-img {
+  filter: none;
+}
+.photo:hover .duotone-tint {
+  opacity: 0;
+}
+.img-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.img-reveal[data-in="true"] {
+  clip-path: inset(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html[data-disco="on"] body {
     animation: none;
   }
   .flip-inner {
+    transition: none;
+  }
+  .kenburns {
+    animation: none;
+  }
+  .img-reveal {
+    clip-path: none;
     transition: none;
   }
 }

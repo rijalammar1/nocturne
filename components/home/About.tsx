@@ -1,5 +1,7 @@
 "use client";
+import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
+import { ABOUT_IMAGES } from "@/lib/data/section-images";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
 
@@ -13,14 +15,32 @@ export default function About() {
       className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 md:px-10 md:py-28"
     >
       <div className="grid gap-10 md:grid-cols-[1fr_1.1fr]">
-        <Reveal>
-          <p className="label !text-acid">{a.eyebrow}</p>
-          <h2 className="mt-4 font-display text-5xl leading-[.95] md:text-7xl">
-            {a.title1}
-            <span className="text-acid">{a.title2}</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={150}>
+        <div>
+          <Reveal>
+            <p className="label !text-acid">{a.eyebrow}</p>
+            <h2 className="mt-4 font-display text-5xl leading-[.95] md:text-7xl">
+              {a.title1}
+              <span className="text-acid">{a.title2}</span>
+            </h2>
+          </Reveal>
+
+          <div className="relative mt-10 pb-12 pr-10">
+            <Photo
+              src={ABOUT_IMAGES.large.src}
+              speed={0.05}
+              className="aspect-[4/5] w-full"
+            />
+            <div className="absolute bottom-0 right-0 w-2/5 border-4 border-ink">
+              <Photo
+                src={ABOUT_IMAGES.small.src}
+                speed={-0.07}
+                className="aspect-square w-full"
+              />
+            </div>
+          </div>
+        </div>
+
+        <Reveal delay={150} className="md:pt-24">
           <div className="space-y-5 text-lg text-white/60">
             {a.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

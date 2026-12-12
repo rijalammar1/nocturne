@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import BackdropImage from "@/components/ui/BackdropImage";
 import Parallax from "@/components/ui/Parallax";
+import { HERO_IMAGE } from "@/lib/data/section-images";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
 import Countdown from "./Countdown";
@@ -15,9 +17,23 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden border-b border-white/10">
+      <BackdropImage
+        src={HERO_IMAGE.src}
+        className="kenburns duotone-img opacity-70"
+      />
+      <span aria-hidden className="duotone-tint absolute inset-0" />
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, #070707 12%, rgb(7 7 7 / .6) 55%, rgb(7 7 7 / .2)), linear-gradient(to top, #070707 2%, transparent 40%)",
+        }}
+      />
+
       <Parallax
         className="pointer-events-none absolute -bottom-10 -right-6 select-none font-display text-[22vw] leading-none text-transparent"
-        style={{ WebkitTextStroke: "1px rgb(255 255 255 / .07)" }}
+        style={{ WebkitTextStroke: "1px rgb(255 255 255 / .12)" }}
       >
         NOCTURNE
       </Parallax>
@@ -38,7 +54,7 @@ export default function Hero() {
           </span>
         </h1>
         <p
-          className="rise mt-8 max-w-lg text-lg text-white/55"
+          className="rise mt-8 max-w-lg text-lg text-white/70"
           style={stagger(3)}
         >
           {h.body}
@@ -46,7 +62,10 @@ export default function Hero() {
 
         <ul className="rise mt-6 flex flex-wrap gap-2" style={stagger(4)}>
           {h.tags.map((tag) => (
-            <li key={tag} className="label border border-white/15 px-3 py-1.5">
+            <li
+              key={tag}
+              className="label border border-white/25 bg-ink/40 px-3 py-1.5"
+            >
               {tag}
             </li>
           ))}
