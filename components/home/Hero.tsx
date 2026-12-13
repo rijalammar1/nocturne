@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import BackdropImage from "@/components/ui/BackdropImage";
 import Parallax from "@/components/ui/Parallax";
+import ScrambleText from "@/components/ui/ScrambleText";
 import { HERO_IMAGE } from "@/lib/data/section-images";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
@@ -19,9 +20,8 @@ export default function Hero() {
     <section className="relative overflow-hidden border-b border-white/10">
       <BackdropImage
         src={HERO_IMAGE.src}
-        className="kenburns duotone-img opacity-70"
+        className="kenburns photo-grade opacity-80"
       />
-      <span aria-hidden className="duotone-tint absolute inset-0" />
       <div
         aria-hidden
         className="absolute inset-0"
@@ -50,7 +50,7 @@ export default function Hero() {
             className="rise mt-2 block text-6xl text-acid sm:text-8xl md:text-[10rem]"
             style={stagger(2)}
           >
-            {h.name}
+            <ScrambleText text={h.name} />
           </span>
         </h1>
         <p

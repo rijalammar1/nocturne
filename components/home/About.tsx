@@ -1,4 +1,5 @@
 "use client";
+import Heading from "@/components/ui/Heading";
 import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
 import { ABOUT_IMAGES } from "@/lib/data/section-images";
@@ -18,11 +19,12 @@ export default function About() {
         <div>
           <Reveal>
             <p className="label !text-acid">{a.eyebrow}</p>
-            <h2 className="mt-4 font-display text-5xl leading-[.95] md:text-7xl">
-              {a.title1}
-              <span className="text-acid">{a.title2}</span>
-            </h2>
           </Reveal>
+          <Heading
+            first={a.title1}
+            accent={a.title2}
+            className="mt-4 font-display text-5xl leading-[.95] md:text-7xl"
+          />
 
           <div className="relative mt-10 pb-12 pr-10">
             <Photo

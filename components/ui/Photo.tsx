@@ -6,8 +6,6 @@ interface PhotoProps {
   src: string;
   /** Sizing classes, e.g. "aspect-[4/5] w-full". */
   className?: string;
-  /** Lime duotone that turns back to colour on hover. */
-  duotone?: boolean;
   /** Wipe the photo in when it scrolls into view. */
   reveal?: boolean;
   /** Parallax strength; negative moves against the scroll. 0 turns it off. */
@@ -17,7 +15,6 @@ interface PhotoProps {
 export default function Photo({
   src,
   className = "",
-  duotone = true,
   reveal = true,
   speed = 0,
 }: PhotoProps) {
@@ -68,12 +65,10 @@ export default function Photo({
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}
-              className={`h-full w-full object-cover ${duotone ? "duotone-img" : ""}`}
+              className="photo-grade h-full w-full object-cover"
             />
           </div>
-          {duotone && (
-            <span aria-hidden className="duotone-tint absolute inset-0" />
-          )}
+          <span aria-hidden className="photo-tint absolute inset-0" />
         </>
       )}
     </div>

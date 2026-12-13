@@ -1,4 +1,5 @@
 "use client";
+import Heading from "@/components/ui/Heading";
 import { HOME_CREDITS, STRIP_IMAGES } from "@/lib/data/section-images";
 import { useI18n } from "@/lib/i18n";
 import { GALLERY } from "@/lib/i18n/gallery";
@@ -20,9 +21,9 @@ function Row() {
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
-            className="duotone-img h-full w-full object-cover"
+            className="photo-grade h-full w-full object-cover"
           />
-          <span aria-hidden className="duotone-tint absolute inset-0" />
+          <span aria-hidden className="photo-tint absolute inset-0" />
         </li>
       ))}
     </ul>
@@ -37,10 +38,11 @@ export default function PhotoStrip() {
   return (
     <section className="border-t border-white/10 py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <h2 className="font-display text-5xl md:text-6xl">
-          {g.title1}
-          <span className="text-acid">{g.title2}</span>
-        </h2>
+        <Heading
+          first={g.title1}
+          accent={g.title2}
+          className="font-display text-5xl md:text-6xl"
+        />
       </div>
 
       <div aria-hidden className="marquee mt-10">

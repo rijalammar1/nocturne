@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import Heading from "@/components/ui/Heading";
 import Reveal from "@/components/ui/Reveal";
 import { TABLES } from "@/lib/data";
 import { ZONE_IMAGES } from "@/lib/data/zone-images";
@@ -8,8 +9,6 @@ import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
 import { ZONES, zoneStats } from "@/lib/zones";
-
-const CREDIT_LABEL = { en: "Photos", id: "Foto" } as const;
 
 /** Photo that disappears (leaving the dark card) if it fails to load. */
 function SpaceImage({ src }: { src: string }) {
@@ -37,10 +36,13 @@ export default function Spaces() {
     <section className="mx-auto max-w-7xl px-5 py-20 md:px-10">
       <Reveal>
         <p className="label !text-acid">{s.eyebrow}</p>
-        <h2 className="mt-4 font-display text-5xl md:text-6xl">
-          {s.title1}
-          <span className="text-acid">{s.title2}</span>
-        </h2>
+      </Reveal>
+      <Heading
+        first={s.title1}
+        accent={s.title2}
+        className="mt-4 font-display text-5xl md:text-6xl"
+      />
+      <Reveal delay={150}>
         <p className="mt-4 max-w-lg text-white/55">{s.body}</p>
       </Reveal>
 
@@ -85,27 +87,10 @@ export default function Spaces() {
         })}
       </ul>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-8">
         <Link href="/venue" className="btn btn-ghost">
           {s.explore}
         </Link>
-        <p className="label flex flex-wrap gap-x-4 gap-y-1">
-          <span>{CREDIT_LABEL[locale]} · Unsplash</span>
-          {ZONES.map((zone) => {
-            const { author, page } = ZONE_IMAGES[zone.id];
-            return author && page ? (
-              <a
-                key={zone.id}
-                href={page}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition hover:!text-acid hover:underline hover:underline-offset-4"
-              >
-                {author}
-              </a>
-            ) : null;
-          })}
-        </p>
       </div>
     </section>
   );

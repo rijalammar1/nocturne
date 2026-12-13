@@ -45,7 +45,10 @@ export default function Countdown() {
       <div className="mt-3 flex gap-6">
         {parts.map(([label, value]) => (
           <div key={label}>
-            <span className="font-display text-5xl tabular-nums md:text-6xl">
+            <span
+              key={value}
+              className="tick font-display text-5xl tabular-nums md:text-6xl"
+            >
               {pad(value)}
             </span>
             <span className="label mt-1 block">{label}</span>

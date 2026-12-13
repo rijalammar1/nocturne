@@ -1,4 +1,5 @@
 "use client";
+import Heading from "@/components/ui/Heading";
 import Photo from "@/components/ui/Photo";
 import Reveal from "@/components/ui/Reveal";
 import { WHY_IMAGE } from "@/lib/data/section-images";
@@ -13,12 +14,11 @@ export default function WhyUs() {
     <section className="border-t border-white/10 px-5 py-20 md:px-10">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1.3fr]">
         <div>
-          <Reveal>
-            <h2 className="font-display text-5xl leading-[.95] md:text-7xl">
-              {w.title1}
-              <span className="text-acid">{w.title2}</span>
-            </h2>
-          </Reveal>
+          <Heading
+            first={w.title1}
+            accent={w.title2}
+            className="font-display text-5xl leading-[.95] md:text-7xl"
+          />
           <div className="mt-8 hidden md:block">
             <Photo
               src={WHY_IMAGE.src}

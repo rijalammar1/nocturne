@@ -1,5 +1,6 @@
 "use client";
 import BackdropImage from "@/components/ui/BackdropImage";
+import CountUp from "@/components/ui/CountUp";
 import Reveal from "@/components/ui/Reveal";
 import { TABLES } from "@/lib/data";
 import { STATS_IMAGE } from "@/lib/data/section-images";
@@ -10,7 +11,12 @@ import { ZONES } from "@/lib/zones";
 export default function Stats() {
   const { locale } = useI18n();
   const labels = HOME[locale].stats;
-  const values = [String(ZONES.length), String(TABLES.length), "600", "6h"];
+  const stats: { value: number; suffix?: string }[] = [
+    { value: ZONES.length },
+    { value: TABLES.length },
+    { value: 600 },
+    { value: 6, suffix: "h" },
+  ];
   const { author, page } = STATS_IMAGE;
 
   return (
@@ -27,14 +33,14 @@ export default function Stats() {
 
       <div className="relative mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-20">
         <dl className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-4">
-          {values.map((value, i) => (
+          {stats.map(({ value, suffix }, i) => (
             <Reveal
               key={labels[i]}
               delay={i * 100}
               className="bg-ink/60 p-6 md:p-10"
             >
               <dd className="font-display text-5xl text-acid md:text-7xl">
-                {value}
+                <CountUp value={value} suffix={suffix} />
               </dd>
               <dt className="label mt-2">{labels[i]}</dt>
             </Reveal>

@@ -54,7 +54,7 @@ html[data-age="denied"] .age-gate {
   display: none;
 }
 
-/* Photos: slow zoom, lime duotone (colour returns on hover) and a wipe-in reveal */
+/* Photos: natural colour with a dark cinematic grade; full colour and brightness on hover */
 .kenburns {
   animation: kenburns 24s ease-in-out infinite alternate;
   transform-origin: 60% 40%;
@@ -67,22 +67,24 @@ html[data-age="denied"] .age-gate {
     transform: scale(1.16) translate3d(-1.5%, -1%, 0);
   }
 }
-.duotone-img {
-  filter: grayscale(1) contrast(1.15) brightness(0.95);
+.photo-grade {
+  filter: saturate(0.9) contrast(1.06) brightness(0.8);
   transition: filter 0.6s ease;
 }
-.duotone-tint {
-  background: #c6ff00;
-  mix-blend-mode: multiply;
-  opacity: 0.8;
+.photo:hover .photo-grade {
+  filter: saturate(1.1) contrast(1.05) brightness(1);
+}
+.photo-tint {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgb(7 7 7 / 0.55)
+  );
   transition: opacity 0.6s ease;
   pointer-events: none;
 }
-.photo:hover .duotone-img {
-  filter: none;
-}
-.photo:hover .duotone-tint {
-  opacity: 0;
+.photo:hover .photo-tint {
+  opacity: 0.4;
 }
 .img-reveal {
   clip-path: inset(0 0 100% 0);
@@ -90,6 +92,40 @@ html[data-age="denied"] .age-gate {
 }
 .img-reveal[data-in="true"] {
   clip-path: inset(0);
+}
+
+/* Headings: words slide up from behind a mask */
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.split-heading[data-in="true"] .split-word {
+  transform: none;
+}
+
+/* Countdown digits: a small slide-in every time a value changes */
+.tick {
+  display: inline-block;
+  animation: tick 0.35s ease-out;
+}
+@keyframes tick {
+  from {
+    opacity: 0.25;
+    transform: translateY(-30%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,5 +141,12 @@ html[data-age="denied"] .age-gate {
   .img-reveal {
     clip-path: none;
     transition: none;
+  }
+  .split-word {
+    transform: none;
+    transition: none;
+  }
+  .tick {
+    animation: none;
   }
 }
