@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 import type { CSSProperties } from "react";
 import { useInView } from "@/hooks/useInView";
 
@@ -33,14 +34,17 @@ export default function Heading({
       className={`split-heading ${className}`}
     >
       {all.map(({ word, accent: isAccent }, i) => (
-        <span key={i} aria-hidden className="split-mask">
-          <span
-            className={`split-word ${isAccent ? "text-acid" : ""}`}
-            style={{ "--i": i } as CSSProperties}
-          >
-            {word}
-          </span>{" "}
-        </span>
+        <Fragment key={i}>
+          <span aria-hidden className="split-mask">
+            <span
+              className={`split-word ${isAccent ? "text-acid" : ""}`}
+              style={{ "--i": i } as CSSProperties}
+            >
+              {word}
+            </span>
+          </span>
+          {/* The space sits outside the mask, otherwise it is collapsed and the words stick together. */}{" "}
+        </Fragment>
       ))}
     </h2>
   );
