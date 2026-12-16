@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import Heading from "@/components/ui/Heading";
 import { TABLES } from "@/lib/data";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
-import type { RatingKey } from "@/lib/i18n/en";
 import { ZONES, zoneStats } from "@/lib/zones";
 import type { ZoneInfo } from "@/lib/zones";
-import RatingBar from "../ui/RatingBar";
 
 type Vibe = "dance" | "mix" | "talk";
 interface Answers {
@@ -72,7 +71,7 @@ function Question<T>({ title, options, value, onChange }: QuestionProps<T>) {
             key={o.label}
             aria-pressed={o.value === value}
             onClick={() => onChange(o.value)}
-            className={`btn !py-2.5 ${o.value === value ? "btn-acid" : "btn-ghost"}`}
+            className={`btn !px-4 !py-2 ${o.value === value ? "btn-acid" : "btn-ghost"}`}
           >
             {o.label}
           </button>
@@ -112,15 +111,16 @@ export default function VibeMatcher() {
   const text = result ? t.zones[result.zone.id] : null;
 
   return (
-    <section className="border-t border-white/10 px-5 py-20 md:px-10">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.1fr]">
+    <section className="border-t border-white/10 px-5 py-14 md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr]">
         <div>
-          <h2 className="font-display text-5xl md:text-6xl">
-            {t.vibe.title1}
-            <span className="text-acid">{t.vibe.title2}</span>
-          </h2>
-          <p className="mt-4 max-w-md text-white/55">{t.vibe.intro}</p>
-          <div className="mt-8 grid gap-6">
+          <Heading
+            first={t.vibe.title1}
+            accent={t.vibe.title2}
+            className="font-display text-4xl md:text-5xl"
+          />
+          <p className="mt-3 max-w-md text-sm text-white/55">{t.vibe.intro}</p>
+          <div className="mt-6 grid gap-5">
             <Question
               title={t.vibe.qGroup}
               options={GROUPS}
@@ -143,13 +143,16 @@ export default function VibeMatcher() {
         </div>
 
         {result && text ? (
-          <div className="h-fit border border-acid p-6">
+          <div
+            key={result.zone.id}
+            className="rise h-fit border border-acid p-5"
+          >
             <p className="label !text-acid">{t.vibe.wePut}</p>
-            <h3 className="mt-2 font-display text-6xl">
+            <h3 className="mt-1 font-display text-5xl leading-[.95]">
               {text.name.toUpperCase()}
             </h3>
-            <p className="mt-2 text-acid">{text.tagline}</p>
-            <p className="mt-4 text-white/60">
+            <p className="mt-1 text-acid">{text.tagline}</p>
+            <p className="mt-3 text-sm text-white/60">
               {t.common.bestFor}: {text.bestFor}
             </p>
             {result.overBudget && (
@@ -157,16 +160,7 @@ export default function VibeMatcher() {
                 {t.vibe.over(formatCurrency(result.fromSpend))}
               </p>
             )}
-            <div className="mt-5 grid gap-3">
-              {result.zone.ratings.map((r) => (
-                <RatingBar
-                  key={r.label}
-                  label={t.ratings[r.label as RatingKey]}
-                  value={r.value}
-                />
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/book" className="btn btn-acid">
                 {t.common.bookZone}
               </Link>
@@ -181,7 +175,7 @@ export default function VibeMatcher() {
             </div>
           </div>
         ) : (
-          <div className="grid min-h-64 place-items-center border border-dashed border-white/15 p-10 text-center">
+          <div className="grid min-h-40 place-items-center border border-dashed border-white/15 p-8 text-center">
             <p className="label">{t.vibe.placeholder}</p>
           </div>
         )}
