@@ -102,6 +102,13 @@ export default function TableStep({
             onTourStep={setTourStep}
             onTourEnd={() => setTouring(false)}
           />
+          <span aria-hidden className="hud hud-tl" />
+          <span aria-hidden className="hud hud-tr" />
+          <span aria-hidden className="hud hud-bl" />
+          <span aria-hidden className="hud hud-br" />
+          <span className="label pointer-events-none absolute left-4 top-4 flex items-center gap-2 bg-ink/70 px-2 py-1">
+            <i className="live-dot" /> 3D
+          </span>
           <div
             aria-label={t.table.minimap}
             className="absolute bottom-3 left-3 aspect-[28/26] w-40 border border-white/15 bg-ink/85 md:w-52"
@@ -126,7 +133,10 @@ export default function TableStep({
         <Legend guests={guests} hint={hint} />
       </div>
 
-      <aside className="h-fit border border-white/10 p-6">
+      <aside
+        key={table?.id ?? "none"}
+        className="rise h-fit border border-white/10 p-6"
+      >
         {demand && (
           <p className="label mb-4 !text-acid">
             {t.demand[demand.level]} ·{" "}
@@ -183,3 +193,4 @@ export default function TableStep({
     </section>
   );
 }
+VenueScene;

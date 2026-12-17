@@ -1,0 +1,120 @@
+/* Booking flow effects */
+.step-enter {
+  animation: step-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Confirmation: self-drawing check and ticket reveal */
+.check-circle {
+  stroke-dasharray: 152;
+  stroke-dashoffset: 152;
+  animation: draw 0.7s 0.1s ease-out forwards;
+}
+.check-mark {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: draw 0.45s 0.65s ease-out forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ticket-in {
+  animation: ticket-in 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.97);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+/* Pay button progress (matches PROCESSING_MS in ReviewStep) */
+.pay-progress {
+  background: rgb(0 0 0 / 0.2);
+  transform-origin: left;
+  animation: pay-fill 1.4s linear forwards;
+}
+@keyframes pay-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 3D viewer frame */
+.hud {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--color-acid);
+  pointer-events: none;
+}
+.hud-tl {
+  left: 6px;
+  top: 6px;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+.hud-tr {
+  right: 6px;
+  top: 6px;
+  border-right-width: 2px;
+  border-top-width: 2px;
+}
+.hud-bl {
+  left: 6px;
+  bottom: 6px;
+  border-left-width: 2px;
+  border-bottom-width: 2px;
+}
+.hud-br {
+  right: 6px;
+  bottom: 6px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--color-acid);
+  animation: live 1.6s ease-in-out infinite;
+}
+@keyframes live {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-enter,
+  .ticket-in,
+  .pay-progress,
+  .live-dot {
+    animation: none;
+  }
+  .check-circle,
+  .check-mark {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

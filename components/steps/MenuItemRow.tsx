@@ -23,13 +23,20 @@ export default function MenuItemRow({
 
   return (
     <li
-      className={`flex flex-col bg-ink ${entry ? "shadow-[inset_0_0_0_1px_var(--color-acid)]" : ""}`}
+      className={`group flex flex-col bg-ink transition-shadow duration-300 ${
+        entry
+          ? "shadow-[inset_0_0_0_1px_var(--color-acid)]"
+          : "hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/.25)]"
+      }`}
     >
-      <MenuImage
-        src={item.image}
-        emoji={item.emoji}
-        className="aspect-[4/3] w-full"
-      />
+      <div className="overflow-hidden">
+        <MenuImage
+          src={item.image}
+          emoji={item.emoji}
+          className="aspect-[4/3] w-full transition duration-700 ease-out group-hover:scale-105"
+        />
+      </div>
+
       <div className="flex flex-1 flex-col gap-4 p-4">
         <div>
           <p className="font-display text-2xl leading-tight">
@@ -65,7 +72,10 @@ export default function MenuItemRow({
                 >
                   <Minus size={14} />
                 </button>
-                <span className="w-4 text-center tabular-nums">
+                <span
+                  key={entry.qty}
+                  className="tick w-4 text-center tabular-nums"
+                >
                   {entry.qty}
                 </span>
               </>

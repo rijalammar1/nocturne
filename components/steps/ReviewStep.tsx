@@ -1,5 +1,5 @@
 "use client";
-import { Check } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ApplyResult, Bill, PaymentMethod } from "@/lib/billing";
 import { formatCurrency, formatLongDate } from "@/lib/format";
@@ -89,15 +89,22 @@ export default function ReviewStep({
           <button
             onClick={pay}
             disabled={paying}
-            className="btn btn-acid w-full justify-center"
+            className="btn btn-acid relative w-full justify-center overflow-hidden"
           >
-            {paying ? (
-              b.processing
-            ) : (
-              <>
-                <Check size={14} /> {b.pay(formatCurrency(bill.payNow))}
-              </>
+            {paying && (
+              <span aria-hidden className="pay-progress absolute inset-0" />
             )}
+            <span className="relative flex items-center gap-2">
+              {paying ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" /> {b.processing}
+                </>
+              ) : (
+                <>
+                  <Check size={14} /> {b.pay(formatCurrency(bill.payNow))}
+                </>
+              )}
+            </span>
           </button>
           <p className="mt-3 text-xs text-white/45">{b.note}</p>
         </div>

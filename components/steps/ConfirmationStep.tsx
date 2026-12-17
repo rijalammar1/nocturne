@@ -8,7 +8,9 @@ import { DETAILS } from "@/lib/i18n/details";
 import { localizeEvent, localizeLine } from "@/lib/i18n/localize";
 import { downloadPoster } from "@/lib/poster";
 import type { BookingSummary } from "@/lib/types";
+import ConfettiBurst from "../ui/ConfettiBurst";
 import DetailList from "../ui/DetailList";
+import ScrambleText from "../ui/ScrambleText";
 import Timeline from "../ui/Timeline";
 import SplitBill from "./SplitBill";
 import TicketQr from "./TicketQr";
@@ -53,12 +55,31 @@ export default function ConfirmationStep({
 
   return (
     <section className="mx-auto max-w-4xl">
-      <p className="label !text-acid">{t.confirmed.badge}</p>
-      <h2 className="mt-2 font-display text-5xl md:text-6xl">
-        {t.confirmed.heading}
-      </h2>
+      <ConfettiBurst />
 
-      <div className="mt-8 grid border border-acid md:grid-cols-[1fr_auto]">
+      <div className="flex items-center gap-5">
+        <svg
+          viewBox="0 0 52 52"
+          aria-hidden
+          fill="none"
+          stroke="var(--color-acid)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-14 w-14 shrink-0"
+        >
+          <circle className="check-circle" cx="26" cy="26" r="24" />
+          <path className="check-mark" d="M15 27l8 8 14-16" />
+        </svg>
+        <div>
+          <p className="label !text-acid">{t.confirmed.badge}</p>
+          <h2 className="mt-1 font-display text-5xl leading-[.95] md:text-6xl">
+            {t.confirmed.heading}
+          </h2>
+        </div>
+      </div>
+
+      <div className="ticket-in mt-8 grid border border-acid md:grid-cols-[1fr_auto]">
         <div className="p-6 md:p-8">
           <p className="label">{formatLongDate(event.date, locale)}</p>
           <h3 className="font-display text-4xl">{event.title.toUpperCase()}</h3>
@@ -91,7 +112,9 @@ export default function ConfirmationStep({
 
         <div className="flex flex-col items-center justify-center gap-3 border-t border-dashed border-acid/60 p-6 md:border-l md:border-t-0 md:p-8">
           <TicketQr code={code} />
-          <span className="font-display text-3xl tracking-wider">{code}</span>
+          <span className="font-display text-3xl tracking-wider">
+            <ScrambleText text={code} />
+          </span>
           <span className="label">{t.confirmed.showAtDoor}</span>
         </div>
       </div>

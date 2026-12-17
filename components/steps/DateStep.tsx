@@ -46,7 +46,7 @@ export default function DateStep({ event, onSelectEvent }: DateStepProps) {
       </div>
 
       {event ? (
-        <div className="border border-white/10 p-6">
+        <div key={event.id} className="rise border border-white/10 p-6">
           <EventDetails
             event={event}
             availableTables={countAvailableTables(event, TABLES)}
