@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useHeaderHidden } from "@/hooks/useHeaderHidden";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
+import { HOW } from "@/lib/i18n/how";
 import LanguageToggle from "./LanguageToggle";
 
 export default function SiteHeader() {
@@ -33,7 +34,7 @@ export default function SiteHeader() {
           {t.nav.nights}
         </Link>
         <Link href="/#how" className="label hidden hover:!text-white sm:block">
-          {t.nav.how}
+          {HOW[locale].nav}
         </Link>
         <LanguageToggle />
         <Link href="/book" className="btn btn-acid !py-2.5">

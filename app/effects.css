@@ -150,3 +150,15 @@ html[data-age="denied"] .age-gate {
     animation: none;
   }
 }
+/* "How it works" cards: outlined numeral that lights up when the card is hovered */
+.ghost-num {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.1);
+  transition:
+    -webkit-text-stroke-color 0.3s ease,
+    transform 0.5s ease;
+}
+.group:hover .ghost-num {
+  -webkit-text-stroke-color: var(--color-acid);
+  transform: translateY(6px);
+}
