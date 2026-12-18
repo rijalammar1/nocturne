@@ -66,13 +66,13 @@ export const CTA_IMAGE = photo(
   2000,
 );
 
-const REDBLUE = photo(
+export const REDBLUE = photo(
   "photo-1550275994-cdc89cd1948f",
   "Bruno Thethe",
   "https://unsplash.com/photos/turned-on-red-and-blue-lights-Evp4iNF3DHQ",
   900,
 );
-const NEON = photo(
+export const NEON = photo(
   "photo-1599739291060-4578e77dac5d",
   "David von Diemar",
   "https://unsplash.com/photos/purple-orange-and-blue-lights-0BZcsD8UVmM",

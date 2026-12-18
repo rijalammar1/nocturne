@@ -1,11 +1,21 @@
+import {
+  drawCover,
+  loadFonts,
+  loadImage,
+  posterPhotoUrl,
+  shade,
+  spacing,
+} from "./canvas-utils";
+import type { Ctx } from "./canvas-utils";
+import { EVENT_PHOTOS } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
+import { ACCENT, accentRgba } from "../app/theme";
 import type { NightEvent } from "./types";
 
 export const POSTER_W = 1080;
 export const POSTER_H = 1350;
 
-const ACCENT = "#c6ff00";
 const INK = "#070707";
 const PAD = 72;
 const MAX_SUPPORT_ACTS = 2;
@@ -16,30 +26,8 @@ export interface PosterOptions {
   locale?: Locale;
   doors?: string;
   headliner?: string;
-}
-
-type Ctx = CanvasRenderingContext2D;
-
-const cssVar = (name: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-
-const spacing = (ctx: Ctx, px: number) => {
-  (ctx as Ctx & { letterSpacing: string }).letterSpacing = `${px}px`;
-};
-
-/** Uses the same fonts as the site (next/font exposes them as CSS variables). */
-async function loadFonts() {
-  const display = cssVar("--font-anton") || "Impact, sans-serif";
-  const text = cssVar("--font-inter") || "system-ui, sans-serif";
-  try {
-    await Promise.all([
-      document.fonts.load(`100px ${display}`),
-      document.fonts.load(`600 20px ${text}`),
-    ]);
-  } catch {
-    /* fall back to whatever is available */
-  }
-  return { display, text };
+  /** Photo behind the poster; defaults to the event's photo. */
+  photo?: string;
 }
 
 /** Shrinks the font until the text fits maxWidth, then leaves that font set on ctx. */
@@ -67,6 +55,12 @@ export async function drawPoster(
   options: PosterOptions = {},
 ) {
   const { display, text } = await loadFonts();
+  const photoSrc = options.photo ?? EVENT_PHOTOS[event.id]?.src;
+  const photo = photoSrc
+    ? await loadImage(posterPhotoUrl(photoSrc, POSTER_W, POSTER_H))
+    : null;
+  const muted = photo ? "rgba(255,255,255,.78)" : "rgba(255,255,255,.55)";
+
   canvas.width = POSTER_W;
   canvas.height = POSTER_H;
   const ctx = canvas.getContext("2d");
@@ -75,10 +69,14 @@ export async function drawPoster(
   const contentW = POSTER_W - PAD * 2;
   ctx.textBaseline = "alphabetic";
 
-  // background + rings
+  // background: photo under a dark gradient, or plain ink when there is no photo
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, POSTER_W, POSTER_H);
-  ctx.strokeStyle = "rgba(198,255,0,.16)";
+  if (photo) {
+    drawCover(ctx, photo, POSTER_W, POSTER_H);
+    shade(ctx, POSTER_W, POSTER_H);
+  }
+  ctx.strokeStyle = accentRgba(photo ? 0.3 : 0.16);
   ctx.lineWidth = 2;
   for (const radius of [260, 380, 500]) {
     ctx.beginPath();
@@ -97,7 +95,7 @@ export async function drawPoster(
   ctx.fillText(".", PAD + wordmarkW + 2, PAD + 40);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.fillStyle = muted;
   ctx.font = `600 22px ${text}`;
   spacing(ctx, 6);
   ctx.fillText(
@@ -115,7 +113,7 @@ export async function drawPoster(
   ctx.fillText(day, PAD - 8, 560);
   const monthX = PAD + ctx.measureText(day).width + 28;
 
-  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.fillStyle = muted;
   ctx.font = `600 24px ${text}`;
   spacing(ctx, 6);
   ctx.fillText(event.date.slice(0, 4), monthX, 440);
@@ -130,11 +128,11 @@ export async function drawPoster(
   fit(ctx, event.title.toUpperCase(), display, contentW, 150);
   ctx.fillText(event.title.toUpperCase(), PAD, 720);
 
-  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.fillStyle = muted;
   fit(ctx, event.theme, text, contentW, 30);
   ctx.fillText(event.theme, PAD, 770);
 
-  ctx.fillStyle = "rgba(255,255,255,.15)";
+  ctx.fillStyle = "rgba(255,255,255,.25)";
   ctx.fillRect(PAD, 810, contentW, 2);
 
   // lineup: headliner large, the rest as rows
@@ -154,7 +152,7 @@ export async function drawPoster(
     fit(ctx, headliner.dj.toUpperCase(), display, contentW, 130);
     ctx.fillText(headliner.dj.toUpperCase(), PAD, y + 120);
 
-    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.fillStyle = muted;
     ctx.font = `600 26px ${text}`;
     spacing(ctx, 4);
     ctx.fillText(`${headliner.start} – ${headliner.end}`, PAD, y + 168);
@@ -170,7 +168,7 @@ export async function drawPoster(
     ctx.fillText(act.dj.toUpperCase(), PAD, rowY);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(255,255,255,.55)";
+    ctx.fillStyle = muted;
     ctx.font = `600 26px ${text}`;
     spacing(ctx, 4);
     ctx.fillText(`${act.start} – ${act.end}`, POSTER_W - PAD, rowY);
@@ -187,7 +185,7 @@ export async function drawPoster(
     ctx.fillText(options.note.toUpperCase(), POSTER_W / 2, 1259);
   }
   ctx.textAlign = "left";
-  ctx.fillStyle = "rgba(255,255,255,.45)";
+  ctx.fillStyle = muted;
   fit(ctx, event.ticket, text, contentW, 24, "600 ");
   ctx.fillText(event.ticket, PAD, 1312);
 }

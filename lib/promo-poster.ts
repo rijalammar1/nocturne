@@ -1,6 +1,17 @@
+import {
+  drawCover,
+  loadFonts,
+  loadImage,
+  posterPhotoUrl,
+  shade,
+  spacing,
+} from "./canvas-utils";
+import type { Ctx } from "./canvas-utils";
+import { promoPhoto } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
 import type { SpecialPromo } from "./promos";
+import { ACCENT, accentRgba } from "../app/theme";
 
 export const PROMO_POSTER_W = 1080;
 export const PROMO_POSTER_H = 1350;
@@ -17,20 +28,20 @@ interface Theme {
   ring: string;
 }
 
-/** Poster colourways, cycled by position. */
+/** Colourways used when there is no photo, cycled by position. */
 const THEMES: Theme[] = [
   {
     bg: "#070707",
     fg: "#ffffff",
-    accent: "#c6ff00",
+    accent: ACCENT,
     onAccent: "#070707",
-    ring: "rgba(198,255,0,.16)",
+    ring: accentRgba(0.16),
   },
   {
-    bg: "#c6ff00",
+    bg: ACCENT,
     fg: "#070707",
     accent: "#070707",
-    onAccent: "#c6ff00",
+    onAccent: ACCENT,
     ring: "rgba(7,7,7,.12)",
   },
   {
@@ -42,34 +53,13 @@ const THEMES: Theme[] = [
   },
 ];
 
+/** With a photo the text is always light; only the accent colour rotates between promos. */
+const PHOTO_ACCENTS = [ACCENT, "#ffffff", "#ffb020"];
+
 export interface PromoPosterOptions {
   locale: Locale;
   codeLabel: string;
   bookLabel: string;
-}
-
-type Ctx = CanvasRenderingContext2D;
-
-const cssVar = (name: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-
-const spacing = (ctx: Ctx, px: number) => {
-  (ctx as Ctx & { letterSpacing: string }).letterSpacing = `${px}px`;
-};
-
-/** Same fonts as the site (next/font exposes them as CSS variables). */
-async function loadFonts() {
-  const display = cssVar("--font-anton") || "Impact, sans-serif";
-  const text = cssVar("--font-inter") || "system-ui, sans-serif";
-  try {
-    await Promise.all([
-      document.fonts.load(`100px ${display}`),
-      document.fonts.load(`600 20px ${text}`),
-    ]);
-  } catch {
-    /* fall back to whatever is available */
-  }
-  return { display, text };
 }
 
 /** Splits text into lines that fit maxWidth with the font currently set on ctx. */
@@ -95,18 +85,35 @@ export async function drawPromoPoster(
   options: PromoPosterOptions,
 ) {
   const { display, text } = await loadFonts();
+  const photoSrc = promoPhoto(promo.key, promo.event.id);
+  const photo = photoSrc
+    ? await loadImage(posterPhotoUrl(photoSrc, PROMO_POSTER_W, PROMO_POSTER_H))
+    : null;
+
   canvas.width = PROMO_POSTER_W;
   canvas.height = PROMO_POSTER_H;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const theme = THEMES[index % THEMES.length];
+  const theme: Theme = photo
+    ? {
+        bg: "#070707",
+        fg: "#ffffff",
+        accent: PHOTO_ACCENTS[index % PHOTO_ACCENTS.length],
+        onAccent: "#070707",
+        ring: "rgba(255,255,255,.12)",
+      }
+    : THEMES[index % THEMES.length];
   const contentW = PROMO_POSTER_W - PAD * 2;
   ctx.textBaseline = "alphabetic";
 
-  // background + rings
+  // background: photo under a dark gradient, or the colourway
   ctx.fillStyle = theme.bg;
   ctx.fillRect(0, 0, PROMO_POSTER_W, PROMO_POSTER_H);
+  if (photo) {
+    drawCover(ctx, photo, PROMO_POSTER_W, PROMO_POSTER_H);
+    shade(ctx, PROMO_POSTER_W, PROMO_POSTER_H);
+  }
   ctx.strokeStyle = theme.ring;
   ctx.lineWidth = 2;
   for (const radius of [260, 380, 500]) {
@@ -154,7 +161,7 @@ export async function drawPromoPoster(
 
   // description
   ctx.font = `500 34px ${text}`;
-  ctx.globalAlpha = 0.8;
+  ctx.globalAlpha = photo ? 0.92 : 0.8;
   wrap(ctx, promo.text, contentW)
     .slice(0, MAX_BODY_LINES)
     .forEach((line, i) => ctx.fillText(line, PAD, y + 20 + i * 46));
@@ -175,7 +182,7 @@ export async function drawPromoPoster(
 
   // footer
   ctx.fillStyle = theme.fg;
-  ctx.globalAlpha = 0.7;
+  ctx.globalAlpha = 0.8;
   ctx.font = `600 22px ${text}`;
   spacing(ctx, 6);
   ctx.fillText(
