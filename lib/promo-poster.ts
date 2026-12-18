@@ -11,7 +11,7 @@ import { promoPhoto } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
 import type { SpecialPromo } from "./promos";
-import { ACCENT, accentRgba } from "../app/theme";
+import { ACCENT, accentRgba } from "@/components/venue/constants";
 
 export const PROMO_POSTER_W = 1080;
 export const PROMO_POSTER_H = 1350;

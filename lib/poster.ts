@@ -10,7 +10,7 @@ import type { Ctx } from "./canvas-utils";
 import { EVENT_PHOTOS } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
-import { ACCENT, accentRgba } from "../app/theme";
+import { ACCENT, accentRgba } from "@/components/venue/constants";
 import type { NightEvent } from "./types";
 
 export const POSTER_W = 1080;
