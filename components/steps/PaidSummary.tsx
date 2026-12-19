@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { BILLING } from "@/lib/i18n/billing";
 import { RECEIPT } from "@/lib/i18n/receipt";
 
-/** Compact payment summary for the confirmation ticket, with a rubber-stamp look. */
+/** One-line payment summary for the ticket: stamp, what was paid, what is left. */
 export default function PaidSummary({
   bill,
   code,
@@ -13,35 +13,31 @@ export default function PaidSummary({
   bill: Bill;
   code: string;
 }) {
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
   const b = BILLING[locale];
   const r = RECEIPT[locale];
 
   return (
-    <div className="border border-white/15 p-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="label">{b.receipt.title}</p>
+    <div>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
         <span className="-rotate-6 border-2 border-acid px-2 py-0.5 font-display text-lg uppercase tracking-widest text-acid">
           {r.paidStamp}
         </span>
-      </div>
-
-      <div className="mt-3 grid grid-cols-2 gap-4">
         <div>
           <p className="label">{b.receipt.paidNow}</p>
-          <p className="font-display text-2xl tabular-nums text-acid">
+          <p className="font-display text-3xl tabular-nums text-acid">
             {formatCurrency(bill.payNow)}
           </p>
         </div>
         <div>
           <p className="label">{b.receipt.atVenue}</p>
-          <p className="font-display text-2xl tabular-nums">
+          <p className="font-display text-3xl tabular-nums">
             {formatCurrency(bill.payAtVenue)}
           </p>
         </div>
       </div>
-
-      <p className="label mt-3 border-t border-white/10 pt-3">
+      <p className="label mt-3">
+        {t.common.estimatedTotal} {formatCurrency(bill.total)} ·{" "}
         {b.methods[bill.method].name} · {code}
       </p>
     </div>
