@@ -3,7 +3,6 @@ import type { Bill } from "@/lib/billing";
 import { downloadIcs } from "@/lib/calendar-export";
 import { formatCurrency, formatLongDate } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
-import { BILLING } from "@/lib/i18n/billing";
 import { DETAILS } from "@/lib/i18n/details";
 import { localizeEvent, localizeLine } from "@/lib/i18n/localize";
 import { downloadPoster } from "@/lib/poster";
@@ -12,6 +11,7 @@ import ConfettiBurst from "../ui/ConfettiBurst";
 import DetailList from "../ui/DetailList";
 import ScrambleText from "../ui/ScrambleText";
 import Timeline from "../ui/Timeline";
+import PaidSummary from "./PaidSummary";
 import SplitBill from "./SplitBill";
 import TicketQr from "./TicketQr";
 
@@ -30,7 +30,6 @@ export default function ConfirmationStep({
 }: ConfirmationStepProps) {
   const { t, locale } = useI18n();
   const d = DETAILS[locale];
-  const b = BILLING[locale];
   const { table, guests, arrival, lines, name, splitBill } = summary;
 
   // Same booking, with the current language applied to event and menu text.
@@ -96,15 +95,9 @@ export default function ConfirmationStep({
             />
           </div>
 
-          <p className="label mb-3 mt-6">{b.receipt.title}</p>
-          <DetailList
-            rows={[
-              [b.receipt.method, b.methods[bill.method].name],
-              [b.receipt.paidNow, formatCurrency(bill.payNow)],
-              [b.receipt.atVenue, formatCurrency(bill.payAtVenue)],
-              [b.receipt.reference, code],
-            ]}
-          />
+          <div className="mt-6">
+            <PaidSummary bill={bill} code={code} />
+          </div>
 
           <p className="label mb-3 mt-6">{t.common.servingTimeline}</p>
           <Timeline lines={lines} />
