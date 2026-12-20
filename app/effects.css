@@ -162,3 +162,61 @@ html[data-age="denied"] .age-gate {
   -webkit-text-stroke-color: var(--color-acid);
   transform: translateY(6px);
 }
+/* Photo-free backgrounds: everything below is plain CSS, so there is nothing to manage in a CMS */
+.cover-generated {
+  --angle: calc(var(--i, 0) * 47deg);
+  background:
+    radial-gradient(
+      circle at calc(20% + var(--i, 0) * 14%) 120%,
+      color-mix(in srgb, var(--color-acid) 32%, transparent),
+      transparent 62%
+    ),
+    repeating-linear-gradient(
+      var(--angle),
+      transparent 0 14px,
+      rgb(255 255 255 / 0.045) 14px 15px
+    ),
+    var(--color-steel);
+}
+
+.glow-bg {
+  background:
+    radial-gradient(
+      60rem 26rem at 88% -12%,
+      color-mix(in srgb, var(--color-acid) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      38rem 22rem at 0% 115%,
+      color-mix(in srgb, var(--color-acid) 9%, transparent),
+      transparent 70%
+    );
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 70% 40%,
+    #000 15%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 15%, transparent 70%);
+}
+
+.rings-bg {
+  background: repeating-radial-gradient(
+    circle at 50% 135%,
+    transparent 0 70px,
+    rgb(255 255 255 / 0.06) 70px 71px
+  );
+}
+.cta-glow {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--color-acid) 22%, transparent),
+    transparent 62%
+  );
+}

@@ -44,6 +44,8 @@ export interface NightEvent {
   photographer: Photographer;
   /** Google Drive folder with the event documentation. */
   photosUrl: string;
+  /** Cover photo for the gallery. Comes from the backend later; a generated cover is drawn when it is missing. */
+  cover?: string;
 }
 
 export interface MenuItem {

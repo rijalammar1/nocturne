@@ -1,8 +1,6 @@
 "use client";
 import Link from "next/link";
-import BackdropImage from "@/components/ui/BackdropImage";
 import Heading from "@/components/ui/Heading";
-import { CTA_IMAGE } from "@/lib/data/section-images";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
 
@@ -12,18 +10,8 @@ export default function HomeCta() {
 
   return (
     <section className="relative overflow-hidden border-t border-white/10 px-5 py-28 text-center md:px-10 md:py-44">
-      <BackdropImage
-        src={CTA_IMAGE.src}
-        className="kenburns photo-grade opacity-80"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgb(7 7 7 / .35), #070707 85%)",
-        }}
-      />
+      <div aria-hidden className="rings-bg absolute inset-0" />
+      <div aria-hidden className="cta-glow absolute inset-0" />
 
       <div className="relative">
         <Heading
