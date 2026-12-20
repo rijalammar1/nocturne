@@ -61,6 +61,7 @@ export default function ZonePlan({ active, onSelect, density }: ZonePlanProps) {
               width={width}
               height={height}
               rx=".4"
+              className={isActive ? "zone-active" : undefined}
               fill={tint}
               fillOpacity={fillOpacity}
               stroke={isActive ? ACCENT : tint}

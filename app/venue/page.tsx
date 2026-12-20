@@ -1,5 +1,6 @@
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import PageBackdrop from "@/components/ui/PageBackdrop";
 import VenueHero from "@/components/venue/VenueHero";
 import VenueInfo from "@/components/venue/VenueInfo";
 import VenueStory from "@/components/venue/VenueStory";
@@ -11,7 +12,8 @@ export default function VenuePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="page-flow relative isolate">
+        <PageBackdrop />
         <VenueHero />
         <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
           <VenueStory />

@@ -1,7 +1,6 @@
 import About from "@/components/home/About";
 import EventPhotos from "@/components/home/EventPhotos";
 import Hero from "@/components/home/Hero";
-import HomeBackdrop from "@/components/home/HomeBackdrop";
 import HomeCta from "@/components/home/HomeCta";
 import HowItWorks from "@/components/home/HowItWorks";
 import Marquee from "@/components/home/Marquee";
@@ -14,13 +13,14 @@ import Visit from "@/components/home/Visit";
 import WhyUs from "@/components/home/WhyUs";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import PageBackdrop from "@/components/ui/PageBackdrop";
 
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main className="home-flow relative isolate">
-        <HomeBackdrop />
+      <main className="page-flow relative isolate">
+        <PageBackdrop />
         <Hero />
         <Marquee />
         <About />
