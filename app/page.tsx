@@ -1,6 +1,7 @@
 import About from "@/components/home/About";
 import EventPhotos from "@/components/home/EventPhotos";
 import Hero from "@/components/home/Hero";
+import HomeBackdrop from "@/components/home/HomeBackdrop";
 import HomeCta from "@/components/home/HomeCta";
 import HowItWorks from "@/components/home/HowItWorks";
 import Marquee from "@/components/home/Marquee";
@@ -18,7 +19,8 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="home-flow relative isolate">
+        <HomeBackdrop />
         <Hero />
         <Marquee />
         <About />

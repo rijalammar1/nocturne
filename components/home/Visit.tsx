@@ -26,11 +26,8 @@ export default function Visit() {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(facts[0]?.value ?? "")}`;
 
   return (
-    <section className="relative overflow-hidden border-t border-white/10 px-5 py-20 md:px-10 md:py-28">
-      <div aria-hidden className="glow-bg absolute inset-0" />
-      <div aria-hidden className="grid-lines absolute inset-0" />
-
-      <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+    <section className="px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
         <div>
           <Heading
             first={v.title1}
@@ -60,7 +57,10 @@ export default function Visit() {
             const Icon = ICONS[i] ?? MapPin;
             return (
               <li key={fact.label}>
-                <Reveal delay={i * 80} className="h-full bg-ink p-4 md:p-5">
+                <Reveal
+                  delay={i * 80}
+                  className="h-full bg-ink/80 p-4 backdrop-blur-sm md:p-5"
+                >
                   <Icon size={18} className="text-acid" />
                   <p className="label mt-3">{fact.label}</p>
                   <p className="mt-1 text-sm">{fact.value}</p>
