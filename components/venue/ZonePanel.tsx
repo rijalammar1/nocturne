@@ -41,7 +41,7 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
   return (
     <article
       role="tabpanel"
-      className="rise overflow-hidden border border-white/10"
+      className="rise overflow-hidden border border-white/10 bg-ink/85 backdrop-blur-md"
     >
       <div className="relative h-44 overflow-hidden bg-steel md:h-52">
         <BackdropImage

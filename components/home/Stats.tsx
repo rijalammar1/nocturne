@@ -20,24 +20,26 @@ export default function Stats() {
   const { author, page } = STATS_IMAGE;
 
   return (
-    <section className="relative overflow-hidden border-y border-white/10">
-      <BackdropImage src={STATS_IMAGE.src} className="opacity-45" />
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, #070707 0%, rgb(7 7 7 / .5) 30%, rgb(7 7 7 / .5) 70%, #070707 100%)",
-        }}
-      />
+    <section className="relative overflow-hidden">
+      {/* Fades out on every side so the band melts into the page instead of ending in hard edges */}
+      <div aria-hidden className="fade-y absolute inset-0">
+        <BackdropImage src={STATS_IMAGE.src} className="opacity-50" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #070707 0%, rgb(7 7 7 / .5) 30%, rgb(7 7 7 / .5) 70%, #070707 100%)",
+          }}
+        />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-20">
+      <div className="relative mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
         <dl className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-4">
           {stats.map(({ value, suffix }, i) => (
             <Reveal
               key={labels[i]}
               delay={i * 100}
-              className="bg-ink/60 p-6 md:p-10"
+              className="bg-ink/70 p-6 backdrop-blur-sm md:p-10"
             >
               <dd className="font-display text-5xl text-acid md:text-7xl">
                 <CountUp value={value} suffix={suffix} />

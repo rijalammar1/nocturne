@@ -52,14 +52,14 @@ export default function Visit() {
           </Reveal>
         </div>
 
-        <ul className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 sm:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {facts.map((fact, i) => {
             const Icon = ICONS[i] ?? MapPin;
             return (
               <li key={fact.label}>
                 <Reveal
                   delay={i * 80}
-                  className="h-full bg-ink/80 p-4 backdrop-blur-sm md:p-5"
+                  className="h-full border border-white/10 bg-ink/70 p-4 backdrop-blur-md transition hover:border-acid/50 md:p-5"
                 >
                   <Icon size={18} className="text-acid" />
                   <p className="label mt-3">{fact.label}</p>

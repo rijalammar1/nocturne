@@ -19,9 +19,7 @@ interface SpecialPosterProps {
   onOpen: (view: PosterView) => void;
 }
 
-const FRAME = "aspect-[4/5] w-full border border-white/10 bg-ink";
-
-/** One promo poster: the registered image, or a poster generated from the promo text. */
+/** One promo card: the poster (registered image or generated) with a caption strip underneath. */
 export default function SpecialPoster({
   promo,
   index,
@@ -71,26 +69,43 @@ export default function SpecialPoster({
       onClick={open}
       disabled={!showImage && !ready}
       aria-label={`${s.open}: ${alt}`}
-      className="group relative block w-full text-left"
+      className="card-surface group block w-full text-left"
     >
-      {showImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={url}
-          alt=""
-          onError={() => setFailed(true)}
-          className={`${FRAME} object-cover transition group-hover:border-acid`}
-        />
-      ) : (
-        <canvas
-          ref={canvas}
-          aria-hidden
-          className={`${FRAME} transition group-hover:border-acid`}
-        />
-      )}
-      <span className="label absolute bottom-3 left-3 flex items-center gap-2 bg-ink/85 px-3 py-2 transition group-hover:!text-acid">
-        <Maximize2 size={12} /> {s.open}
-      </span>
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-ink">
+        {showImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={url}
+            alt=""
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <canvas
+            ref={canvas}
+            aria-hidden
+            className="h-full w-full transition duration-700 group-hover:scale-[1.04]"
+          />
+        )}
+      </div>
+      <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
+        <span className="min-w-0">
+          <span className="label block truncate">{promo.event.title}</span>
+          <span className="block truncate font-display text-lg">
+            {promo.title.toUpperCase()}
+          </span>
+        </span>
+        {promo.code ? (
+          <span className="label shrink-0 border border-acid/60 px-1.5 py-0.5 !text-acid">
+            {promo.code}
+          </span>
+        ) : (
+          <Maximize2
+            size={14}
+            className="shrink-0 text-white/50 transition group-hover:text-acid"
+          />
+        )}
+      </div>
     </button>
   );
 }

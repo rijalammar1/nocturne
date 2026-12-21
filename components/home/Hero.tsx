@@ -17,28 +17,30 @@ export default function Hero() {
   const h = HOME[locale].hero;
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10">
-      <BackdropImage
-        src={HERO_IMAGE.src}
-        className="kenburns photo-grade opacity-80"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, #070707 12%, rgb(7 7 7 / .6) 55%, rgb(7 7 7 / .2)), linear-gradient(to top, #070707 2%, transparent 40%)",
-        }}
-      />
+    <section className="relative overflow-hidden">
+      {/* The photo fades out at the top and bottom, so there is no hard edge under the header or above the ticker */}
+      <div aria-hidden className="fade-hero absolute inset-0">
+        <BackdropImage
+          src={HERO_IMAGE.src}
+          className="kenburns photo-grade opacity-80"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #070707 12%, rgb(7 7 7 / .6) 55%, rgb(7 7 7 / .2)), linear-gradient(to top, #070707 2%, transparent 40%)",
+          }}
+        />
+      </div>
 
       <Parallax
-        className="pointer-events-none absolute -bottom-10 -right-6 select-none font-display text-[22vw] leading-none text-transparent"
+        className="pointer-events-none absolute -bottom-10 right-0 select-none font-display text-[18vw] leading-none text-transparent"
         style={{ WebkitTextStroke: "1px rgb(255 255 255 / .12)" }}
       >
         NOCTURNE
       </Parallax>
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-20 md:px-10 md:pb-28 md:pt-32">
+      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-12 md:px-10 md:pb-28 md:pt-20">
         <p className="rise label !text-acid" style={stagger(0)}>
           {h.eyebrow}
         </p>

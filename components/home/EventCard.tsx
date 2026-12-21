@@ -55,26 +55,30 @@ export default function EventCard({ event }: { event: NightEvent }) {
     <div className="flip" data-flipped={flipped}>
       <div className="flip-inner">
         {/* Front: poster, with the hint and availability in a strip below it */}
+        {/* Front: poster edge to edge, availability on top, hint and date underneath */}
         <div className="flip-face" inert={flipped}>
           <button
             onClick={() => setFlipped(true)}
             aria-label={`${c.flip}: ${shown.title}`}
-            className="group flex h-full w-full flex-col border border-white/10 bg-ink text-left transition hover:border-acid"
+            className="card-surface card-flat group flex h-full w-full flex-col text-left"
           >
-            <div className="flex flex-1 items-center justify-center p-3">
+            <div className="relative flex-1 overflow-hidden [&>*]:!border-0">
               <EventFlyer
                 event={shown}
                 alt={info.labels.flyerAlt(shown.title)}
               />
+              <span
+                className={`label absolute right-3 top-3 bg-ink/85 px-2.5 py-1.5 ${availability.urgent ? "!text-red-400" : ""}`}
+              >
+                {availability.text}
+              </span>
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
               <span className="label flex items-center gap-2 transition group-hover:!text-acid">
                 <RotateCw size={12} /> {c.flip}
               </span>
-              <span
-                className={`label ${availability.urgent ? "!text-red-400" : ""}`}
-              >
-                {availability.text}
+              <span className="font-display text-lg">
+                {day} {month}
               </span>
             </div>
           </button>

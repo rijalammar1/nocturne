@@ -44,7 +44,7 @@ export default function PosterSlider({ items, prev, next }: PosterSliderProps) {
       <ul
         ref={track}
         onScroll={sync}
-        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto"
+        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto -my-4 py-4"
       >
         {items.map(({ key, node }) => (
           <li key={key} className="w-[min(78vw,340px)] shrink-0 snap-start">

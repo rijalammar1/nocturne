@@ -1,5 +1,5 @@
 "use client";
-import { Lock } from "lucide-react";
+import { Camera, Lock } from "lucide-react";
 import type { CSSProperties } from "react";
 import BackdropImage from "@/components/ui/BackdropImage";
 import Heading from "@/components/ui/Heading";
@@ -13,9 +13,13 @@ import { formatDayMonth } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { localizeEvent } from "@/lib/i18n/localize";
 import { PHOTOS } from "@/lib/i18n/photos";
-import { HOW } from "@/lib/i18n/how";
 import type { NightEvent } from "@/lib/types";
 import PosterSlider from "./PosterSlider";
+
+const SLIDER_LABELS = {
+  en: { prev: "Previous", next: "Next" },
+  id: { prev: "Sebelumnya", next: "Berikutnya" },
+} as const;
 
 /** One event's photo album. Uses event.cover when there is one, otherwise a generated cover. */
 function AlbumCard({ event, index }: { event: NightEvent; index: number }) {
@@ -27,9 +31,7 @@ function AlbumCard({ event, index }: { event: NightEvent; index: number }) {
   const { day, month } = formatDayMonth(event.date, locale);
 
   return (
-    <article
-      className={`group flex h-full flex-col border bg-ink ${ready ? "border-white/10" : "border-dashed border-white/20"}`}
-    >
+    <article className="card-surface group flex h-full flex-col">
       <div className="relative aspect-[16/10] overflow-hidden bg-steel">
         {event.cover ? (
           <BackdropImage
@@ -37,11 +39,24 @@ function AlbumCard({ event, index }: { event: NightEvent; index: number }) {
             className={`photo-grade transition duration-700 group-hover:scale-105 ${ready ? "" : "opacity-50 grayscale"}`}
           />
         ) : (
-          <div
-            aria-hidden
-            className="cover-generated absolute inset-0"
-            style={{ "--i": index } as CSSProperties}
-          />
+          <>
+            <div
+              aria-hidden
+              className="cover-generated absolute inset-0 transition duration-700 group-hover:scale-105"
+              style={{ "--i": index } as CSSProperties}
+            />
+            <span
+              aria-hidden
+              className="ghost-num absolute -bottom-8 right-2 select-none font-display text-[9rem] leading-none"
+            >
+              {day}
+            </span>
+            <Camera
+              aria-hidden
+              size={26}
+              className="absolute bottom-4 left-4 text-white/25"
+            />
+          </>
         )}
 
         <p className="absolute left-4 top-3 flex items-baseline gap-2">
@@ -84,7 +99,7 @@ export default function EventPhotos() {
   return (
     <section
       id="photos"
-      className="mx-auto max-w-7xl scroll-mt-20 border-t border-white/10 px-5 py-20 md:px-10"
+      className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 md:px-10"
     >
       <Reveal>
         <p className="label !text-acid">{text.eyebrow}</p>
@@ -100,8 +115,8 @@ export default function EventPhotos() {
 
       <div className="mt-10">
         <PosterSlider
-          prev={HOW_LABELS[locale].prev}
-          next={HOW_LABELS[locale].next}
+          prev={SLIDER_LABELS[locale].prev}
+          next={SLIDER_LABELS[locale].next}
           items={EVENTS.map((event, i) => ({
             key: event.id,
             node: <AlbumCard event={event} index={i} />,
@@ -111,8 +126,3 @@ export default function EventPhotos() {
     </section>
   );
 }
-
-const HOW_LABELS = {
-  en: { prev: "Previous", next: "Next" },
-  id: { prev: "Sebelumnya", next: "Berikutnya" },
-} as const;

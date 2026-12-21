@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Heading from "@/components/ui/Heading";
@@ -23,7 +24,7 @@ function SpaceImage({ src }: { src: string }) {
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90"
+      className="photo-grade absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
     />
   );
 }
@@ -46,15 +47,15 @@ export default function Spaces() {
         <p className="mt-4 max-w-lg text-white/55">{s.body}</p>
       </Reveal>
 
-      <ul className="mt-10 grid gap-px border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {ZONES.map((zone, i) => {
           const text = t.zones[zone.id];
           return (
-            <li key={zone.id} className="bg-ink">
+            <li key={zone.id}>
               <Reveal delay={i * 100} className="h-full">
                 <Link
                   href="/venue"
-                  className="group relative flex h-full min-h-[26rem] flex-col justify-between overflow-hidden p-6"
+                  className="card-surface photo group relative flex h-full min-h-[26rem] flex-col justify-between overflow-hidden p-6"
                 >
                   <SpaceImage src={ZONE_IMAGES[zone.id].src} />
                   <span
@@ -62,17 +63,22 @@ export default function Spaces() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, #070707 8%, rgb(7 7 7 / .55) 45%, rgb(7 7 7 / .15))",
+                        "linear-gradient(to top, #070707 6%, rgb(7 7 7 / .5) 48%, rgb(7 7 7 / .2))",
                     }}
                   />
-                  <span className="relative font-display text-3xl text-acid">
-                    0{i + 1}
+                  <span className="relative flex items-start justify-between">
+                    <span className="font-display text-3xl text-acid">
+                      0{i + 1}
+                    </span>
+                    <span className="grid h-9 w-9 place-items-center border border-white/25 bg-ink/60 transition group-hover:border-acid group-hover:bg-acid group-hover:text-black">
+                      <ArrowUpRight size={16} />
+                    </span>
                   </span>
                   <span className="relative">
                     <span className="block font-display text-4xl transition group-hover:text-acid">
                       {text.name.toUpperCase()}
                     </span>
-                    <span className="mt-2 block text-sm text-white/70">
+                    <span className="mt-2 block text-sm text-white/75">
                       {text.tagline}
                     </span>
                     <span className="label mt-4 block">

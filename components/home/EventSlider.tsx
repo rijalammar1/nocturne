@@ -52,7 +52,7 @@ export default function EventSlider({ events }: { events: NightEvent[] }) {
       <ul
         ref={track}
         onScroll={sync}
-        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-2 md:-mx-10 md:scroll-px-10 md:px-10"
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 py-4 md:-mx-10 md:scroll-px-10 md:px-10"
       >
         {events.map((event, i) => (
           <li
