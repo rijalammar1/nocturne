@@ -12,6 +12,7 @@ import DetailsStep from "./steps/DetailsStep";
 import MenuStep from "./steps/MenuStep";
 import ReviewStep from "./steps/ReviewStep";
 import TableStep from "./steps/TableStep";
+import PageBackdrop from "./ui/PageBackdrop";
 
 interface ReservationProps {
   /** Event to have selected when the wizard opens (e.g. from the home page). */
@@ -33,13 +34,9 @@ export default function Reservation({
     booking.event !== null && step !== "night" && step !== "confirmed";
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      {/* Soft accent glow in the corner for depth */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-48 -top-48 h-[34rem] w-[34rem] rounded-full opacity-[0.12] blur-3xl"
-        style={{ background: "var(--color-acid)" }}
-      />
+    <div className="relative isolate min-h-screen overflow-x-clip">
+      {/* Same living background as the home and venue pages; quiet while the 3D scene is on screen */}
+      <PageBackdrop calm={step === "table"} />
 
       <Header
         step={step}
@@ -47,7 +44,7 @@ export default function Reservation({
         onNavigate={booking.goTo}
       />
 
-      <main className="relative mx-auto max-w-7xl px-5 py-10 md:px-10">
+      <main className="page-flow relative mx-auto max-w-7xl px-5 py-10 md:px-10">
         {showHold && (
           <HoldTimer
             expiresAt={booking.holdUntil!}

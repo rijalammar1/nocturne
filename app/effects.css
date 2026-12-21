@@ -482,3 +482,12 @@ html[data-age="denied"] .age-gate {
   filter: hue-rotate(var(--photo-hue, 133deg)) saturate(1.25) contrast(1.06)
     brightness(0.9);
 }
+
+/* Calm backdrop (used on the 3D step): fewer moving layers, nothing animating */
+.bd[data-calm="true"] .bd-beams,
+.bd[data-calm="true"] .bd-floor-wrap {
+  display: none;
+}
+.bd[data-calm="true"] .bd-blob {
+  animation-play-state: paused;
+}

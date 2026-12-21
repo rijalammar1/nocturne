@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { WIZARD_STEPS } from "@/lib/constants";
 import type { StepId, WizardStepId } from "@/lib/constants";
 import { useI18n } from "@/lib/i18n";
@@ -15,8 +15,16 @@ interface HeaderProps {
 
 export default function Header({ step, stepIndex, onNavigate }: HeaderProps) {
   const { t, locale } = useI18n();
+  const [scrolled, setScrolled] = useState(false);
   const label = (id: WizardStepId) =>
     id === "details" ? DETAILS[locale].step : t.steps[id];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const total = WIZARD_STEPS.length;
   const confirmed = step === "confirmed";
@@ -24,7 +32,13 @@ export default function Header({ step, stepIndex, onNavigate }: HeaderProps) {
   const current = WIZARD_STEPS[Math.max(0, stepIndex)];
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-ink/90 px-5 py-4 backdrop-blur md:px-10">
+    <header
+      className={`sticky top-0 z-20 flex h-[4.5rem] items-center justify-between border-b px-5 transition-[background-color,border-color,backdrop-filter] duration-300 md:px-10 ${
+        scrolled
+          ? "border-white/10 bg-ink/70 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
+      }`}
+    >
       <Link href="/" className="font-display text-2xl tracking-wider">
         NOCTURNE<span className="text-acid">.</span>
       </Link>

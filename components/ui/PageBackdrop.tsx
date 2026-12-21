@@ -4,11 +4,16 @@ import { ACCENT } from "@/lib/theme";
 
 const DUST_COUNT = 70;
 
+interface PageBackdropProps {
+  /** Quiet mode for heavy pages (e.g. the 3D step): no beams, floor or dust, and the glows stand still. */
+  calm?: boolean;
+}
+
 /**
  * Living background for a whole page: drifting glows, sweeping stage beams, a moving dance-floor grid and
  * floating dust. It is fixed, so sections scroll over it; scroll progress is exposed as --p for the parallax.
  */
-export default function PageBackdrop() {
+export default function PageBackdrop({ calm = false }: PageBackdropProps) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -38,7 +43,7 @@ export default function PageBackdrop() {
     };
   }, []);
 
-  // Floating dust.
+  // Floating dust (skipped in calm mode).
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext("2d");
@@ -56,6 +61,11 @@ export default function PageBackdrop() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
+
+    if (calm) {
+      ctx.clearRect(0, 0, w, h);
+      return;
+    }
 
     const dust = Array.from({ length: DUST_COUNT }, () => ({
       x: Math.random() * w,
@@ -90,10 +100,10 @@ export default function PageBackdrop() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [calm]);
 
   return (
-    <div ref={root} aria-hidden className="bd">
+    <div ref={root} aria-hidden data-calm={calm} className="bd">
       <div className="bd-parallax">
         <div className="bd-blob bd-blob-1" />
         <div className="bd-blob bd-blob-2" />
