@@ -1,20 +1,25 @@
 "use client";
-import { ChevronDown } from "lucide-react";
+import { Armchair, Layers, Users } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import Link from "next/link";
 import BackdropImage from "@/components/ui/BackdropImage";
+import CountUp from "@/components/ui/CountUp";
 import Heading from "@/components/ui/Heading";
 import Reveal from "@/components/ui/Reveal";
 import { TABLES } from "@/lib/data";
 import { ZONE_IMAGES } from "@/lib/data/zone-images";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
+import { VISIT } from "@/lib/i18n/visit";
 import { ZONES } from "@/lib/zones";
 
 const FADE = "linear-gradient(to bottom, #000 55%, transparent 100%)";
+const ICONS: LucideIcon[] = [Layers, Armchair, Users];
 
 export default function VenueHero() {
   const { t, locale } = useI18n();
-  const labels = HOME[locale].stats;
-  const chips = [String(ZONES.length), String(TABLES.length), "600"];
+  const labels = HOME[locale].stats; // zones, tables to book, guest capacity, ...
+  const values = [ZONES.length, TABLES.length, 600];
 
   return (
     <section className="relative overflow-hidden">
@@ -26,7 +31,7 @@ export default function VenueHero() {
       >
         <BackdropImage
           src={ZONE_IMAGES.Floor.src}
-          className="kenburns photo-grade opacity-70"
+          className="kenburns photo-grade opacity-45"
         />
         <div
           className="absolute inset-0"
@@ -37,7 +42,7 @@ export default function VenueHero() {
         />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
+      <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-14 md:px-10 md:pb-24 md:pt-20">
         <Reveal>
           <p className="label !text-acid">{t.venue.eyebrow}</p>
         </Reveal>
@@ -50,27 +55,36 @@ export default function VenueHero() {
           <p className="mt-5 max-w-md text-white/70">{t.venue.body}</p>
         </Reveal>
 
-        <Reveal delay={350}>
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {chips.map((value, i) => (
-              <li
-                key={labels[i]}
-                className="flex items-baseline gap-2 border border-white/20 bg-ink/50 px-4 py-2 backdrop-blur-sm"
-              >
-                <span className="font-display text-3xl leading-none text-acid">
-                  {value}
-                </span>
-                <span className="label">{labels[i]}</span>
+        <ul className="mt-9 grid max-w-2xl grid-cols-3 gap-px border border-white/20 bg-white/20">
+          {values.map((value, i) => {
+            const Icon = ICONS[i];
+            return (
+              <li key={labels[i]}>
+                <Reveal
+                  delay={350 + i * 120}
+                  className="h-full bg-ink/70 p-4 backdrop-blur-md md:p-6"
+                >
+                  <Icon size={18} className="text-acid" />
+                  <p className="mt-3 font-display text-5xl leading-none text-acid md:text-6xl">
+                    <CountUp value={value} />
+                  </p>
+                  <p className="label mt-2">{labels[i]}</p>
+                </Reveal>
               </li>
-            ))}
-          </ul>
-        </Reveal>
+            );
+          })}
+        </ul>
 
-        <ChevronDown
-          aria-hidden
-          size={22}
-          className="mt-12 animate-bounce text-white/40"
-        />
+        <Reveal delay={800}>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/book" className="btn btn-acid">
+              {t.nav.book}
+            </Link>
+            <a href="#zones" className="btn btn-ghost">
+              {VISIT[locale].zones}
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

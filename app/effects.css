@@ -476,3 +476,9 @@ html[data-age="denied"] .age-gate {
     transform: none;
   }
 }
+
+/* Hero photo re-coloured so its stage lights match the accent (falls back to lime green) */
+.hero-recolor {
+  filter: hue-rotate(var(--photo-hue, 133deg)) saturate(1.25) contrast(1.06)
+    brightness(0.9);
+}

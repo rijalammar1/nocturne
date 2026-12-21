@@ -22,7 +22,7 @@ export default function Hero() {
       <div aria-hidden className="fade-hero absolute inset-0">
         <BackdropImage
           src={HERO_IMAGE.src}
-          className="kenburns photo-grade opacity-80"
+          className="kenburns hero-recolor opacity-80"
         />
         <div
           className="absolute inset-0"

@@ -46,5 +46,28 @@ export const ACCENT = palette.accent;
 export const accentRgba = (alpha: number) =>
   `rgba(${palette.rgb.join(",")},${alpha})`;
 
-/** Overrides the Tailwind colour tokens (bg-acid, text-acid, border-acid...) for the whole site. */
-export const THEME_CSS = `:root{--color-acid:${palette.accent};--color-acid-hover:${palette.hover}}`;
+/** Hue (0–360) of an RGB colour. */
+function hueOf([r, g, b]: [number, number, number]) {
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  if (d === 0) return 0;
+  const h =
+    max === r
+      ? ((g - b) / d) % 6
+      : max === g
+        ? (b - r) / d + 2
+        : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+}
+
+/** Hue of the purple stage lights in the home hero photo. */
+const HERO_PHOTO_HUE = 300;
+
+/** Degrees to rotate that photo so its lights take the accent colour. */
+export const photoHueShift = Math.round(
+  (hueOf(palette.rgb) - HERO_PHOTO_HUE + 360) % 360,
+);
+
+/** Overrides the Tailwind colour tokens (bg-acid, text-acid, border-acid...) and the photo tint for the whole site. */
+export const THEME_CSS = `:root{--color-acid:${palette.accent};--color-acid-hover:${palette.hover};--photo-hue:${photoHueShift}deg}`;

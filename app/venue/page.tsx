@@ -15,7 +15,10 @@ export default function VenuePage() {
       <main className="page-flow relative isolate">
         <PageBackdrop />
         <VenueHero />
-        <div className="mx-auto max-w-7xl px-5 py-12 md:px-10">
+        <div
+          id="zones"
+          className="mx-auto max-w-7xl scroll-mt-20 px-5 py-12 md:px-10"
+        >
           <VenueStory />
         </div>
         <VibeMatcher />
