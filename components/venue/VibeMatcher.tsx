@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import Heading from "@/components/ui/Heading";
 import { TABLES } from "@/lib/data";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { VENUE_PAGE } from "@/lib/i18n/venue-page";
 import { ZONES, zoneStats } from "@/lib/zones";
 import type { ZoneInfo } from "@/lib/zones";
+import SectionHead from "./SectionHead";
 
 type Vibe = "dance" | "mix" | "talk";
 interface Answers {
@@ -82,7 +83,7 @@ function Question<T>({ title, options, value, onChange }: QuestionProps<T>) {
 }
 
 export default function VibeMatcher() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [answers, setAnswers] = useState<Answers>({
     group: null,
     vibe: null,
@@ -111,74 +112,71 @@ export default function VibeMatcher() {
   const text = result ? t.zones[result.zone.id] : null;
 
   return (
-    <section className="border-t border-white/10 px-5 py-14 md:px-10">
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr]">
-        <div>
-          <Heading
-            first={t.vibe.title1}
-            accent={t.vibe.title2}
-            className="font-display text-4xl md:text-5xl"
+    <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
+      <SectionHead
+        eyebrow={VENUE_PAGE[locale].match.eyebrow}
+        first={t.vibe.title1}
+        accent={t.vibe.title2}
+        body={t.vibe.intro}
+      />
+
+      {/* One box, two equal panels: questions on the left, the answer on the right */}
+      <div className="grid gap-px border border-white/10 bg-white/10 lg:grid-cols-2">
+        <div className="grid content-start gap-6 bg-ink/85 p-6 backdrop-blur-md md:p-8">
+          <Question
+            title={t.vibe.qGroup}
+            options={GROUPS}
+            value={group}
+            onChange={set("group")}
           />
-          <p className="mt-3 max-w-md text-sm text-white/55">{t.vibe.intro}</p>
-          <div className="mt-6 grid gap-5">
-            <Question
-              title={t.vibe.qGroup}
-              options={GROUPS}
-              value={group}
-              onChange={set("group")}
-            />
-            <Question
-              title={t.vibe.qVibe}
-              options={vibes}
-              value={vibe}
-              onChange={set("vibe")}
-            />
-            <Question
-              title={t.vibe.qBudget}
-              options={budgets}
-              value={budget}
-              onChange={set("budget")}
-            />
-          </div>
+          <Question
+            title={t.vibe.qVibe}
+            options={vibes}
+            value={vibe}
+            onChange={set("vibe")}
+          />
+          <Question
+            title={t.vibe.qBudget}
+            options={budgets}
+            value={budget}
+            onChange={set("budget")}
+          />
         </div>
 
-        {result && text ? (
-          <div
-            key={result.zone.id}
-            className="rise h-fit border border-acid p-5"
-          >
-            <p className="label !text-acid">{t.vibe.wePut}</p>
-            <h3 className="mt-1 font-display text-5xl leading-[.95]">
-              {text.name.toUpperCase()}
-            </h3>
-            <p className="mt-1 text-acid">{text.tagline}</p>
-            <p className="mt-3 text-sm text-white/60">
-              {t.common.bestFor}: {text.bestFor}
-            </p>
-            {result.overBudget && (
-              <p className="mt-3 text-sm text-red-300">
-                {t.vibe.over(formatCurrency(result.fromSpend))}
+        <div className="flex min-h-64 flex-col justify-center bg-ink/85 p-6 backdrop-blur-md md:p-8">
+          {result && text ? (
+            <div key={result.zone.id} className="rise">
+              <p className="label !text-acid">{t.vibe.wePut}</p>
+              <h3 className="mt-2 font-display text-5xl leading-[.95] md:text-6xl">
+                {text.name.toUpperCase()}
+              </h3>
+              <p className="mt-2 text-acid">{text.tagline}</p>
+              <p className="mt-3 text-sm text-white/60">
+                {t.common.bestFor}: {text.bestFor}
               </p>
-            )}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/book" className="btn btn-acid">
-                {t.common.bookZone}
-              </Link>
-              <button
-                onClick={() =>
-                  setAnswers({ group: null, vibe: null, budget: null })
-                }
-                className="btn btn-ghost"
-              >
-                {t.vibe.startOver}
-              </button>
+              {result.overBudget && (
+                <p className="mt-3 text-sm text-red-300">
+                  {t.vibe.over(formatCurrency(result.fromSpend))}
+                </p>
+              )}
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/book" className="btn btn-acid">
+                  {t.common.bookZone}
+                </Link>
+                <button
+                  onClick={() =>
+                    setAnswers({ group: null, vibe: null, budget: null })
+                  }
+                  className="btn btn-ghost"
+                >
+                  {t.vibe.startOver}
+                </button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="grid min-h-40 place-items-center border border-dashed border-white/15 p-8 text-center">
-            <p className="label">{t.vibe.placeholder}</p>
-          </div>
-        )}
+          ) : (
+            <p className="label text-center">{t.vibe.placeholder}</p>
+          )}
+        </div>
       </div>
     </section>
   );
