@@ -1,16 +1,14 @@
 "use client";
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import BackdropImage from "@/components/ui/BackdropImage";
 import RatingBar from "@/components/ui/RatingBar";
 import { crowdLevel, formatNightClock } from "@/lib/crowd";
 import { TABLES } from "@/lib/data";
-import { ZONE_IMAGES } from "@/lib/data/zone-images";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { RatingKey } from "@/lib/i18n/en";
 import { TABLE_INFO } from "@/lib/i18n/tables";
-import { zoneStats } from "@/lib/zones";
+import { ZONES, zoneStats } from "@/lib/zones";
 import type { ZoneInfo } from "@/lib/zones";
 import ZoneTables from "./ZoneTables";
 
@@ -21,12 +19,12 @@ interface ZonePanelProps {
   minute: number;
 }
 
-/** Compact card for one zone. Render it with key={zone.id} so it animates in when the zone changes. */
+/** Data card for one zone (the photo lives in the zone tiles). Render with key={zone.id} so it animates in on change. */
 export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
   const { t, locale } = useI18n();
   const text = t.zones[zone.id];
   const stats = zoneStats(zone.id, TABLES);
-  const image = ZONE_IMAGES[zone.id];
+  const number = ZONES.findIndex((z) => z.id === zone.id) + 1;
   const seats =
     stats.minSeats === stats.maxSeats
       ? String(stats.minSeats)
@@ -41,41 +39,17 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
   return (
     <article
       role="tabpanel"
-      className="rise overflow-hidden border border-white/10 bg-ink/85 backdrop-blur-md"
+      className="rise border border-white/10 bg-ink/85 backdrop-blur-md"
     >
-      <div className="relative h-44 overflow-hidden bg-steel md:h-52">
-        <BackdropImage
-          src={image.src}
-          className="kenburns photo-grade opacity-80"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, #070707 5%, rgb(7 7 7 / .2) 70%)",
-          }}
-        />
-        <div className="absolute inset-x-0 bottom-0 p-5">
-          <h2 className="font-display text-4xl leading-[.95] md:text-5xl">
+      <div className="grid gap-5 p-5 md:p-6">
+        <header>
+          <p className="label !text-acid">0{number}</p>
+          <h3 className="mt-1 font-display text-5xl leading-[.95] md:text-6xl">
             {text.name.toUpperCase()}
-          </h2>
-          <p className="mt-1 text-sm text-acid">{text.tagline}</p>
-        </div>
-        {image.author && image.page && (
-          <a
-            href={image.page}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label absolute right-3 top-3 bg-ink/70 px-2 py-1 transition hover:!text-acid"
-          >
-            {locale === "id" ? "Foto" : "Photo"} · {image.author}
-          </a>
-        )}
-      </div>
-
-      <div className="grid gap-5 p-5">
-        <p className="line-clamp-2 text-sm text-white/60">{text.description}</p>
+          </h3>
+          <p className="mt-2 text-acid">{text.tagline}</p>
+          <p className="mt-3 text-sm text-white/60">{text.description}</p>
+        </header>
 
         <dl className="grid grid-cols-3 gap-px border border-white/10 bg-white/10 text-center">
           {chips.map(([label, value]) => (
@@ -100,7 +74,8 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
               className="h-full transition-all duration-300"
               style={{
                 width: `${crowd * 100}%`,
-                background: `hsl(${Math.round(80 - crowd * 75)} 100% 55%)`,
+                background:
+                  "linear-gradient(90deg, color-mix(in srgb, var(--color-acid) 35%, transparent), var(--color-acid))",
               }}
             />
           </div>

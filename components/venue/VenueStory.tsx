@@ -1,16 +1,17 @@
 "use client";
 import { useMemo, useState } from "react";
 import { actAt, crowdAt } from "@/lib/crowd";
-import { EVENTS, TABLES } from "@/lib/data";
-import { formatCurrency } from "@/lib/format";
+import { EVENTS } from "@/lib/data";
+import { ZONE_IMAGES } from "@/lib/data/zone-images";
 import { useI18n } from "@/lib/i18n";
 import { VENUE_PAGE } from "@/lib/i18n/venue-page";
 import type { Zone } from "@/lib/types";
-import { ZONES, zoneStats } from "@/lib/zones";
+import { ZONES } from "@/lib/zones";
 import NightSlider from "./NightSlider";
 import SectionHead from "./SectionHead";
 import ZonePanel from "./ZonePanel";
 import ZonePlan from "./ZonePlan";
+import ZoneTabs from "./ZoneTabs";
 
 const SAMPLE_NIGHT = EVENTS[1];
 const PEAK_MINUTE = 4 * 60; // 01:00
@@ -34,7 +35,7 @@ export default function VenueStory() {
   return (
     <section
       id="zones"
-      className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-16 pt-8 md:px-10 md:pb-20"
+      className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-16 pt-6 md:px-10 md:pb-20"
     >
       <SectionHead
         eyebrow={v.eyebrow}
@@ -43,38 +44,7 @@ export default function VenueStory() {
         body={v.body}
       />
 
-      {/* Zone tabs span both columns, so the plan and the zone card start on the same line */}
-      <div
-        role="tablist"
-        aria-label={t.venue.zonesAria}
-        className="grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-4"
-      >
-        {ZONES.map((z, i) => {
-          const selected = z.id === zone.id;
-          return (
-            <button
-              key={z.id}
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setActiveId(z.id)}
-              className={`px-4 py-3.5 text-left transition ${
-                selected
-                  ? "bg-steel text-acid shadow-[inset_0_-2px_0_var(--color-acid)]"
-                  : "bg-ink/85 hover:text-acid"
-              }`}
-            >
-              <span className="label block !text-[9px]">0{i + 1}</span>
-              <span className="block font-display text-xl">
-                {t.zones[z.id].name.toUpperCase()}
-              </span>
-              <span className="label hidden !text-[9px] sm:block">
-                {t.common.from}{" "}
-                {formatCurrency(zoneStats(z.id, TABLES).fromSpend)}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <ZoneTabs active={zone.id} onSelect={setActiveId} />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
         {/* Plan and night timeline read as one tool, and stay in view while the zone card scrolls */}
@@ -86,6 +56,20 @@ export default function VenueStory() {
               density={density}
             />
           </div>
+
+          <div className="mt-3 flex items-center gap-3 px-1">
+            <span className="label !text-[9px]">{t.crowd.quiet}</span>
+            <span
+              aria-hidden
+              className="h-1.5 flex-1"
+              style={{
+                background:
+                  "linear-gradient(90deg, color-mix(in srgb, var(--color-acid) 12%, transparent), var(--color-acid))",
+              }}
+            />
+            <span className="label !text-[9px]">{t.crowd.packed}</span>
+          </div>
+
           <NightSlider
             minute={minute}
             onChange={setMinute}
@@ -102,6 +86,24 @@ export default function VenueStory() {
           minute={minute}
         />
       </div>
+
+      <p className="label mt-6 flex flex-wrap gap-x-4 gap-y-1">
+        <span>{locale === "id" ? "Foto" : "Photos"} · Unsplash</span>
+        {ZONES.map((z) => {
+          const { author, page } = ZONE_IMAGES[z.id];
+          return author && page ? (
+            <a
+              key={z.id}
+              href={page}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:!text-acid hover:underline hover:underline-offset-4"
+            >
+              {author}
+            </a>
+          ) : null;
+        })}
+      </p>
     </section>
   );
 }

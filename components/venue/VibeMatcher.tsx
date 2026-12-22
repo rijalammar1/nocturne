@@ -1,7 +1,10 @@
 "use client";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import BackdropImage from "@/components/ui/BackdropImage";
 import { TABLES } from "@/lib/data";
+import { ZONE_IMAGES } from "@/lib/data/zone-images";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { VENUE_PAGE } from "@/lib/i18n/venue-page";
@@ -111,6 +114,22 @@ export default function VibeMatcher() {
       : null;
   const text = result ? t.zones[result.zone.id] : null;
 
+  // Progress shown while the answer is not ready yet
+  const steps = [
+    {
+      question: t.vibe.qGroup,
+      answer: GROUPS.find((g) => g.value === group)?.label,
+    },
+    {
+      question: t.vibe.qVibe,
+      answer: vibes.find((v) => v.value === vibe)?.label,
+    },
+    {
+      question: t.vibe.qBudget,
+      answer: budgets.find((b) => b.value === budget)?.label,
+    },
+  ];
+
   return (
     <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
       <SectionHead
@@ -143,38 +162,83 @@ export default function VibeMatcher() {
           />
         </div>
 
-        <div className="flex min-h-64 flex-col justify-center bg-ink/85 p-6 backdrop-blur-md md:p-8">
+        <div className="relative flex min-h-72 flex-col justify-center overflow-hidden bg-ink/85 p-6 backdrop-blur-md md:p-8">
           {result && text ? (
-            <div key={result.zone.id} className="rise">
-              <p className="label !text-acid">{t.vibe.wePut}</p>
-              <h3 className="mt-2 font-display text-5xl leading-[.95] md:text-6xl">
-                {text.name.toUpperCase()}
-              </h3>
-              <p className="mt-2 text-acid">{text.tagline}</p>
-              <p className="mt-3 text-sm text-white/60">
-                {t.common.bestFor}: {text.bestFor}
-              </p>
-              {result.overBudget && (
-                <p className="mt-3 text-sm text-red-300">
-                  {t.vibe.over(formatCurrency(result.fromSpend))}
+            <>
+              <BackdropImage
+                src={ZONE_IMAGES[result.zone.id].src}
+                className="photo-grade opacity-35"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #070707 8%, rgb(7 7 7 / .55) 70%, rgb(7 7 7 / .35))",
+                }}
+              />
+              <div key={result.zone.id} className="rise relative">
+                <p className="label !text-acid">{t.vibe.wePut}</p>
+                <h3 className="mt-2 font-display text-5xl leading-[.95] md:text-6xl">
+                  {text.name.toUpperCase()}
+                </h3>
+                <p className="mt-2 text-acid">{text.tagline}</p>
+                <p className="mt-3 text-sm text-white/70">
+                  {t.common.bestFor}: {text.bestFor}
                 </p>
-              )}
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/book" className="btn btn-acid">
-                  {t.common.bookZone}
-                </Link>
-                <button
-                  onClick={() =>
-                    setAnswers({ group: null, vibe: null, budget: null })
-                  }
-                  className="btn btn-ghost"
-                >
-                  {t.vibe.startOver}
-                </button>
+                {result.overBudget && (
+                  <p className="mt-3 text-sm text-red-300">
+                    {t.vibe.over(formatCurrency(result.fromSpend))}
+                  </p>
+                )}
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/book" className="btn btn-acid">
+                    {t.common.bookZone}
+                  </Link>
+                  <button
+                    onClick={() =>
+                      setAnswers({ group: null, vibe: null, budget: null })
+                    }
+                    className="btn btn-ghost"
+                  >
+                    {t.vibe.startOver}
+                  </button>
+                </div>
               </div>
-            </div>
+            </>
           ) : (
-            <p className="label text-center">{t.vibe.placeholder}</p>
+            <div>
+              <p className="label mb-6 text-center">{t.vibe.placeholder}</p>
+              <ul className="mx-auto max-w-xs space-y-4">
+                {steps.map((step, i) => (
+                  <li key={step.question} className="flex items-center gap-4">
+                    <span
+                      className={`grid h-8 w-8 shrink-0 place-items-center border text-xs tabular-nums transition-colors duration-300 ${
+                        step.answer
+                          ? "border-acid bg-acid text-black"
+                          : "border-white/20 text-white/40"
+                      }`}
+                    >
+                      {step.answer ? (
+                        <Check size={14} strokeWidth={3} />
+                      ) : (
+                        i + 1
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="label block !text-[9px]">
+                        {step.question}
+                      </span>
+                      <span
+                        className={`block text-sm ${step.answer ? "text-white" : "text-white/25"}`}
+                      >
+                        {step.answer ?? "—"}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </div>

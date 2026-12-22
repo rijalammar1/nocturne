@@ -1,3 +1,4 @@
+import HomeCta from "@/components/home/HomeCta";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import PageBackdrop from "@/components/ui/PageBackdrop";
@@ -18,6 +19,7 @@ export default function VenuePage() {
         <VenueStory />
         <VibeMatcher />
         <VenueInfo />
+        <HomeCta />
       </main>
       <SiteFooter />
     </>

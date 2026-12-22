@@ -7,12 +7,9 @@ import FloorPlanScenery from "./FloorPlanScenery";
 interface ZonePlanProps {
   active: Zone | null;
   onSelect: (zone: Zone) => void;
-  /** Optional crowd density (0–1) per zone, drawn as a heatmap. */
+  /** Optional crowd density (0–1) per zone: the busier a zone, the brighter its accent glow. */
   density?: Partial<Record<Zone, number>>;
 }
-
-/** Green (quiet) → red (packed). */
-const heatColor = (d: number) => `hsl(${Math.round(80 - d * 75)} 100% 55%)`;
 
 export default function ZonePlan({ active, onSelect, density }: ZonePlanProps) {
   const { t } = useI18n();
@@ -29,13 +26,17 @@ export default function ZonePlan({ active, onSelect, density }: ZonePlanProps) {
         const name = t.zones[zone.id].name;
         const isActive = zone.id === active;
         const heat = density?.[zone.id];
-        const tint = heat === undefined ? ACCENT : heatColor(heat);
         const fillOpacity =
           heat === undefined
             ? isActive
               ? 0.2
               : 0.03
-            : 0.06 + heat * 0.4 + (isActive ? 0.08 : 0);
+            : 0.05 + heat * 0.5 + (isActive ? 0.08 : 0);
+        const strokeOpacity = isActive
+          ? 1
+          : heat === undefined
+            ? 0.3
+            : 0.2 + heat * 0.5;
         const { x, y, width, height } = zone.region;
         const [lx, ly, rotate = 0] = zone.labelAt;
         return (
@@ -62,12 +63,12 @@ export default function ZonePlan({ active, onSelect, density }: ZonePlanProps) {
               height={height}
               rx=".4"
               className={isActive ? "zone-active" : undefined}
-              fill={tint}
+              fill={ACCENT}
               fillOpacity={fillOpacity}
-              stroke={isActive ? ACCENT : tint}
-              strokeOpacity={isActive ? 1 : heat === undefined ? 0.3 : 0.6}
+              stroke={ACCENT}
+              strokeOpacity={strokeOpacity}
               strokeWidth={isActive ? 0.14 : 0.07}
-              style={{ transition: "fill .4s, fill-opacity .4s, stroke .4s" }}
+              style={{ transition: "fill-opacity .4s, stroke-opacity .4s" }}
             />
             <text
               x={lx}
