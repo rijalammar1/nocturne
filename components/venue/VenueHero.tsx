@@ -42,7 +42,8 @@ export default function VenueHero() {
         />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-end gap-10 px-5 pb-14 pt-14 md:px-10 md:pb-20 md:pt-20 lg:grid-cols-[1.25fr_1fr]">
+      {/* items-stretch: the stat column is exactly as tall as the text block, so top and bottom edges line up */}
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-14 md:px-10 md:pb-20 md:pt-20 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
         <div>
           <Reveal>
             <p className="label !text-acid">{t.venue.eyebrow}</p>
@@ -65,21 +66,23 @@ export default function VenueHero() {
           </Reveal>
         </div>
 
-        {/* Stats: stacked on the right from lg up, a row of three on smaller screens */}
-        <ul className="grid grid-cols-3 gap-3 lg:w-full lg:max-w-sm lg:grid-cols-1 lg:justify-self-end">
+        {/* A row of three on small screens; three equal cards filling the column height on large screens */}
+        <ul className="grid grid-cols-3 gap-3 lg:w-full lg:max-w-sm lg:grid-cols-1 lg:grid-rows-3 lg:justify-self-end">
           {values.map((value, i) => {
             const Icon = ICONS[i];
             return (
-              <li key={labels[i]}>
-                <Reveal delay={350 + i * 120}>
-                  <div className="card-surface flex flex-col gap-2 p-4 lg:flex-row lg:items-center lg:gap-5 lg:p-5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center border border-acid text-acid">
-                      <Icon size={18} />
+              <li key={labels[i]} className="min-h-0">
+                <Reveal delay={350 + i * 120} className="h-full">
+                  <div className="card-surface flex h-full items-center justify-between gap-3 p-4 lg:px-6">
+                    <div>
+                      <p className="font-display text-5xl leading-none text-acid lg:text-6xl">
+                        <CountUp value={value} />
+                      </p>
+                      <p className="label mt-2">{labels[i]}</p>
+                    </div>
+                    <span className="hidden h-11 w-11 shrink-0 place-items-center border border-acid text-acid sm:grid">
+                      <Icon size={20} />
                     </span>
-                    <span className="font-display text-5xl leading-none text-acid lg:w-24 lg:text-6xl">
-                      <CountUp value={value} />
-                    </span>
-                    <span className="label">{labels[i]}</span>
                   </div>
                 </Reveal>
               </li>

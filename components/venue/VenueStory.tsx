@@ -11,7 +11,7 @@ import NightSlider from "./NightSlider";
 import SectionHead from "./SectionHead";
 import ZonePanel from "./ZonePanel";
 import ZonePlan from "./ZonePlan";
-import ZoneTabs from "./ZoneTabs";
+import ZoneShowcase from "./ZoneShowcase";
 
 const SAMPLE_NIGHT = EVENTS[1];
 const PEAK_MINUTE = 4 * 60; // 01:00
@@ -44,7 +44,7 @@ export default function VenueStory() {
         body={v.body}
       />
 
-      <ZoneTabs active={zone.id} onSelect={setActiveId} />
+      <ZoneShowcase active={zone.id} onSelect={setActiveId} />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
         {/* Plan and night timeline read as one tool, and stay in view while the zone card scrolls */}

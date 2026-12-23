@@ -1,10 +1,8 @@
 "use client";
 import { Plus } from "lucide-react";
-import Link from "next/link";
 import RatingBar from "@/components/ui/RatingBar";
 import { crowdLevel, formatNightClock } from "@/lib/crowd";
 import { TABLES } from "@/lib/data";
-import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import type { RatingKey } from "@/lib/i18n/en";
 import { TABLE_INFO } from "@/lib/i18n/tables";
@@ -19,22 +17,15 @@ interface ZonePanelProps {
   minute: number;
 }
 
-/** Data card for one zone (the photo lives in the zone tiles). Render with key={zone.id} so it animates in on change. */
+/**
+ * Detail card for the selected zone. The name, numbers and booking button live in the photo panel above,
+ * so this card only carries what is not shown there. Render with key={zone.id} so it animates in on change.
+ */
 export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
   const { t, locale } = useI18n();
   const text = t.zones[zone.id];
   const stats = zoneStats(zone.id, TABLES);
   const number = ZONES.findIndex((z) => z.id === zone.id) + 1;
-  const seats =
-    stats.minSeats === stats.maxSeats
-      ? String(stats.minSeats)
-      : `${stats.minSeats}–${stats.maxSeats}`;
-
-  const chips: [label: string, value: string][] = [
-    [t.venue.tables, String(stats.tables)],
-    [t.venue.seatsPerTable, seats],
-    [t.common.from, formatCurrency(stats.fromSpend)],
-  ];
 
   return (
     <article
@@ -43,24 +34,11 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
     >
       <div className="grid gap-5 p-5 md:p-6">
         <header>
-          <p className="label !text-acid">0{number}</p>
-          <h3 className="mt-1 font-display text-5xl leading-[.95] md:text-6xl">
-            {text.name.toUpperCase()}
-          </h3>
-          <p className="mt-2 text-acid">{text.tagline}</p>
-          <p className="mt-3 text-sm text-white/60">{text.description}</p>
+          <p className="label !text-acid">
+            0{number} · {text.name.toUpperCase()}
+          </p>
+          <p className="mt-3 text-white/65">{text.description}</p>
         </header>
-
-        <dl className="grid grid-cols-3 gap-px border border-white/10 bg-white/10 text-center">
-          {chips.map(([label, value]) => (
-            <div key={label} className="bg-ink px-2 py-3">
-              <dd className="font-display text-xl tabular-nums sm:text-2xl">
-                {value}
-              </dd>
-              <dt className="label mt-0.5 !text-[9px]">{label}</dt>
-            </div>
-          ))}
-        </dl>
 
         <div>
           <p className="label flex justify-between gap-3">
@@ -115,10 +93,6 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
           </summary>
           <ZoneTables zone={zone.id} showTitle={false} />
         </details>
-
-        <Link href="/book" className="btn btn-acid justify-center">
-          {t.common.bookZone}
-        </Link>
       </div>
     </article>
   );
