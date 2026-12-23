@@ -35,21 +35,21 @@ export default function VenueStory() {
   return (
     <section
       id="zones"
-      className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-16 pt-6 md:px-10 md:pb-20"
+      className="mx-auto max-w-7xl scroll-mt-20 px-5 pb-10 pt-4 md:px-10 md:pb-14"
     >
       <SectionHead
+        compact
         eyebrow={v.eyebrow}
         first={v.title1}
         accent={v.title2}
         body={v.body}
       />
 
-      <ZoneShowcase active={zone.id} onSelect={setActiveId} />
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:items-start">
-        {/* Plan and night timeline read as one tool, and stay in view while the zone card scrolls */}
-        <div className="border border-white/10 bg-ink/80 p-3 backdrop-blur-md lg:sticky lg:top-24">
-          <div className="aspect-[28/26] w-full bg-black">
+      {/* From lg up the whole block is one screen tall: plan on the left, zone photos and details on the right.
+          Below lg it simply stacks and scrolls. */}
+      <div className="grid gap-5 lg:h-[clamp(30rem,calc(100svh-14.5rem),37rem)] lg:grid-cols-[1fr_1.15fr]">
+        <div className="flex min-h-0 flex-col border border-white/10 bg-ink/80 p-3 backdrop-blur-md">
+          <div className="aspect-[28/26] w-full bg-black lg:aspect-auto lg:min-h-0 lg:flex-1">
             <ZonePlan
               active={zone.id}
               onSelect={setActiveId}
@@ -71,23 +71,29 @@ export default function VenueStory() {
           </div>
 
           <NightSlider
+            compact
             minute={minute}
             onChange={setMinute}
             playing={actAt(SAMPLE_NIGHT, minute)}
             sampleName={SAMPLE_NIGHT.title}
           />
-          <p className="label mt-3 px-1">{t.venue.hintTap}</p>
+          <p className="label mt-3 px-1 lg:hidden">{t.venue.hintTap}</p>
         </div>
 
-        <ZonePanel
-          key={zone.id}
-          zone={zone}
-          crowd={density[zone.id]}
-          minute={minute}
-        />
+        <div className="flex min-h-0 flex-col gap-3">
+          <ZoneShowcase compact active={zone.id} onSelect={setActiveId} />
+          <div className="min-h-0 lg:flex-1">
+            <ZonePanel
+              key={zone.id}
+              zone={zone}
+              crowd={density[zone.id]}
+              minute={minute}
+            />
+          </div>
+        </div>
       </div>
 
-      <p className="label mt-6 flex flex-wrap gap-x-4 gap-y-1">
+      <p className="label mt-5 flex flex-wrap gap-x-4 gap-y-1">
         <span>{locale === "id" ? "Foto" : "Photos"} · Unsplash</span>
         {ZONES.map((z) => {
           const { author, page } = ZONE_IMAGES[z.id];

@@ -11,20 +11,26 @@ import { ZONES, zoneStats } from "@/lib/zones";
 interface ZoneShowcaseProps {
   active: Zone;
   onSelect: (zone: Zone) => void;
+  /** Shorter panels and smaller type, for layouts that must fit on one screen. */
+  compact?: boolean;
 }
 
 /**
  * The four zones as photo panels. The selected one expands and shows its headline numbers and a booking button;
  * the others collapse to a slim strip with the zone name. (Side by side from md up, stacked on phones.)
  */
-export default function ZoneShowcase({ active, onSelect }: ZoneShowcaseProps) {
+export default function ZoneShowcase({
+  active,
+  onSelect,
+  compact = false,
+}: ZoneShowcaseProps) {
   const { t } = useI18n();
 
   return (
     <div
       role="group"
       aria-label={t.venue.zonesAria}
-      className="flex h-[40rem] flex-col gap-2 md:h-[30rem] md:flex-row"
+      className={`flex shrink-0 flex-col gap-2 md:flex-row ${compact ? "h-[26rem] md:h-52" : "h-[40rem] md:h-[30rem]"}`}
     >
       {ZONES.map((zone, i) => {
         const selected = zone.id === active;
@@ -89,24 +95,39 @@ export default function ZoneShowcase({ active, onSelect }: ZoneShowcaseProps) {
 
             {/* Expanded: headline, numbers and the booking button */}
             {selected && (
-              <div className="rise absolute inset-0 flex flex-col justify-between p-5 md:p-7">
+              <div
+                className={`rise absolute inset-0 flex flex-col justify-between ${compact ? "p-4" : "p-5 md:p-7"}`}
+              >
                 <span className="label !text-acid">0{i + 1}</span>
                 <div>
-                  <h3 className="font-display text-5xl leading-[.95] md:text-7xl">
+                  <h3
+                    className={`font-display leading-[.95] ${compact ? "text-4xl md:text-5xl" : "text-5xl md:text-7xl"}`}
+                  >
                     {text.name.toUpperCase()}
                   </h3>
-                  <p className="mt-2 text-acid">{text.tagline}</p>
-                  <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+                  <p
+                    className={`text-acid ${compact ? "mt-1 text-sm" : "mt-2"}`}
+                  >
+                    {text.tagline}
+                  </p>
+                  <dl
+                    className={`flex flex-wrap gap-y-2 ${compact ? "mt-3 gap-x-5" : "mt-4 gap-x-7"}`}
+                  >
                     {facts.map(([label, value]) => (
                       <div key={label}>
-                        <dd className="font-display text-2xl tabular-nums">
+                        <dd
+                          className={`font-display tabular-nums ${compact ? "text-xl" : "text-2xl"}`}
+                        >
                           {value}
                         </dd>
                         <dt className="label !text-[9px]">{label}</dt>
                       </div>
                     ))}
                   </dl>
-                  <Link href="/book" className="btn btn-acid mt-5">
+                  <Link
+                    href="/book"
+                    className={`btn btn-acid ${compact ? "mt-3 !py-2.5" : "mt-5"}`}
+                  >
                     {t.common.bookZone}
                   </Link>
                 </div>

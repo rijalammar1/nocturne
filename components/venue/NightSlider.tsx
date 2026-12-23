@@ -6,6 +6,8 @@ interface NightSliderProps {
   onChange: (minute: number) => void;
   playing: string | null;
   sampleName: string;
+  /** Tighter spacing and a smaller clock, for layouts that must fit on one screen. */
+  compact?: boolean;
 }
 
 export default function NightSlider({
@@ -13,17 +15,22 @@ export default function NightSlider({
   onChange,
   playing,
   sampleName,
+  compact = false,
 }: NightSliderProps) {
   const { t } = useI18n();
 
   return (
-    <div className="mt-4 border border-white/10 p-4">
+    <div
+      className={`border border-white/10 ${compact ? "mt-2 p-3" : "mt-4 p-4"}`}
+    >
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="label">
             {t.nightSlider.timeline} · {sampleName}
           </p>
-          <p className="font-display text-4xl tabular-nums text-acid">
+          <p
+            className={`font-display tabular-nums text-acid ${compact ? "text-3xl" : "text-4xl"}`}
+          >
             {formatNightClock(minute)}
           </p>
         </div>
@@ -40,7 +47,7 @@ export default function NightSlider({
         step={NIGHT_STEP}
         value={minute}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-4 w-full !border-0 !bg-transparent !p-0 accent-acid"
+        className={`w-full !border-0 !bg-transparent !p-0 accent-acid ${compact ? "mt-2" : "mt-4"}`}
       />
       <div className="label mt-1 flex justify-between">
         <span>21:00</span>

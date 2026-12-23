@@ -19,7 +19,8 @@ interface ZonePanelProps {
 
 /**
  * Detail card for the selected zone. The name, numbers and booking button live in the photo panel above,
- * so this card only carries what is not shown there. Render with key={zone.id} so it animates in on change.
+ * so this card only carries what is not shown there. When its parent has a fixed height it scrolls inside itself.
+ * Render with key={zone.id} so it animates in on change.
  */
 export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
   const { t, locale } = useI18n();
@@ -30,14 +31,14 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
   return (
     <article
       role="tabpanel"
-      className="rise border border-white/10 bg-ink/85 backdrop-blur-md"
+      className="rise h-full overflow-y-auto border border-white/10 bg-ink/85 backdrop-blur-md"
     >
-      <div className="grid gap-5 p-5 md:p-6">
+      <div className="grid gap-4 p-4 md:p-5">
         <header>
           <p className="label !text-acid">
             0{number} · {text.name.toUpperCase()}
           </p>
-          <p className="mt-3 text-white/65">{text.description}</p>
+          <p className="mt-2 text-sm text-white/65">{text.description}</p>
         </header>
 
         <div>
@@ -81,7 +82,7 @@ export default function ZonePanel({ zone, crowd, minute }: ZonePanelProps) {
           </p>
         </div>
 
-        <details className="group border-t border-white/10 pt-4">
+        <details className="group border-t border-white/10 pt-3">
           <summary className="flex list-none items-center justify-between gap-3">
             <span className="label">
               {TABLE_INFO[locale].labels.inZone} ({stats.tables})
