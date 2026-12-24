@@ -2,19 +2,14 @@
 import { Armchair, Clock, Layers, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
-import BackdropImage from "@/components/ui/BackdropImage";
 import CountUp from "@/components/ui/CountUp";
 import Heading from "@/components/ui/Heading";
-import Parallax from "@/components/ui/Parallax";
 import Reveal from "@/components/ui/Reveal";
 import { TABLES } from "@/lib/data";
-import { ZONE_IMAGES } from "@/lib/data/zone-images";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
 import { VISIT } from "@/lib/i18n/visit";
 import { ZONES } from "@/lib/zones";
-
-const FADE = "linear-gradient(to bottom, #000 65%, transparent 100%)";
 
 interface Cell {
   icon: LucideIcon;
@@ -42,35 +37,9 @@ export default function VenueHero() {
     });
 
   return (
-    <section className="relative flex min-h-[36rem] flex-col overflow-hidden lg:min-h-[min(46rem,calc(100svh-5rem))]">
-      {/* The photo fades out at the bottom so it melts into the page background */}
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ maskImage: FADE, WebkitMaskImage: FADE }}
-      >
-        <BackdropImage
-          src={ZONE_IMAGES.Floor.src}
-          className="kenburns photo-grade opacity-45"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, #070707 6%, rgb(7 7 7 / .5) 55%, rgb(7 7 7 / .1))",
-          }}
-        />
-      </div>
-
-      <Parallax
-        className="pointer-events-none absolute right-0 top-8 hidden select-none font-display text-[22vw] leading-none text-transparent md:block"
-        style={{ WebkitTextStroke: "1px rgb(255 255 255 / .12)" }}
-      >
-        CLUB
-      </Parallax>
-
-      {/* Title block, centred in the space above the stat bar */}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-14 md:px-10 md:pt-16">
+    <section className="relative flex min-h-[34rem] flex-col lg:min-h-[min(44rem,calc(100svh-5rem))]">
+      {/* No photo behind the title: the page backdrop does the work */}
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-14 md:px-10 md:pt-16">
         <Reveal>
           <p className="label !text-acid">{t.venue.eyebrow}</p>
         </Reveal>
@@ -93,7 +62,7 @@ export default function VenueHero() {
       </div>
 
       {/* Stat bar: as wide as the page container, so its edges line up with everything below */}
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-10 pt-12 md:px-10 md:pb-14">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-10 pt-12 md:px-10 md:pb-14">
         <ul className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 lg:grid-cols-4">
           {cells.map(({ icon: Icon, value, label }, i) => (
             <li key={label}>

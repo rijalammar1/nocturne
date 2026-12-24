@@ -30,7 +30,11 @@ export default function ZoneShowcase({
     <div
       role="group"
       aria-label={t.venue.zonesAria}
-      className={`flex shrink-0 flex-col gap-2 md:flex-row ${compact ? "h-[26rem] md:h-52" : "h-[40rem] md:h-[30rem]"}`}
+      className={`flex shrink-0 flex-col gap-2 md:flex-row ${
+        compact
+          ? "h-[26rem] md:h-56 md:[@media(max-height:800px)]:h-48"
+          : "h-[40rem] md:h-[30rem]"
+      }`}
     >
       {ZONES.map((zone, i) => {
         const selected = zone.id === active;
@@ -66,7 +70,7 @@ export default function ZoneShowcase({
               className="absolute inset-0"
               style={{
                 background: selected
-                  ? "linear-gradient(to top, #070707 4%, rgb(7 7 7 / .35) 55%, rgb(7 7 7 / .15))"
+                  ? "linear-gradient(to top, #070707 6%, rgb(7 7 7 / .45) 55%, rgb(7 7 7 / .15))"
                   : "linear-gradient(to top, rgb(7 7 7 / .85), rgb(7 7 7 / .3))",
               }}
             />
@@ -93,7 +97,7 @@ export default function ZoneShowcase({
               </>
             )}
 
-            {/* Expanded: headline, numbers and the booking button */}
+            {/* Expanded: headline, then the numbers and the booking button on one row */}
             {selected && (
               <div
                 className={`rise absolute inset-0 flex flex-col justify-between ${compact ? "p-4" : "p-5 md:p-7"}`}
@@ -110,26 +114,28 @@ export default function ZoneShowcase({
                   >
                     {text.tagline}
                   </p>
-                  <dl
-                    className={`flex flex-wrap gap-y-2 ${compact ? "mt-3 gap-x-5" : "mt-4 gap-x-7"}`}
+                  <div
+                    className={`flex flex-wrap items-end justify-between gap-x-6 gap-y-3 ${compact ? "mt-3" : "mt-5"}`}
                   >
-                    {facts.map(([label, value]) => (
-                      <div key={label}>
-                        <dd
-                          className={`font-display tabular-nums ${compact ? "text-xl" : "text-2xl"}`}
-                        >
-                          {value}
-                        </dd>
-                        <dt className="label !text-[9px]">{label}</dt>
-                      </div>
-                    ))}
-                  </dl>
-                  <Link
-                    href="/book"
-                    className={`btn btn-acid ${compact ? "mt-3 !py-2.5" : "mt-5"}`}
-                  >
-                    {t.common.bookZone}
-                  </Link>
+                    <dl className={`flex ${compact ? "gap-x-5" : "gap-x-7"}`}>
+                      {facts.map(([label, value]) => (
+                        <div key={label}>
+                          <dd
+                            className={`font-display tabular-nums ${compact ? "text-xl" : "text-2xl"}`}
+                          >
+                            {value}
+                          </dd>
+                          <dt className="label !text-[9px]">{label}</dt>
+                        </div>
+                      ))}
+                    </dl>
+                    <Link
+                      href="/book"
+                      className={`btn btn-acid ${compact ? "!px-4 !py-2.5" : ""}`}
+                    >
+                      {t.common.bookZone}
+                    </Link>
+                  </div>
                 </div>
               </div>
             )}

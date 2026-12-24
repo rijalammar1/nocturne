@@ -45,9 +45,9 @@ export default function VenueStory() {
         body={v.body}
       />
 
-      {/* From lg up the whole block is one screen tall: plan on the left, zone photos and details on the right.
-          Below lg it simply stacks and scrolls. */}
-      <div className="grid gap-5 lg:h-[clamp(30rem,calc(100svh-14.5rem),37rem)] lg:grid-cols-[1fr_1.15fr]">
+      {/* From lg up the whole block is one screen tall and nothing inside it scrolls: plan on the left,
+          zone photos and details on the right. Below lg it simply stacks. */}
+      <div className="grid gap-5 lg:h-[clamp(30rem,calc(100svh-14.5rem),42rem)] lg:grid-cols-[1fr_1.15fr]">
         <div className="flex min-h-0 flex-col border border-white/10 bg-ink/80 p-3 backdrop-blur-md">
           <div className="aspect-[28/26] w-full bg-black lg:aspect-auto lg:min-h-0 lg:flex-1">
             <ZonePlan
