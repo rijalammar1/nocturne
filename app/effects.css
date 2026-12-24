@@ -491,3 +491,67 @@ html[data-age="denied"] .age-gate {
 .bd[data-calm="true"] .bd-blob {
   animation-play-state: paused;
 }
+
+/* Home stat illustrations: they light up once the grid is in view (data-in) */
+.sv-cell {
+  background: color-mix(in srgb, var(--color-acid) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-acid) 35%, transparent);
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 110ms + 300ms);
+}
+.stats-grid[data-in="true"] .sv-cell:not(.sv-cell-dim) {
+  background: var(--color-acid);
+  border-color: var(--color-acid);
+}
+.sv-cell-dim {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+.sv-dot {
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--color-acid) 60%, transparent);
+  animation: sv-wave 2.8s ease-in-out infinite;
+  animation-delay: calc((var(--x, 0) + var(--y, 0)) * 140ms);
+}
+@keyframes sv-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sv-line-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.stats-grid[data-in="true"] .sv-line-fill {
+  transform: scaleX(1);
+}
+.sv-marker {
+  left: 0;
+  transition: left 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+}
+.stats-grid[data-in="true"] .sv-marker {
+  left: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-cell,
+  .sv-line-fill,
+  .sv-marker {
+    transition: none;
+  }
+  .sv-dot {
+    animation: none;
+    opacity: 0.8;
+  }
+}
