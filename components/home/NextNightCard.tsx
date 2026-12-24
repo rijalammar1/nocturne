@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
+import EventFlyer from "@/components/steps/EventFlyer";
 import { EVENTS } from "@/lib/data";
 import { formatDayMonth } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
@@ -20,7 +21,7 @@ function nextNight(now: number) {
   return null;
 }
 
-/** The upcoming night with a live countdown and a shortcut to book exactly that event. */
+/** The upcoming night: its poster, a live countdown and a shortcut to book exactly that event. */
 export default function NextNightCard() {
   const { t, locale } = useI18n();
   // Start empty so server and client markup match; fill in after mount.
@@ -38,8 +39,6 @@ export default function NextNightCard() {
 
   const shown = localizeEvent(next.event, t);
   const { day, month } = formatDayMonth(next.event.date, locale);
-  const headliner =
-    shown.lineup.find((act) => act.headliner) ?? shown.lineup[0];
   const left = Math.max(0, next.at - now);
   const parts: [label: string, value: number][] = [
     [t.hero.days, Math.floor(left / 864e5)],
@@ -50,61 +49,50 @@ export default function NextNightCard() {
 
   return (
     <aside
-      className="rise relative overflow-hidden border border-white/10 bg-ink/70 p-6 backdrop-blur-md md:p-8"
+      className="rise w-full max-w-sm justify-self-center lg:justify-self-end"
       style={{ "--i": 6 } as CSSProperties}
     >
-      <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-acid" />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-4 -top-8 select-none font-display text-[11rem] leading-none text-transparent"
-        style={{ WebkitTextStroke: "1px rgb(255 255 255 / .08)" }}
-      >
-        {day}
-      </span>
+      <div className="relative border border-white/10 bg-ink/70 p-3 backdrop-blur-md">
+        <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-acid" />
 
-      <p className="label relative flex items-center gap-2 !text-acid">
-        <span aria-hidden className="h-1.5 w-1.5 animate-pulse bg-acid" />
-        {t.hero.nextNight}
-      </p>
+        <div className="flex items-center justify-between px-1 pb-3 pt-2">
+          <p className="label flex items-center gap-2 !text-acid">
+            <span aria-hidden className="h-1.5 w-1.5 animate-pulse bg-acid" />
+            {t.hero.nextNight}
+          </p>
+          <p className="label">
+            {day} {month}
+          </p>
+        </div>
 
-      <div className="relative mt-5 flex items-baseline gap-3">
-        <span className="font-display text-8xl leading-none text-acid">
-          {day}
-        </span>
-        <span className="font-display text-3xl">{month}</span>
+        {/* The poster: a registered flyer if there is one, otherwise the generated poster */}
+        <div className="group relative overflow-hidden [&>*]:!border-0 [&>*]:transition-transform [&>*]:duration-700 group-hover:[&>*]:scale-[1.03]">
+          <EventFlyer event={shown} alt={shown.title} />
+        </div>
+
+        <div className="mt-4 grid grid-cols-4 divide-x divide-white/10 border-y border-white/10 py-3 text-center">
+          {parts.map(([label, value]) => (
+            <div key={label}>
+              <p className="leading-none">
+                <span
+                  key={value}
+                  className="tick font-display text-4xl tabular-nums"
+                >
+                  {pad(value)}
+                </span>
+              </p>
+              <p className="label mt-1.5 !text-[9px]">{label}</p>
+            </div>
+          ))}
+        </div>
+
+        <Link
+          href={`/book?event=${next.event.id}`}
+          className="btn btn-acid mt-4 w-full justify-center"
+        >
+          {HOME[locale].hero.reserve} <ArrowUpRight size={14} />
+        </Link>
       </div>
-      <h2 className="relative mt-3 font-display text-4xl leading-none">
-        {shown.title.toUpperCase()}
-      </h2>
-      <p className="relative mt-1 text-sm text-white/60">{shown.theme}</p>
-
-      {headliner && (
-        <p className="relative mt-5 border-t border-white/10 pt-4 text-sm">
-          <span className="label mr-3">{t.common.headliner}</span>
-          {headliner.dj}
-        </p>
-      )}
-
-      <div className="relative mt-5 flex gap-5">
-        {parts.map(([label, value]) => (
-          <div key={label}>
-            <span
-              key={value}
-              className="tick block font-display text-4xl tabular-nums"
-            >
-              {pad(value)}
-            </span>
-            <span className="label !text-[9px]">{label}</span>
-          </div>
-        ))}
-      </div>
-
-      <Link
-        href={`/book?event=${next.event.id}`}
-        className="btn btn-acid relative mt-6 w-full justify-center"
-      >
-        {HOME[locale].hero.reserve} <ArrowUpRight size={14} />
-      </Link>
     </aside>
   );
 }
