@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   DEFAULT_ARRIVAL,
   DEFAULT_GUESTS,
@@ -18,6 +18,7 @@ import {
 } from "@/lib/booking";
 import { computeBill, evaluateDiscount, findDiscount } from "@/lib/billing";
 import type { ApplyResult, PaymentMethod } from "@/lib/billing";
+import { isPast } from "@/lib/events";
 import { demandFor, priceFor } from "@/lib/pricing";
 import type { BookingSummary, Cart, Table } from "@/lib/types";
 
@@ -40,6 +41,18 @@ export function useBooking(initialEventId: string | null = null) {
   const [code, setCode] = useState<string | null>(null);
   const [holdUntil, setHoldUntil] = useState<number | null>(null);
   const [holdExpired, setHoldExpired] = useState(false);
+
+  /** A night that is already over cannot be booked (e.g. an old /book?event=… link). */
+  useEffect(() => {
+    if (!eventId) return;
+    const picked = EVENTS.find((e) => e.id === eventId);
+    if (picked && isPast(picked, Date.now())) {
+      setEventId(null);
+      setTableId(null);
+      setHoldUntil(null);
+      setCodes([]);
+    }
+  }, [eventId]);
 
   const guests = guestsInput ?? DEFAULT_GUESTS;
   const arrival = arrivalInput ?? DEFAULT_ARRIVAL;
@@ -99,6 +112,8 @@ export function useBooking(initialEventId: string | null = null) {
   );
 
   const selectEvent = (id: string) => {
+    const picked = EVENTS.find((e) => e.id === id);
+    if (!picked || isPast(picked, Date.now())) return;
     setEventId(id);
     setTableId(null);
     setHoldUntil(null);

@@ -1,8 +1,9 @@
 "use client";
 import { ExternalLink } from "lucide-react";
 import { useNow } from "@/hooks/useNow";
-import { hasPhotos } from "@/lib/events";
+import { hasPhotoLink, hasPhotos } from "@/lib/events";
 import { useI18n } from "@/lib/i18n";
+import { ENDED } from "@/lib/i18n/ended";
 import { PHOTOS } from "@/lib/i18n/photos";
 import type { NightEvent } from "@/lib/types";
 
@@ -11,7 +12,7 @@ interface PhotoAccessProps {
   primary?: boolean;
 }
 
-/** Google Drive link once the event is over, otherwise a note that photos are coming. */
+/** Google Drive link once the event is over (and a real folder is set), otherwise a note. */
 export default function PhotoAccess({
   event,
   primary = false,
@@ -22,6 +23,8 @@ export default function PhotoAccess({
   const ready = now !== null && hasPhotos(event, now);
 
   if (!ready) return <span className="label">{text.soon}</span>;
+  if (!hasPhotoLink(event))
+    return <span className="label">{ENDED[locale].galleryLater}</span>;
 
   return (
     <a

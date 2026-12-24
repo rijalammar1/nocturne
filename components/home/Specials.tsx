@@ -1,6 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
+import Heading from "@/components/ui/Heading";
 import Reveal from "@/components/ui/Reveal";
+import { useNow } from "@/hooks/useNow";
 import { useI18n } from "@/lib/i18n";
 import { SPECIALS } from "@/lib/i18n/specials";
 import { buildSpecials } from "@/lib/promos";
@@ -12,7 +14,13 @@ import type { PosterView } from "./SpecialPoster";
 export default function Specials() {
   const { locale } = useI18n();
   const s = SPECIALS[locale];
-  const specials = useMemo(() => buildSpecials(locale), [locale]);
+  const now = useNow();
+  const ready = now !== null;
+  // Before mount every promo is listed (matches the server markup); after mount only those of nights still to come.
+  const specials = useMemo(
+    () => buildSpecials(locale, ready ? Date.now() : null),
+    [locale, ready],
+  );
   const [view, setView] = useState<PosterView | null>(null);
 
   const download = (v: PosterView) => {
@@ -22,6 +30,8 @@ export default function Specials() {
     link.click();
   };
 
+  if (ready && specials.length === 0) return null;
+
   return (
     <section
       id="specials"
@@ -29,10 +39,13 @@ export default function Specials() {
     >
       <Reveal>
         <p className="label !text-acid">{s.eyebrow}</p>
-        <h2 className="mt-4 font-display text-5xl md:text-6xl">
-          {s.title1}
-          <span className="text-acid">{s.title2}</span>
-        </h2>
+      </Reveal>
+      <Heading
+        first={s.title1}
+        accent={s.title2}
+        className="mt-4 font-display text-5xl md:text-6xl"
+      />
+      <Reveal delay={150}>
         <p className="mt-4 max-w-lg text-white/55">{s.body}</p>
       </Reveal>
 

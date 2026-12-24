@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { useNow } from "@/hooks/useNow";
 import { FIRST_EVENT_MONTH } from "@/lib/constants";
 import { EVENTS, TABLES } from "@/lib/data";
 import { countAvailableTables } from "@/lib/booking";
+import { upcomingEvents } from "@/lib/events";
 import { useI18n } from "@/lib/i18n";
+import { ENDED } from "@/lib/i18n/ended";
 import type { NightEvent } from "@/lib/types";
 import Calendar from "./Calendar";
 import EventDetails from "./EventDetails";
@@ -19,11 +22,13 @@ const monthOf = (event: NightEvent) => {
 };
 
 export default function DateStep({ event, onSelectEvent }: DateStepProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const now = useNow();
   // Open on the month of a preselected event so its date is visible right away.
   const [month, setMonth] = useState(() =>
     event ? monthOf(event) : FIRST_EVENT_MONTH,
   );
+  const noneLeft = now !== null && upcomingEvents(EVENTS, now).length === 0;
 
   return (
     <section className="grid gap-12 lg:grid-cols-[1fr_1.25fr]">
@@ -34,11 +39,17 @@ export default function DateStep({ event, onSelectEvent }: DateStepProps) {
           <span className="text-acid">{t.date.night}</span>
         </h1>
         <p className="mt-6 max-w-md text-white/55">{t.date.intro}</p>
+        {noneLeft && (
+          <p className="mt-6 border border-dashed border-white/20 px-4 py-3 text-sm text-white/60">
+            {ENDED[locale].noUpcoming}
+          </p>
+        )}
         <div className="mt-10">
           <Calendar
             month={month}
             events={EVENTS}
             selectedId={event?.id ?? null}
+            now={now}
             onMonthChange={setMonth}
             onSelect={onSelectEvent}
           />

@@ -19,6 +19,8 @@ export default function EventSlider({ events }: { events: NightEvent[] }) {
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const [atEnd, setAtEnd] = useState(false);
+  // With a single card there is nothing to slide: centre it and drop the controls.
+  const multiple = events.length > 1;
 
   const stepWidth = () => {
     const slide = track.current?.querySelector("li");
@@ -52,7 +54,7 @@ export default function EventSlider({ events }: { events: NightEvent[] }) {
       <ul
         ref={track}
         onScroll={sync}
-        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 py-4 md:-mx-10 md:scroll-px-10 md:px-10"
+        className={`no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 py-4 md:-mx-10 md:scroll-px-10 md:px-10 ${multiple ? "" : "justify-center"}`}
       >
         {events.map((event, i) => (
           <li
@@ -66,46 +68,48 @@ export default function EventSlider({ events }: { events: NightEvent[] }) {
         ))}
       </ul>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <span className="font-display text-2xl tabular-nums">
-            {String(index + 1).padStart(2, "0")}
-            <span className="text-white/35">
-              {" "}
-              / {String(events.length).padStart(2, "0")}
+      {multiple && (
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <span className="font-display text-2xl tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+              <span className="text-white/35">
+                {" "}
+                / {String(events.length).padStart(2, "0")}
+              </span>
             </span>
-          </span>
-          <div className="flex gap-1.5">
-            {events.map((event, i) => (
-              <button
-                key={event.id}
-                onClick={() => goTo(i)}
-                aria-label={`${i + 1} / ${events.length}`}
-                aria-current={i === index}
-                className={`h-1.5 transition-all ${i === index ? "w-8 bg-acid" : "w-3 bg-white/20 hover:bg-white/40"}`}
-              />
-            ))}
+            <div className="flex gap-1.5">
+              {events.map((event, i) => (
+                <button
+                  key={event.id}
+                  onClick={() => goTo(i)}
+                  aria-label={`${i + 1} / ${events.length}`}
+                  aria-current={i === index}
+                  className={`h-1.5 transition-all ${i === index ? "w-8 bg-acid" : "w-3 bg-white/20 hover:bg-white/40"}`}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={() => go(-1)}
+              disabled={index === 0}
+              aria-label={c.prev}
+              className={arrowClass}
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              onClick={() => go(1)}
+              disabled={atEnd}
+              aria-label={c.next}
+              className={arrowClass}
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
         </div>
-        <div className="flex gap-2">
-          <button
-            onClick={() => go(-1)}
-            disabled={index === 0}
-            aria-label={c.prev}
-            className={arrowClass}
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            onClick={() => go(1)}
-            disabled={atEnd}
-            aria-label={c.next}
-            className={arrowClass}
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
