@@ -555,3 +555,14 @@ html[data-age="denied"] .age-gate {
     opacity: 0.8;
   }
 }
+
+/* Keyboard focus: a clear accent ring (mouse clicks do not trigger it) */
+:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 3px;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}

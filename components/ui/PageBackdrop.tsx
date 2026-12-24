@@ -2,7 +2,8 @@
 import { useEffect, useRef } from "react";
 import { ACCENT } from "@/lib/theme";
 
-const DUST_COUNT = 70;
+const DUST_DESKTOP = 70;
+const DUST_MOBILE = 30;
 
 interface PageBackdropProps {
   /** Quiet mode for heavy pages (e.g. the 3D step): no beams, floor or dust, and the glows stand still. */
@@ -43,7 +44,7 @@ export default function PageBackdrop({ calm = false }: PageBackdropProps) {
     };
   }, []);
 
-  // Floating dust (skipped in calm mode).
+  // Floating dust (skipped in calm mode and for reduced motion; paused while the tab is hidden).
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext("2d");
@@ -67,7 +68,8 @@ export default function PageBackdrop({ calm = false }: PageBackdropProps) {
       return;
     }
 
-    const dust = Array.from({ length: DUST_COUNT }, () => ({
+    const count = w < 768 ? DUST_MOBILE : DUST_DESKTOP;
+    const dust = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 0.6 + Math.random() * 1.6,
@@ -94,10 +96,21 @@ export default function PageBackdrop({ calm = false }: PageBackdropProps) {
       }
       frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const onVisibility = () => (document.hidden ? stop() : start());
+
+    start();
+    document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("resize", resize);
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);
     };
   }, [calm]);
