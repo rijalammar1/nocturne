@@ -12,6 +12,7 @@ interface MenuItemRowProps {
   onTimeChange: (itemId: string, time: string) => void;
 }
 
+/** One menu item as a compact card: picture on the left, details and controls on the right. */
 export default function MenuItemRow({
   item,
   entry,
@@ -23,46 +24,31 @@ export default function MenuItemRow({
 
   return (
     <li
-      className={`group flex flex-col bg-ink transition-shadow duration-300 ${
+      className={`group flex gap-3 border p-3 transition-colors duration-300 ${
         entry
-          ? "shadow-[inset_0_0_0_1px_var(--color-acid)]"
-          : "hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/.25)]"
+          ? "border-acid bg-acid/5"
+          : "border-white/10 bg-ink/70 hover:border-white/30"
       }`}
     >
-      <div className="overflow-hidden">
+      <div className="h-24 w-24 shrink-0 overflow-hidden">
         <MenuImage
           src={item.image}
           emoji={item.emoji}
-          className="aspect-[4/3] w-full transition duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full transition duration-700 ease-out group-hover:scale-110"
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-4">
-        <div>
-          <p className="font-display text-2xl leading-tight">
-            {text.name.toUpperCase()}
-          </p>
-          <p className="mt-1 text-sm text-white/50">{text.desc}</p>
-          <p className="mt-2 text-sm text-acid">{formatCurrency(item.price)}</p>
-        </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <p className="font-display text-xl leading-tight">
+          {text.name.toUpperCase()}
+        </p>
+        <p className="mt-0.5 line-clamp-2 text-xs text-white/50">{text.desc}</p>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-          {entry ? (
-            <label className="flex items-center gap-2">
-              <Clock size={13} className="text-white/45" />
-              <select
-                value={entry.time}
-                onChange={(e) => onTimeChange(item.id, e.target.value)}
-              >
-                {SERVING_SLOTS.map((slot) => (
-                  <option key={slot}>{slot}</option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <span />
-          )}
-          <div className="flex items-center gap-3">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <span className="text-sm text-acid">
+            {formatCurrency(item.price)}
+          </span>
+          <div className="flex items-center gap-2">
             {entry && (
               <>
                 <button
@@ -89,6 +75,20 @@ export default function MenuItemRow({
             </button>
           </div>
         </div>
+
+        {entry && (
+          <label className="mt-2 flex items-center gap-2">
+            <Clock size={13} className="text-white/45" />
+            <select
+              value={entry.time}
+              onChange={(e) => onTimeChange(item.id, e.target.value)}
+            >
+              {SERVING_SLOTS.map((slot) => (
+                <option key={slot}>{slot}</option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
     </li>
   );

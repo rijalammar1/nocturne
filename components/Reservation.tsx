@@ -31,7 +31,10 @@ export default function Reservation({
     step !== "details" &&
     step !== "confirmed";
   const showStrip =
-    booking.event !== null && step !== "night" && step !== "confirmed";
+    booking.event !== null &&
+    step !== "night" &&
+    step !== "confirmed" &&
+    step !== "review";
 
   return (
     <div className="relative isolate min-h-screen overflow-x-clip">
