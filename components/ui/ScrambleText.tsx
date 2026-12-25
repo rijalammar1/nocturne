@@ -56,8 +56,18 @@ export default function ScrambleText({
   }, [run]);
 
   return (
-    <span className={className} onMouseEnter={run} aria-label={text}>
-      <span aria-hidden>{display}</span>
+    <span
+      className={`relative inline-block ${className}`}
+      onMouseEnter={run}
+      aria-label={text}
+    >
+      {/* The real text is invisible but reserves the exact width, so random glyphs never change the layout around it */}
+      <span aria-hidden className="invisible">
+        {text}
+      </span>
+      <span aria-hidden className="absolute left-0 top-0 whitespace-nowrap">
+        {display}
+      </span>
     </span>
   );
 }
