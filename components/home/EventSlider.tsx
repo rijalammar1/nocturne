@@ -44,6 +44,12 @@ export default function EventSlider({ events }: { events: NightEvent[] }) {
     return () => window.removeEventListener("resize", sync);
   }, [sync]);
 
+  // The list can be re-ordered once the page knows the time (upcoming nights first): always start from the first card.
+  const firstId = events[0]?.id;
+  useEffect(() => {
+    track.current?.scrollTo({ left: 0, behavior: "auto" });
+  }, [firstId]);
+
   const go = (delta: number) =>
     track.current?.scrollBy({ left: delta * stepWidth(), behavior: "smooth" });
   const goTo = (i: number) =>
@@ -54,7 +60,7 @@ export default function EventSlider({ events }: { events: NightEvent[] }) {
       <ul
         ref={track}
         onScroll={sync}
-        className={`no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 py-4 md:-mx-10 md:scroll-px-10 md:px-10 ${multiple ? "" : "justify-center"}`}
+        className={`no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 py-4 [overflow-anchor:none] md:-mx-10 md:scroll-px-10 md:px-10 ${multiple ? "" : "justify-center"}`}
       >
         {events.map((event, i) => (
           <li

@@ -52,7 +52,9 @@ export default function Specials() {
       </Reveal>
 
       <div className="mt-10">
+        {/* The list is re-ordered once the time is known; a new key restarts the slider from the first poster */}
         <PosterSlider
+          key={ready ? "ordered" : "initial"}
           prev={s.prev}
           next={s.next}
           items={specials.map((promo, i) => {

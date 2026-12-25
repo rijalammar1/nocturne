@@ -62,7 +62,7 @@ export default function EventCard({ event }: { event: NightEvent }) {
   return (
     <div className="flip" data-flipped={flipped}>
       <div className="flip-inner">
-        {/* Front: poster edge to edge, availability on top, hint and date underneath */}
+        {/* Front: the poster edge to edge. Status, hint and date sit in the strip below, so nothing covers the poster's own text. */}
         <div className="flip-face" inert={flipped}>
           <button
             onClick={() => setFlipped(true)}
@@ -76,17 +76,19 @@ export default function EventCard({ event }: { event: NightEvent }) {
                 event={shown}
                 alt={info.labels.flyerAlt(shown.title)}
               />
-              <span
-                className={`label absolute right-3 top-3 bg-ink/85 px-2.5 py-1.5 ${availability.urgent ? "!text-red-400" : ""}`}
-              >
-                {availability.text}
-              </span>
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
-              <span className="label flex items-center gap-2 transition group-hover:!text-acid">
-                <RotateCw size={12} /> {c.flip}
+              <span className="min-w-0">
+                <span
+                  className={`label block truncate ${availability.urgent ? "!text-red-400" : ""}`}
+                >
+                  {availability.text}
+                </span>
+                <span className="label mt-1 flex items-center gap-2 transition group-hover:!text-acid">
+                  <RotateCw size={12} /> {c.flip}
+                </span>
               </span>
-              <span className="font-display text-lg">
+              <span className="shrink-0 font-display text-lg">
                 {day} {month}
               </span>
             </div>
