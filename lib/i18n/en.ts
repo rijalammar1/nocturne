@@ -322,6 +322,24 @@ export const en = {
       theme: "New Year's Eve countdown",
       ticket: "Rp 750.000 · tables only",
     },
+    e6: {
+      theme: "Minimal & deep house, long journeys",
+      ticket: "Free entry before 22:30 · Rp 150.000 after",
+    },
+    e7: { theme: "Driving techno, raw warehouse energy", ticket: "Rp 300.000" },
+    e8: { theme: "Breaks, jungle & UK bass", ticket: "Rp 120.000" },
+    e9: {
+      theme: "Melodic house until the last song",
+      ticket: "Rp 200.000 · includes one drink",
+    },
+    e10: {
+      theme: "All-vinyl sets: disco, house & rare grooves",
+      ticket: "Rp 150.000",
+    },
+    e11: {
+      theme: "One year of NOCTURNE, all four zones open",
+      ticket: "Rp 500.000 · tables only",
+    },
   } as Record<string, EventText>,
   zones: {
     VIP: {

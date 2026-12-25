@@ -19,6 +19,12 @@ export const EVENT_PHOTOS: Record<string, SectionImage> = {
   e3: ABOUT_IMAGES.large,
   e4: STATS_IMAGE,
   e5: CTA_IMAGE,
+  e6: ABOUT_IMAGES.small,
+  e7: ZONE_IMAGES.Stage,
+  e8: REDBLUE,
+  e9: HERO_IMAGE,
+  e10: ZONE_IMAGES.Bar,
+  e11: ZONE_IMAGES.VIP,
 };
 
 /** Optional different photo for one promo poster ("<eventId>:<index>"); the others use their event's photo. */

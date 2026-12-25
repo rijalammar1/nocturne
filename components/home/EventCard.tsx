@@ -2,17 +2,21 @@
 import { Download, RotateCcw, RotateCw } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useNow } from "@/hooks/useNow";
 import { TABLES } from "@/lib/data";
 import { FLYERS } from "@/lib/data/flyers";
+import { isPast } from "@/lib/events";
 import { formatDayMonth } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 import { CALENDAR } from "@/lib/i18n/calendar";
+import { ENDED } from "@/lib/i18n/ended";
 import { CARD } from "@/lib/i18n/event-card";
 import { EVENT_INFO } from "@/lib/i18n/event-info";
 import { localizeEvent } from "@/lib/i18n/localize";
 import { downloadPoster } from "@/lib/poster";
 import type { NightEvent } from "@/lib/types";
 import EventFlyer from "../steps/EventFlyer";
+import PhotoAccess from "../ui/PhotoAccess";
 
 /** Poster on the front; click to flip it and read the details on the back. Both faces share one grid cell, so the card is as tall as its taller face and never needs to scroll. */
 export default function EventCard({ event }: { event: NightEvent }) {
@@ -20,6 +24,9 @@ export default function EventCard({ event }: { event: NightEvent }) {
   const c = CARD[locale];
   const info = EVENT_INFO[locale];
   const [flipped, setFlipped] = useState(false);
+  const now = useNow();
+  // A night that is over keeps its card, but cannot be booked any more.
+  const over = now !== null && isPast(event, now);
 
   const shown = useMemo(() => localizeEvent(event, t), [event, t]);
   const options = useMemo(
@@ -31,8 +38,9 @@ export default function EventCard({ event }: { event: NightEvent }) {
   const special = event.kind === "special";
 
   const left = TABLES.length - event.reserved.length;
-  const availability =
-    left === 0
+  const availability = over
+    ? { text: ENDED[locale].ended, urgent: false }
+    : left === 0
       ? { text: t.nights.soldOut, urgent: true }
       : left <= 4
         ? { text: t.nights.onlyLeft(left), urgent: true }
@@ -54,7 +62,6 @@ export default function EventCard({ event }: { event: NightEvent }) {
   return (
     <div className="flip" data-flipped={flipped}>
       <div className="flip-inner">
-        {/* Front: poster, with the hint and availability in a strip below it */}
         {/* Front: poster edge to edge, availability on top, hint and date underneath */}
         <div className="flip-face" inert={flipped}>
           <button
@@ -62,7 +69,9 @@ export default function EventCard({ event }: { event: NightEvent }) {
             aria-label={`${c.flip}: ${shown.title}`}
             className="card-surface card-flat group flex h-full w-full flex-col text-left"
           >
-            <div className="relative flex-1 overflow-hidden [&>*]:!border-0">
+            <div
+              className={`relative flex-1 overflow-hidden [&>*]:!border-0 ${over ? "[&_canvas]:grayscale [&_img]:grayscale" : ""}`}
+            >
               <EventFlyer
                 event={shown}
                 alt={info.labels.flyerAlt(shown.title)}
@@ -182,12 +191,18 @@ export default function EventCard({ event }: { event: NightEvent }) {
                 {availability.text}
               </p>
               <div className="flex gap-2">
-                <Link
-                  href={`/book?event=${event.id}`}
-                  className="btn btn-acid flex-1 justify-center"
-                >
-                  {t.nights.book}
-                </Link>
+                {over ? (
+                  <div className="flex flex-1 [&>*]:flex-1 [&>*]:justify-center [&>span]:border [&>span]:border-white/10 [&>span]:py-3 [&>span]:text-center">
+                    <PhotoAccess event={shown} primary />
+                  </div>
+                ) : (
+                  <Link
+                    href={`/book?event=${event.id}`}
+                    className="btn btn-acid flex-1 justify-center"
+                  >
+                    {t.nights.book}
+                  </Link>
+                )}
                 <button
                   onClick={download}
                   aria-label={t.posters.download}

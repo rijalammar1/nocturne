@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNow } from "@/hooks/useNow";
 import { FIRST_EVENT_MONTH } from "@/lib/constants";
 import { EVENTS, TABLES } from "@/lib/data";
@@ -29,6 +29,16 @@ export default function DateStep({ event, onSelectEvent }: DateStepProps) {
     event ? monthOf(event) : FIRST_EVENT_MONTH,
   );
   const noneLeft = now !== null && upcomingEvents(EVENTS, now).length === 0;
+
+  // Once, after mount: without a preselected event, jump to the month of the next night still to come.
+  const jumped = useRef(false);
+  useEffect(() => {
+    if (jumped.current || now === null) return;
+    jumped.current = true;
+    if (event) return;
+    const first = upcomingEvents(EVENTS, now)[0];
+    if (first) setMonth(monthOf(first));
+  }, [now, event]);
 
   return (
     <section className="grid gap-12 lg:grid-cols-[1fr_1.25fr]">

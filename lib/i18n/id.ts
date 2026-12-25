@@ -310,6 +310,27 @@ export const id: Dict = {
       theme: "Hitung mundur Malam Tahun Baru",
       ticket: "Rp 750.000 · khusus meja",
     },
+    e6: {
+      theme: "Minimal & deep house, perjalanan panjang",
+      ticket: "Gratis masuk sebelum 22:30 · Rp 150.000 setelahnya",
+    },
+    e7: {
+      theme: "Techno menghentak, energi gudang yang mentah",
+      ticket: "Rp 300.000",
+    },
+    e8: { theme: "Breaks, jungle & UK bass", ticket: "Rp 120.000" },
+    e9: {
+      theme: "Melodic house sampai lagu terakhir",
+      ticket: "Rp 200.000 · termasuk satu minuman",
+    },
+    e10: {
+      theme: "Set vinyl saja: disco, house & groove langka",
+      ticket: "Rp 150.000",
+    },
+    e11: {
+      theme: "Satu tahun NOCTURNE, keempat zona dibuka",
+      ticket: "Rp 500.000 · khusus meja",
+    },
   },
   zones: {
     VIP: {

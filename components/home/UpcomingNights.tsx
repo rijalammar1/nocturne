@@ -1,23 +1,25 @@
 "use client";
 import { useMemo } from "react";
 import Heading from "@/components/ui/Heading";
-import Reveal from "@/components/ui/Reveal";
 import { useNow } from "@/hooks/useNow";
 import { EVENTS } from "@/lib/data";
-import { upcomingEvents } from "@/lib/events";
+import { isPast, upcomingEvents } from "@/lib/events";
 import { useI18n } from "@/lib/i18n";
-import { ENDED } from "@/lib/i18n/ended";
 import EventSlider from "./EventSlider";
 
 export default function UpcomingNights() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const now = useNow();
   const ready = now !== null;
-  // Before mount every night is listed (matches the server markup); after mount only the ones still to come.
-  const events = useMemo(
-    () => (ready ? upcomingEvents(EVENTS, Date.now()) : EVENTS),
-    [ready],
-  );
+  // Nights still to come first; the ones that are over stay in the slider after them, marked as ended.
+  const events = useMemo(() => {
+    if (!ready) return EVENTS;
+    const at = Date.now();
+    return [
+      ...upcomingEvents(EVENTS, at),
+      ...EVENTS.filter((event) => isPast(event, at)),
+    ];
+  }, [ready]);
 
   return (
     <section
@@ -29,15 +31,7 @@ export default function UpcomingNights() {
         className="font-display text-5xl md:text-6xl"
       />
       <div className="mt-10">
-        {events.length > 0 ? (
-          <EventSlider events={events} />
-        ) : (
-          <Reveal>
-            <p className="border border-dashed border-white/20 p-8 text-center text-white/60">
-              {ENDED[locale].noUpcoming}
-            </p>
-          </Reveal>
-        )}
+        <EventSlider events={events} />
       </div>
     </section>
   );

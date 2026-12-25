@@ -3,7 +3,9 @@ import { useMemo, useState } from "react";
 import Heading from "@/components/ui/Heading";
 import Reveal from "@/components/ui/Reveal";
 import { useNow } from "@/hooks/useNow";
+import { isPast } from "@/lib/events";
 import { useI18n } from "@/lib/i18n";
+import { ENDED } from "@/lib/i18n/ended";
 import { SPECIALS } from "@/lib/i18n/specials";
 import { buildSpecials } from "@/lib/promos";
 import PosterSlider from "./PosterSlider";
@@ -16,7 +18,7 @@ export default function Specials() {
   const s = SPECIALS[locale];
   const now = useNow();
   const ready = now !== null;
-  // Before mount every promo is listed (matches the server markup); after mount only those of nights still to come.
+  // Promos of nights still to come come first; the rest stay visible after them, marked as ended.
   const specials = useMemo(
     () => buildSpecials(locale, ready ? Date.now() : null),
     [locale, ready],
@@ -30,7 +32,7 @@ export default function Specials() {
     link.click();
   };
 
-  if (ready && specials.length === 0) return null;
+  if (specials.length === 0) return null;
 
   return (
     <section
@@ -53,10 +55,22 @@ export default function Specials() {
         <PosterSlider
           prev={s.prev}
           next={s.next}
-          items={specials.map((promo, i) => ({
-            key: promo.key,
-            node: <SpecialPoster promo={promo} index={i} onOpen={setView} />,
-          }))}
+          items={specials.map((promo, i) => {
+            const over = now !== null && isPast(promo.event, now);
+            return {
+              key: promo.key,
+              node: (
+                <div className={`relative ${over ? "opacity-60" : ""}`}>
+                  <SpecialPoster promo={promo} index={i} onOpen={setView} />
+                  {over && (
+                    <span className="label pointer-events-none absolute right-3 top-3 z-10 bg-ink/85 px-2 py-1">
+                      {ENDED[locale].ended}
+                    </span>
+                  )}
+                </div>
+              ),
+            };
+          })}
         />
       </div>
 

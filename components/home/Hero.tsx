@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import ScrambleText from "@/components/ui/ScrambleText";
 import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
-import NextNightCard from "./NextNightCard";
+import HeroVisual from "./HeroVisual";
 import SoundVisualizer from "./SoundVisualizer";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -15,7 +15,7 @@ export default function Hero() {
 
   return (
     <section className="relative">
-      {/* No photo: the page backdrop is the atmosphere. Text on the left, next night on the right. */}
+      {/* No photo behind the text: the page backdrop is the atmosphere. Text on the left, one big photo on the right. */}
       <div className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-7xl items-center gap-12 px-5 py-14 md:px-10 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
         <div>
           <p className="rise label !text-acid" style={stagger(0)}>
@@ -67,7 +67,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <NextNightCard />
+        <HeroVisual />
       </div>
     </section>
   );
