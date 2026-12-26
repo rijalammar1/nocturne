@@ -566,3 +566,227 @@ select:focus-visible,
 textarea:focus-visible {
   outline-offset: 0;
 }
+
+/* ---- Performance pass: same look, far less work for the GPU ---- */
+
+/* ---- Performance pass (v2): same look, far less work for the GPU ---- */
+
+/* Quality tiers. PageBackdrop sets html[data-quality]: "full" by default, "lite" when the page cannot keep up. */
+html[data-quality="lite"] .bd-beams,
+html[data-quality="lite"] .bd-floor-wrap,
+html[data-quality="lite"] .bd-dust,
+html[data-quality="lite"] .grain {
+  display: none;
+}
+html[data-quality="lite"] .bd-blob,
+html[data-quality="lite"] .kenburns {
+  animation: none;
+}
+
+/* Calm backdrop (the 3D step): no dust either */
+.bd[data-calm="true"] .bd-dust {
+  display: none;
+}
+
+/* Pause the backdrop while the page is scrolling (PageBackdrop sets data-scrolling) */
+.bd[data-scrolling="true"] .bd-blob,
+.bd[data-scrolling="true"] .bd-beam,
+.bd[data-scrolling="true"] .bd-floor,
+.bd[data-scrolling="true"] .bd-dust {
+  animation-play-state: paused;
+}
+
+/* Dance-floor grid: shorter, and slid with transform (GPU) instead of animating background-position.
+   The element is 64px taller, exactly one grid cell, so the loop has no seam. */
+.bd-floor-wrap {
+  height: 36vh;
+}
+.bd-floor {
+  inset: -64px 0 0 0;
+  will-change: transform;
+  animation: bd-floor-move 5s linear infinite;
+}
+@keyframes bd-floor-move {
+  from {
+    transform: rotateX(64deg) translate3d(0, -64px, 0);
+  }
+  to {
+    transform: rotateX(64deg) translate3d(0, 0, 0);
+  }
+}
+
+/* Stage beams: a soft elliptical gradient. No mask, no blur, no blend mode (the three most expensive effects). */
+.bd-beams {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.bd-beam {
+  width: 16rem;
+  opacity: 0.6;
+  filter: none;
+  mix-blend-mode: normal;
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 0%,
+    color-mix(in srgb, var(--haze) 34%, transparent),
+    transparent
+  );
+}
+.bd-beam:nth-child(2),
+.bd-beam:nth-child(4) {
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 0%,
+    rgb(255 255 255 / 0.14),
+    transparent
+  );
+}
+.bd-beam:nth-child(4) {
+  display: none;
+} /* three beams are enough */
+
+/* Dust: one layer of tiny dots (a few accent coloured) that drifts upward. It slides by exactly one tile, so it loops seamlessly. */
+.bd-dust {
+  position: absolute;
+  inset: 0 0 -900px 0;
+  will-change: transform;
+  background-size: 1200px 900px;
+  background-image:
+    radial-gradient(
+      circle at 8% 12%,
+      rgb(255 255 255 / 0.55) 0 1px,
+      transparent 1.7px
+    ),
+    radial-gradient(
+      circle at 23% 64%,
+      rgb(255 255 255 / 0.4) 0 1.2px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 37% 8%,
+      rgb(255 255 255 / 0.5) 0 1px,
+      transparent 1.7px
+    ),
+    radial-gradient(
+      circle at 52% 47%,
+      rgb(255 255 255 / 0.35) 0 1.3px,
+      transparent 2.1px
+    ),
+    radial-gradient(
+      circle at 61% 82%,
+      rgb(255 255 255 / 0.5) 0 1px,
+      transparent 1.7px
+    ),
+    radial-gradient(
+      circle at 74% 21%,
+      rgb(255 255 255 / 0.4) 0 1.2px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 88% 58%,
+      rgb(255 255 255 / 0.55) 0 1px,
+      transparent 1.7px
+    ),
+    radial-gradient(
+      circle at 14% 38%,
+      rgb(255 255 255 / 0.35) 0 1.1px,
+      transparent 1.9px
+    ),
+    radial-gradient(
+      circle at 95% 90%,
+      rgb(255 255 255 / 0.45) 0 1px,
+      transparent 1.7px
+    ),
+    radial-gradient(
+      circle at 41% 33%,
+      color-mix(in srgb, var(--color-acid) 85%, transparent) 0 1.2px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 57% 69%,
+      color-mix(in srgb, var(--color-acid) 70%, transparent) 0 1px,
+      transparent 1.8px
+    ),
+    radial-gradient(
+      circle at 91% 27%,
+      color-mix(in srgb, var(--color-acid) 80%, transparent) 0 1.1px,
+      transparent 1.9px
+    );
+  animation: bd-dust 80s linear infinite;
+}
+@keyframes bd-dust {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -900px, 0);
+  }
+}
+
+/* No blur behind cards: with a moving background it has to be recomputed on every frame.
+   A slightly denser card colour keeps the same look. The header keeps its blur (one small element). */
+[class*="backdrop-blur"]:not(header),
+.card-surface {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.card-surface {
+  background: rgb(10 10 10 / 0.88);
+}
+
+/* The grain overlay must not animate: a full-screen layer repainting forever */
+.grain {
+  animation: none !important;
+}
+/* Dance-floor grid: slides with transform (GPU) instead of animating background-position (repaint every frame).
+   The element is 64px taller, exactly one grid cell, so the loop has no seam. */
+.bd-floor {
+  inset: -64px 0 0 0;
+  will-change: transform;
+  animation: bd-floor-move 5s linear infinite;
+}
+@keyframes bd-floor-move {
+  from {
+    transform: rotateX(64deg) translate3d(0, -64px, 0);
+  }
+  to {
+    transform: rotateX(64deg) translate3d(0, 0, 0);
+  }
+}
+
+/* Stage beams: a soft horizontal gradient instead of blur() and mix-blend-mode (the two most expensive effects) */
+.bd-beam {
+  width: 14rem;
+  opacity: 0.55;
+  filter: none;
+  mix-blend-mode: normal;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--haze) 30%, transparent) 50%,
+    transparent
+  );
+}
+.bd-beam:nth-child(2),
+.bd-beam:nth-child(4) {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(255 255 255 / 0.14) 50%,
+    transparent
+  );
+}
+
+/* No blur behind cards: with a moving background it has to be recomputed on every frame.
+   A slightly denser card colour keeps the same look. The header keeps its blur (one small element). */
+[class*="backdrop-blur"]:not(header),
+.card-surface {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.card-surface {
+  background: rgb(10 10 10 / 0.88);
+}
+
+/* The grain overlay must not animate: a full-screen layer repainting forever */
+.grain {
+  animation: none !important;
+}

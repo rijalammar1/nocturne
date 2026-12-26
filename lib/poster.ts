@@ -10,7 +10,7 @@ import type { Ctx } from "./canvas-utils";
 import { EVENT_PHOTOS } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
-import { ACCENT, accentRgba } from "@/components/venue/constants";
+import { ACCENT, accentRgba } from "./theme";
 import type { NightEvent } from "./types";
 
 export const POSTER_W = 1080;
@@ -28,6 +28,23 @@ export interface PosterOptions {
   headliner?: string;
   /** Photo behind the poster; defaults to the event's photo. */
   photo?: string;
+}
+
+/**
+ * Pixel scale for a canvas: a poster that is shown small on screen does not need all 1080×1350 pixels
+ * (eleven full-size canvases are a lot of memory). A canvas that is not on the page, as when downloading,
+ * is drawn at full size. The first measured width is remembered so redrawing never shrinks it further.
+ */
+function outputScale(canvas: HTMLCanvasElement) {
+  if (typeof window === "undefined") return 1;
+  const measured = Math.max(
+    Number(canvas.dataset.shownWidth) || 0,
+    canvas.clientWidth,
+  );
+  if (!measured) return 1;
+  canvas.dataset.shownWidth = String(measured);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  return Math.min(1, Math.max(0.4, (measured * dpr) / POSTER_W));
 }
 
 /** Shrinks the font until the text fits maxWidth, then leaves that font set on ctx. */
@@ -54,17 +71,26 @@ export async function drawPoster(
   event: NightEvent,
   options: PosterOptions = {},
 ) {
+  const scale = outputScale(canvas);
   const { display, text } = await loadFonts();
   const photoSrc = options.photo ?? EVENT_PHOTOS[event.id]?.src;
   const photo = photoSrc
-    ? await loadImage(posterPhotoUrl(photoSrc, POSTER_W, POSTER_H))
+    ? await loadImage(
+        posterPhotoUrl(
+          photoSrc,
+          Math.round(POSTER_W * scale),
+          Math.round(POSTER_H * scale),
+        ),
+      )
     : null;
   const muted = photo ? "rgba(255,255,255,.78)" : "rgba(255,255,255,.55)";
 
-  canvas.width = POSTER_W;
-  canvas.height = POSTER_H;
+  canvas.width = Math.round(POSTER_W * scale);
+  canvas.height = Math.round(POSTER_H * scale);
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  // Everything below is drawn in 1080×1350 units; the transform maps it onto the (possibly smaller) canvas.
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
   const contentW = POSTER_W - PAD * 2;
   ctx.textBaseline = "alphabetic";
@@ -195,6 +221,7 @@ export async function downloadPoster(
   options: PosterOptions = {},
   filename = `nocturne-${event.date}.png`,
 ) {
+  // A canvas that is not on the page: always drawn at full size.
   const canvas = document.createElement("canvas");
   await drawPoster(canvas, event, options);
   canvas.toBlob((blob) => {
